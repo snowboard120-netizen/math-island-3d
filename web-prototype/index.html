@@ -34,25 +34,29 @@
   .pad-progress { display: block; height: 4px; background: #22c55e; border-radius: 99px; margin-top: 2px; }
   .monster-eq {
     background: linear-gradient(135deg, rgba(49, 16, 94, 0.92), rgba(88, 28, 135, 0.92));
-    color: #fde047; border: 2.5px solid #facc15; border-radius: 14px; padding: 4px 12px; font-size: 15px;
+    color: #fde047; border: 2.5px solid #facc15; border-radius: 14px; padding: 4px 12px; font-size: 14.5px;
     box-shadow: 0 0 16px rgba(250, 204, 21, 0.5);
   }
   .gate-eq {
     background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 58, 138, 0.92));
-    color: #fef08a; border: 3px solid #38bdf8; border-radius: 16px; padding: 6px 14px; font-size: 16px;
+    color: #fef08a; border: 3px solid #38bdf8; border-radius: 16px; padding: 6px 14px; font-size: 15.5px;
     box-shadow: 0 0 20px rgba(56, 189, 248, 0.65);
   }
   .lock-tag {
     background: linear-gradient(135deg, rgba(157, 23, 77, 0.92), rgba(14, 116, 144, 0.92));
-    color: #fef08a; border: 2px solid #f472b6; border-radius: 999px; padding: 4px 12px; font-size: 13px;
+    color: #fef08a; border: 2px solid #f472b6; border-radius: 999px; padding: 4px 11px; font-size: 12.5px;
+  }
+  .boost-tag {
+    background: linear-gradient(135deg, rgba(217, 119, 6, 0.94), rgba(250, 204, 21, 0.94));
+    color: #451a03; border: 2px solid #fff; border-radius: 999px; padding: 3px 10px; font-size: 12px;
   }
   .altar-tag {
     background: linear-gradient(135deg, rgba(6, 95, 70, 0.92), rgba(16, 185, 129, 0.9));
-    color: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 999px; padding: 4px 12px; font-size: 13px;
+    color: #ecfdf5; border: 2px solid #6ee7b7; border-radius: 999px; padding: 4px 11px; font-size: 12.5px;
   }
   .sprint-tag {
     background: linear-gradient(135deg, rgba(180, 83, 9, 0.95), rgba(245, 158, 11, 0.95));
-    color: #fffbeb; border: 2px solid #fef08a; border-radius: 999px; padding: 4px 12px; font-size: 13px;
+    color: #fffbeb; border: 2px solid #fef08a; border-radius: 999px; padding: 4px 11px; font-size: 12.5px;
   }
   .chest-tag {
     background: rgba(254, 249, 195, 0.95); color: #854d0e; border: 2px solid #eab308;
@@ -72,10 +76,10 @@
   #hud-top {
     position: absolute; top: 10px; left: 10px; right: 10px;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 8px; pointer-events: none; z-index: 20;
+    gap: 6px; pointer-events: none; z-index: 20;
   }
   .hud-card {
-    pointer-events: auto; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(8px);
+    pointer-events: auto; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(8px);
     color: #f8fafc; border: 2px solid rgba(255, 255, 255, 0.2); border-radius: 14px;
     padding: 5px 8px; display: flex; flex-wrap: wrap; align-items: center; gap: 5px;
     box-shadow: 0 6px 20px rgba(0, 0, 0, 0.28);
@@ -103,34 +107,27 @@
     position: relative; overflow: hidden; transition: transform 0.1s, background 0.15s;
   }
   .icon-btn:hover { background: rgba(255,255,255,0.26); transform: translateY(-1px); }
-  .lang-btn {
-    background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff;
-  }
-  #dash-hold-fill {
-    position: absolute; left: 0; top: 0; bottom: 0; width: 0%;
-    background: rgba(250, 204, 21, 0.48); pointer-events: none;
-  }
+  .lang-btn { background: linear-gradient(135deg, #0284c7, #2563eb); border-color: #7dd3fc; color: #fff; }
+  #dash-hold-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0%; background: rgba(250, 204, 21, 0.48); pointer-events: none; }
 
-  /* Quest & 3D Sprint HUD */
   #quest-box {
     position: absolute; top: 68px; left: 10px; z-index: 18;
-    background: rgba(15, 23, 42, 0.74); backdrop-filter: blur(6px);
+    background: rgba(15, 23, 42, 0.76); backdrop-filter: blur(6px);
     color: #e0f2fe; border-left: 4px solid #38bdf8; border-radius: 0 12px 12px 0;
     padding: 7px 12px; font-size: 12.5px; max-width: 350px; pointer-events: none;
   }
   #quest-box strong { color: #fde047; display: block; font-size: 13px; margin-bottom: 2px; }
 
   #sprint-hud {
-    position: absolute; top: 64px; right: 14px; z-index: 28;
+    position: absolute; top: 68px; right: 14px; z-index: 28;
     background: linear-gradient(135deg, #b45309, #f59e0b); color: #fff;
     border: 2.5px solid #fef08a; border-radius: 16px; padding: 8px 14px;
     font-weight: 900; font-size: 15px; display: none; box-shadow: 0 6px 20px rgba(245,158,11,0.5);
   }
   #sprint-hud.active { display: block; }
 
-  /* Fairy Hint Toast */
   #fairy-hint {
-    position: absolute; top: 64px; left: 50%; transform: translateX(-50%) translateY(-10px);
+    position: absolute; top: 68px; left: 50%; transform: translateX(-50%) translateY(-10px);
     z-index: 30; pointer-events: none;
     background: linear-gradient(135deg, rgba(30, 58, 138, 0.95), rgba(67, 56, 202, 0.95));
     color: #fef9c3; border: 2.5px solid #fde047; border-radius: 18px;
@@ -140,7 +137,6 @@
   }
   #fairy-hint.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
-  /* RPG Story Dialogue Box */
   #dialogue-box {
     position: absolute; bottom: 24px; left: 50%; transform: translateX(-50%);
     z-index: 42; width: min(94vw, 560px);
@@ -158,12 +154,8 @@
   .dlg-body { flex: 1; text-align: left; }
   .dlg-name { color: #fde047; font-weight: 900; font-size: 14px; margin-bottom: 3px; }
   .dlg-text { color: #e2e8f0; font-size: 14px; line-height: 1.5; }
-  .dlg-next {
-    background: #facc15; color: #451a03; border: none; border-radius: 12px;
-    padding: 8px 14px; font-weight: 900; font-size: 13px; cursor: pointer; flex-shrink: 0;
-  }
+  .dlg-next { background: #facc15; color: #451a03; border: none; border-radius: 12px; padding: 8px 14px; font-weight: 900; font-size: 13px; cursor: pointer; flex-shrink: 0; }
 
-  /* Bullet-Time Combat / Lock Panel */
   #combat-panel {
     position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%) translateY(30px);
     z-index: 35; width: min(95vw, 550px);
@@ -192,7 +184,6 @@
   .ans-btn:hover { filter: brightness(1.12); transform: translateY(-2px); }
   .ans-btn .kbd { position: absolute; top: 3px; left: 6px; font-size: 10px; opacity: 0.7; }
 
-  /* Action Prompt & Controls */
   #action-prompt {
     position: absolute; bottom: 54px; left: 50%; transform: translateX(-50%);
     z-index: 25; background: linear-gradient(135deg, #f59e0b, #d97706);
@@ -236,70 +227,46 @@
   #modal-overlay.hidden { display: none; }
   .modal-card {
     background: linear-gradient(160deg, #0f172a, #1e3a8a); border: 3px solid #facc15; border-radius: 24px;
-    padding: 20px 22px; max-width: 560px; width: 100%; max-height: 90vh; overflow-y: auto;
+    padding: 18px 20px; max-width: 580px; width: 100%; max-height: 92vh; overflow-y: auto;
     color: #f8fafc; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,0.55);
   }
-  .modal-card h1 { margin: 0 0 6px; font-size: 23px; color: #fef08a; }
-  .modal-card p { margin: 6px 0 12px; font-size: 13.5px; color: #dbeafe; line-height: 1.55; }
+  .modal-card h1 { margin: 0 0 6px; font-size: 22px; color: #fef08a; }
+  .modal-card p { margin: 5px 0 10px; font-size: 13px; color: #dbeafe; line-height: 1.5; }
   .lang-switch-bar {
     display: inline-flex; background: rgba(255,255,255,0.1); border-radius: 999px; padding: 3px;
-    border: 1.5px solid rgba(255,255,255,0.22); margin-bottom: 10px; gap: 4px;
+    border: 1.5px solid rgba(255,255,255,0.22); margin-bottom: 8px; gap: 4px;
   }
-  .lang-pill {
-    border: none; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800;
-    background: transparent; color: #cbd5e1; cursor: pointer;
-  }
+  .lang-pill { border: none; border-radius: 999px; padding: 5px 14px; font-size: 13px; font-weight: 800; background: transparent; color: #cbd5e1; cursor: pointer; }
   .lang-pill.active { background: #facc15; color: #451a03; }
+  .world-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 7px; margin-bottom: 10px; }
   .grade-picks { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
-  .world-picks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
   .grade-pick, .world-pick {
     background: rgba(255,255,255,0.1); border: 2px solid rgba(255,255,255,0.22);
-    border-radius: 12px; padding: 8px 6px; color: #e2e8f0; cursor: pointer; font-size: 12px;
+    border-radius: 12px; padding: 7px 6px; color: #e2e8f0; cursor: pointer; font-size: 11.5px;
   }
   .grade-pick.selected, .world-pick.selected { background: rgba(250,204,21,0.24); border-color: #facc15; color: #fef08a; }
-  .grade-pick b, .world-pick b { display: block; font-size: 13.5px; margin-bottom: 2px; }
+  .grade-pick b, .world-pick b { display: block; font-size: 13px; margin-bottom: 2px; }
   .start-btn {
     background: linear-gradient(135deg, #facc15, #f59e0b); color: #451a03;
     border: none; border-radius: 14px; padding: 12px 22px; font-size: 17px; font-weight: 900;
     cursor: pointer; width: 100%; box-shadow: 0 4px 0 #b45309;
   }
   .tab-bar { display: flex; gap: 6px; justify-content: center; margin-bottom: 12px; flex-wrap: wrap; }
-  .tab-btn {
-    background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1.5px solid rgba(255,255,255,0.2);
-    border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer;
-  }
+  .tab-btn { background: rgba(255,255,255,0.1); color: #cbd5e1; border: 1.5px solid rgba(255,255,255,0.2); border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 700; cursor: pointer; }
   .tab-btn.active { background: #facc15; color: #451a03; border-color: #fef08a; }
-  .shop-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; margin-bottom: 12px; }
-  .shop-item {
-    background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18);
-    border-radius: 12px; padding: 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
-  }
+  .shop-grid, .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; text-align: left; margin-bottom: 10px; }
+  .shop-item { background: rgba(255,255,255,0.08); border: 1.5px solid rgba(255,255,255,0.18); border-radius: 12px; padding: 9px; display: flex; align-items: center; justify-content: space-between; gap: 6px; }
   .shop-item.equipped { border-color: #22c55e; background: rgba(34,197,94,0.16); }
   .mini-btn { background: #3b82f6; color: #fff; border: none; border-radius: 8px; padding: 5px 9px; font-size: 12px; font-weight: 800; cursor: pointer; }
   .mini-btn.owned { background: #22c55e; }
   .mini-btn:disabled { opacity: 0.45; cursor: not-allowed; }
   .mem-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 12px 0; }
-  .mem-card {
-    height: 64px; border-radius: 12px; background: linear-gradient(135deg, #312e81, #4338ca);
-    border: 2px solid #818cf8; color: #fef08a; font-size: 24px; font-weight: 900;
-    cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
+  .mem-card { height: 64px; border-radius: 12px; background: linear-gradient(135deg, #312e81, #4338ca); border: 2px solid #818cf8; color: #fef08a; font-size: 24px; font-weight: 900; cursor: pointer; display: flex; align-items: center; justify-content: center; }
   .mem-card.flipped, .mem-card.matched { background: linear-gradient(135deg, #fef08a, #f59e0b); color: #451a03; border-color: #fff; }
   .mem-card.matched { opacity: 0.65; cursor: default; }
-  #catcher-canvas {
-    width: 100%; max-width: 440px; height: 240px; background: linear-gradient(180deg, #062238, #0f3d56);
-    border: 2.5px solid #38bdf8; border-radius: 16px; display: block; margin: 8px auto; touch-action: none;
-  }
-  .stat-row {
-    display: flex; justify-content: space-between; align-items: center;
-    background: rgba(255,255,255,0.08); border-radius: 10px; padding: 7px 11px;
-    margin-bottom: 6px; font-size: 13px; text-align: left;
-  }
-  .badge-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 10px; }
-  .badge-card {
-    background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16);
-    border-radius: 12px; padding: 9px; text-align: left; opacity: 0.5;
-  }
+  #catcher-canvas { width: 100%; max-width: 440px; height: 240px; background: linear-gradient(180deg, #062238, #0f3d56); border: 2.5px solid #38bdf8; border-radius: 16px; display: block; margin: 8px auto; touch-action: none; }
+  .stat-row { display: flex; justify-content: space-between; align-items: center; background: rgba(255,255,255,0.08); border-radius: 10px; padding: 7px 11px; margin-bottom: 6px; font-size: 13px; text-align: left; }
+  .badge-card { background: rgba(255,255,255,0.06); border: 1.5px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 9px; text-align: left; opacity: 0.5; }
   .badge-card.earned { opacity: 1; border-color: #facc15; background: rgba(250,204,21,0.14); }
   @media (max-width: 640px) {
     #controls-help { display: none; }
@@ -324,7 +291,7 @@
       <div class="combo-pill" id="hud-combo">🔥 0/3</div>
     </div>
     <div class="hud-card">
-      <button id="btn-lang" class="icon-btn lang-btn" title="Switch Language">🌐 EN</button>
+      <button id="btn-lang" class="icon-btn lang-btn">🌐 EN</button>
       <select id="map-select" class="map-select"></select>
       <select id="grade-select" class="hud-select"></select>
       <select id="topic-select" class="hud-select"></select>
@@ -336,30 +303,18 @@
     </div>
   </div>
 
-  <!-- Quest & 3D Sprint HUD -->
-  <div id="quest-box">
-    <strong id="quest-title"></strong>
-    <span id="quest-desc"></span>
-  </div>
+  <div id="quest-box"><strong id="quest-title"></strong><span id="quest-desc"></span></div>
   <div id="sprint-hud"></div>
-
-  <!-- Fairy Hint -->
   <div id="fairy-hint"></div>
 
-  <!-- RPG Story Dialogue -->
   <div id="dialogue-box">
     <div class="dlg-avatar" id="dlg-avatar">🧙</div>
-    <div class="dlg-body">
-      <div class="dlg-name" id="dlg-name"></div>
-      <div class="dlg-text" id="dlg-text"></div>
-    </div>
+    <div class="dlg-body"><div class="dlg-name" id="dlg-name"></div><div class="dlg-text" id="dlg-text"></div></div>
     <button class="dlg-next" id="dlg-next">▶</button>
   </div>
 
-  <!-- Action Prompt -->
   <button id="action-prompt"></button>
 
-  <!-- Bullet-Time Combat / Lock Panel -->
   <div id="combat-panel">
     <div class="combat-header">
       <span class="combat-tag" id="combat-mode-tag"></span>
@@ -377,7 +332,6 @@
     <div class="answer-grid" id="answer-grid"></div>
   </div>
 
-  <!-- Controls -->
   <div id="controls-help"></div>
   <div id="touch-pad">
     <div id="joystick-base"><div id="joystick-knob"></div></div>
@@ -392,12 +346,11 @@
   'use strict';
 
   // =========================================================================
-  // 1. PERSISTENT SAVE DATA & BILINGUAL I18N (中文 / English)
+  // 1. PERSISTENT SAVE DATA, 4 WORLDS & BILINGUAL I18N
   // =========================================================================
-  const SAVE_KEY = 'math_island_3d_v5_save';
+  const SAVE_KEY = 'math_island_3d_v6_save';
   const defaultSave = () => ({
-    lang: 'zh', // 'zh' | 'en'
-    grade: 3, coins: 30, gems: 0, worldId: 'sky',
+    lang: 'zh', grade: 3, coins: 30, gems: 0, worldId: 'sky',
     equippedHat: 'blue', equippedWand: 'ice',
     ownedHats: ['blue'], ownedWands: ['ice'],
     badges: [], bestiary: {}, wrongBank: [], stats: {},
@@ -418,18 +371,27 @@
   const isEN = () => saveData.lang === 'en';
   const L = (zh, en) => isEN() ? en : zh;
 
+  const WORLDS = [
+    { id:'sky',     icon:'☁️', zh:'第 1 關：晨曦浮空島',   en:'Stage 1: Sky Meadow',      subZh:'符文石台拼合斷橋',       subEn:'Stepping-Pad Bridge' },
+    { id:'pyramid', icon:'🏜️', zh:'第 2 關：黃金金字塔',   en:'Stage 2: Golden Pyramid',  subZh:'三層攀爬＋魔法彈跳風陣', subEn:'3-Tier Climb + Jump Pads' },
+    { id:'lava',    icon:'🌋', zh:'第 3 關：熔岩齒輪要塞', en:'Stage 3: Lava Fortress',   subZh:'火山環島＋旋轉石齒輪',   subEn:'Volcano Ring + Spinning Gears' },
+    { id:'ocean',   icon:'🌊', zh:'第 4 關：星辰海底神殿', en:'Stage 4: Sunken Temple',   subZh:'十字神殿＋水母渡輪',     subEn:'Cross Plaza + Jellyfish Ferry' }
+  ];
+
   const BADGE_CATALOG = [
-    { id:'sky_hero', icon:'☁️', zh:'雲端守護者', en:'Sky Guardian', dZh:'淨化雲端數學島的暗影大法師', dEn:'Purified the Shadow Archmage on Sky Island' },
-    { id:'ocean_hero', icon:'🌊', zh:'星海海神徽章', en:'Tidal Champion', dZh:'解封第四章星辰海底神殿', dEn:'Restored the Starlight Sunken Temple (Ch 4)' },
-    { id:'speed_mage', icon:'⚡', zh:'閃電心算師', en:'Lightning Caster', dZh:'單日完成 3 次閃電施法 Bonus', dEn:'Earned 3 Lightning Cast speed bonuses in a day' },
-    { id:'star_runner', icon:'🌟', zh:'3D 星光跑者', en:'3D Star Runner', dZh:'完成 3D 追逐星光賽跑挑戰', dEn:'Completed the 3D Starlight Sprint challenge' },
-    { id:'wrong_slayer', icon:'📖', zh:'錯題剋星', en:'Mistake Master', dZh:'在錯題魔法書成功克服錯題', dEn:'Solved a review question in the Spellbook' }
+    { id:'sky_hero', icon:'☁️', zh:'雲端守護者', en:'Sky Guardian', dZh:'淨化第 1 關暗影大法師', dEn:'Purified Stage 1 Shadow Archmage' },
+    { id:'pyramid_hero', icon:'🏜️', zh:'金字塔探險家', en:'Pyramid Explorer', dZh:'登頂第 2 關並擊敗獅身人面王', dEn:'Conquered Stage 2 Golden Pyramid' },
+    { id:'lava_hero', icon:'🌋', zh:'熔岩征服者', en:'Volcano Champion', dZh:'穿越旋轉齒輪並擊敗炎魔齒輪王', dEn:'Cleared Stage 3 Lava Gear Fortress' },
+    { id:'ocean_hero', icon:'🌊', zh:'星海海神徽章', en:'Tidal Master', dZh:'解封第 4 關星辰海底神殿', dEn:'Restored Stage 4 Sunken Temple' },
+    { id:'speed_mage', icon:'⚡', zh:'閃電心算師', en:'Lightning Caster', dZh:'單日完成 3 次閃電施法 Bonus', dEn:'Earned 3 Lightning Cast bonuses' },
+    { id:'star_runner', icon:'🌟', zh:'3D 星光跑者', en:'3D Star Runner', dZh:'完成 3D 追逐星光賽跑', dEn:'Completed 3D Starlight Sprint' },
+    { id:'wrong_slayer', icon:'📖', zh:'錯題剋星', en:'Mistake Master', dZh:'在錯題魔法書克服錯題', dEn:'Cleared a Spellbook review' }
   ];
   function awardBadge(id) {
     if (saveData.badges.includes(id)) return;
     saveData.badges.push(id); persistSave();
     const b = BADGE_CATALOG.find(x => x.id === id);
-    if (b) showFairyHint(L(`🏅 獲得新成就徽章：【${b.icon} ${b.zh}】！`, `🏅 New Badge Unlocked: [${b.icon} ${b.en}]!`), 5.0);
+    if (b) showFairyHint(L(`🏅 獲得成就徽章：【${b.icon} ${b.zh}】！`, `🏅 Badge Unlocked: [${b.icon} ${b.en}]!`), 5.0);
   }
 
   const SHOP_HATS = [
@@ -437,7 +399,7 @@
     { id:'fire', zh:'烈焰魔法帽', en:'Flame Wizard Hat', price:40, color:[0.88,0.22,0.18] },
     { id:'forest', zh:'森林精靈帽', en:'Forest Elf Hat', price:60, color:[0.16,0.72,0.36] },
     { id:'coral', zh:'深海珊瑚帽', en:'Coral Reef Hat', price:80, color:[0.95,0.42,0.56] },
-    { id:'royal', zh:'黃金星辰帽', en:'Golden Star Crown', price:100, color:[0.95,0.76,0.15] }
+    { id:'royal', zh:'黃金法老帽', en:'Golden Pharaoh Crown', price:100, color:[0.95,0.76,0.15] }
   ];
   const SHOP_WANDS = [
     { id:'ice', zh:'冰晶魔杖', en:'Ice Crystal Wand', price:0, color:[0.40,0.90,1.0] },
@@ -448,25 +410,20 @@
   ];
 
   // =========================================================================
-  // 2. SOUND FX (Web Audio API)
+  // 2. SOUND FX
   // =========================================================================
   class SoundFX {
     constructor() { this.enabled = true; this.ctx = null; }
-    init() {
-      if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); }
-      if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume();
-    }
+    init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
     tone(freq, dur=0.14, type='sine', vol=0.13, slideTo=null, delay=0) {
-      if (!this.enabled) return;
-      this.init(); if (!this.ctx) return;
-      const t = this.ctx.currentTime + delay, osc = this.ctx.createOscillator(), g = this.ctx.createGain();
-      osc.type=type; osc.frequency.setValueAtTime(freq, t);
-      if (slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo, t+dur);
-      g.gain.setValueAtTime(0.0001, t); g.gain.linearRampToValueAtTime(vol, t+0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t+dur);
+      if (!this.enabled) return; this.init(); if (!this.ctx) return;
+      const t=this.ctx.currentTime+delay, osc=this.ctx.createOscillator(), g=this.ctx.createGain();
+      osc.type=type; osc.frequency.setValueAtTime(freq,t); if(slideTo) osc.frequency.exponentialRampToValueAtTime(slideTo,t+dur);
+      g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
       osc.connect(g); g.connect(this.ctx.destination); osc.start(t); osc.stop(t+dur+0.02);
     }
     jump() { this.tone(280,0.15,'triangle',0.14,540); }
+    boost() { this.tone(320,0.28,'sine',0.15,960); this.tone(540,0.24,'triangle',0.12,1280,0.06); }
     coin() { this.tone(880,0.08,'sine',0.12); this.tone(1320,0.15,'sine',0.12,null,0.07); }
     cast() { this.tone(420,0.2,'triangle',0.13,980); }
     hit() { this.tone(190,0.22,'sawtooth',0.12,65); this.tone(540,0.18,'triangle',0.12,880,0.05); }
@@ -478,239 +435,84 @@
   const sfx = new SoundFX();
 
   // =========================================================================
-  // 3. RPG STORY DIALOGUE
+  // 3. RPG DIALOGUE
   // =========================================================================
   let dialogueQueue = [], dialogueOnDone = null;
-  const uiDlgBox = document.getElementById('dialogue-box'), uiDlgAv = document.getElementById('dlg-avatar'),
-        uiDlgName = document.getElementById('dlg-name'), uiDlgText = document.getElementById('dlg-text');
-
+  const uiDlgBox=document.getElementById('dialogue-box'), uiDlgAv=document.getElementById('dlg-avatar'),
+        uiDlgName=document.getElementById('dlg-name'), uiDlgText=document.getElementById('dlg-text');
   function playDialogue(lines, onDone = null) { dialogueQueue = lines.slice(); dialogueOnDone = onDone; advanceDialogue(); }
   function advanceDialogue() {
-    if (dialogueQueue.length === 0) {
-      uiDlgBox.classList.remove('show');
-      if (dialogueOnDone) { const cb = dialogueOnDone; dialogueOnDone = null; cb(); }
-      return;
-    }
+    if (dialogueQueue.length === 0) { uiDlgBox.classList.remove('show'); if (dialogueOnDone) { const cb=dialogueOnDone; dialogueOnDone=null; cb(); } return; }
     const line = dialogueQueue.shift();
     uiDlgAv.textContent = line.avatar;
     uiDlgName.textContent = isEN() ? line.nameEn : line.nameZh;
     uiDlgText.textContent = isEN() ? line.en : line.zh;
     document.getElementById('dlg-next').textContent = L('繼續 ▶', 'Next ▶');
-    uiDlgBox.classList.add('show');
-    sfx.tone(620, 0.07, 'sine', 0.08);
+    uiDlgBox.classList.add('show'); sfx.tone(620, 0.07, 'sine', 0.08);
   }
   document.getElementById('dlg-next').onclick = advanceDialogue;
 
   // =========================================================================
-  // 4. BILINGUAL HK P2–P6 CURRICULUM MATH GENERATOR + SVG DIAGRAMS
+  // 4. BILINGUAL P2–P6 MATH GENERATOR + SVG DIAGRAMS
   // =========================================================================
   const randInt = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
   const shuffle = (arr) => { const a=arr.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
 
   const GRADE_TOPICS = {
-    2: [
-      {id:'all', zh:'全部小二課題', en:'All P2 Topics'},
-      {id:'addsub', zh:'兩位數加減', en:'2-Digit Add/Sub'},
-      {id:'mul2', zh:'基礎乘法', en:'Basic Multiplication'},
-      {id:'ops', zh:'填運算符號/比大小', en:'Operators & Compare'}
-    ],
-    3: [
-      {id:'all', zh:'全部小三課題', en:'All P3 Topics'},
-      {id:'addsub3', zh:'三位數加減', en:'3-Digit Add/Sub'},
-      {id:'muldiv3', zh:'乘除法與餘數', en:'Mul/Div & Remainders'},
-      {id:'frac3', zh:'同分母分數', en:'Like Fractions'},
-      {id:'perim3', zh:'長方形周界', en:'Perimeter'}
-    ],
-    4: [
-      {id:'all', zh:'全部小四課題', en:'All P4 Topics'},
-      {id:'mixed4', zh:'四則混合與括號', en:'Mixed Operations'},
-      {id:'factor4', zh:'因數與公因數', en:'Factors & HCF'},
-      {id:'area4', zh:'長方形面積', en:'Rectangle Area'},
-      {id:'dec4', zh:'小數加減', en:'Decimals Add/Sub'}
-    ],
-    5: [
-      {id:'all', zh:'全部小五課題', en:'All P5 Topics'},
-      {id:'frac5', zh:'異分母分數加減', en:'Unlike Fractions'},
-      {id:'dec5', zh:'小數乘除法', en:'Decimal Multiplication'},
-      {id:'area5', zh:'三角形面積', en:'Triangle Area'},
-      {id:'alg5', zh:'簡易代數方程', en:'Simple Equations'}
-    ],
-    6: [
-      {id:'all', zh:'全部小六課題', en:'All P6 Topics'},
-      {id:'pct6', zh:'百分數與折扣', en:'Percentages & Discounts'},
-      {id:'avg6', zh:'平均數', en:'Averages'},
-      {id:'speed6', zh:'速率(距離/時間)', en:'Speed & Distance'},
-      {id:'alg6', zh:'兩步方程', en:'2-Step Equations'}
-    ]
+    2: [{id:'all',zh:'全部小二課題',en:'All P2 Topics'},{id:'addsub',zh:'兩位數加減',en:'2-Digit Add/Sub'},{id:'mul2',zh:'基礎乘法',en:'Multiplication'},{id:'ops',zh:'運算符號/比大小',en:'Operators/Compare'}],
+    3: [{id:'all',zh:'全部小三課題',en:'All P3 Topics'},{id:'addsub3',zh:'三位數加減',en:'3-Digit Add/Sub'},{id:'muldiv3',zh:'乘除法與餘數',en:'Mul/Div/Remainder'},{id:'frac3',zh:'同分母分數',en:'Like Fractions'},{id:'perim3',zh:'長方形周界',en:'Perimeter'}],
+    4: [{id:'all',zh:'全部小四課題',en:'All P4 Topics'},{id:'mixed4',zh:'四則混合運算',en:'Mixed Ops'},{id:'factor4',zh:'最大公因數',en:'Factors & HCF'},{id:'area4',zh:'長方形面積',en:'Rectangle Area'},{id:'dec4',zh:'小數加減',en:'Decimals Add/Sub'}],
+    5: [{id:'all',zh:'全部小五課題',en:'All P5 Topics'},{id:'frac5',zh:'異分母分數',en:'Unlike Fractions'},{id:'dec5',zh:'小數乘法',en:'Decimal Mul'},{id:'area5',zh:'三角形面積',en:'Triangle Area'},{id:'alg5',zh:'簡易方程',en:'Simple Equations'}],
+    6: [{id:'all',zh:'全部小六課題',en:'All P6 Topics'},{id:'pct6',zh:'百分數與折扣',en:'Percentages'},{id:'avg6',zh:'平均數',en:'Averages'},{id:'speed6',zh:'速率',en:'Speed'},{id:'alg6',zh:'兩步方程',en:'2-Step Equations'}]
   };
 
-  function makeNumChoices(ans, count = 4, spread = 8) {
+  function makeNumChoices(ans, count=4, spread=8) {
     const set = new Set([ans]);
-    for (const c of shuffle([ans+1, ans-1, ans+2, ans-2, ans+10, ans-10, ans*2])) {
-      if (set.size >= count) break; if (c > 0 && c !== ans) set.add(c);
-    }
-    while (set.size < count) { const cand = Math.max(1, ans + randInt(-spread, spread)); if (cand !== ans) set.add(cand); }
+    for (const c of shuffle([ans+1,ans-1,ans+2,ans-2,ans+10,ans-10,ans*2])) { if (set.size>=count) break; if (c>0 && c!==ans) set.add(c); }
+    while (set.size < count) { const cand=Math.max(1, ans+randInt(-spread,spread)); if(cand!==ans) set.add(cand); }
     return shuffle([...set]);
   }
-  function makeStrChoices(ansStr, distractors) {
-    const set = new Set([ansStr]);
-    for (const d of shuffle(distractors)) { if (set.size >= 4) break; if (d !== ansStr) set.add(d); }
-    return shuffle([...set]);
-  }
-  function svgRect(labelW, labelH) {
-    return `<svg width="136" height="74" viewBox="0 0 136 74">
-      <rect x="14" y="12" width="76" height="44" fill="#38bdf8" fill-opacity="0.3" stroke="#fde047" stroke-width="2.5" rx="4"/>
-      <text x="52" y="68" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">${labelW}</text>
-      <text x="96" y="38" fill="#7dd3fc" font-size="12" font-weight="bold">${labelH}</text></svg>`;
-  }
-  function svgTriangle(base, height) {
-    const bTxt = L(`底 ${base}cm`, `Base ${base}cm`);
-    const hTxt = L(`高 ${height}cm`, `H ${height}cm`);
-    return `<svg width="142" height="74" viewBox="0 0 142 74">
-      <polygon points="16,58 92,58 58,12" fill="#a855f7" fill-opacity="0.3" stroke="#fde047" stroke-width="2.5"/>
-      <line x1="58" y1="12" x2="58" y2="58" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="3,3"/>
-      <text x="54" y="70" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">${bTxt}</text>
-      <text x="66" y="38" fill="#7dd3fc" font-size="11" font-weight="bold">${hTxt}</text></svg>`;
-  }
+  function makeStrChoices(ansStr, dists) { const set=new Set([ansStr]); for(const d of shuffle(dists)){if(set.size>=4)break;if(d!==ansStr)set.add(d);} return shuffle([...set]); }
+  function svgRect(w,h){return `<svg width="136" height="74" viewBox="0 0 136 74"><rect x="14" y="12" width="76" height="44" fill="#38bdf8" fill-opacity="0.3" stroke="#fde047" stroke-width="2.5" rx="4"/><text x="52" y="68" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">${w}</text><text x="96" y="38" fill="#7dd3fc" font-size="12" font-weight="bold">${h}</text></svg>`;}
+  function svgTriangle(b,h){return `<svg width="142" height="74" viewBox="0 0 142 74"><polygon points="16,58 92,58 58,12" fill="#a855f7" fill-opacity="0.3" stroke="#fde047" stroke-width="2.5"/><line x1="58" y1="12" x2="58" y2="58" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="3,3"/><text x="54" y="70" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">${L(`底 ${b}cm`,`Base ${b}cm`)}</text><text x="66" y="38" fill="#7dd3fc" font-size="11" font-weight="bold">${L(`高 ${h}cm`,`H ${h}cm`)}</text></svg>`;}
 
   class MathGenerator {
     constructor() { this.grade = saveData.grade || 3; this.topic = 'all'; this.streak = 0; }
     getBulletTimeSeconds() { return Math.max(16, 30 - (this.grade - 2) * 2); }
-    generate(mode = 'combat', optionCount = 4) {
-      const g = this.grade;
-      const topics = GRADE_TOPICS[g].filter(t => t.id !== 'all');
-      const chosen = (this.topic === 'all' || mode === 'puzzle') ? topics[randInt(0, topics.length - 1)].id : this.topic;
-      let text = '', ans = '', hint = '', choices = [], diagram = '';
+    generate(mode='combat', optionCount=4) {
+      const g = this.grade, topics = GRADE_TOPICS[g].filter(t=>t.id!=='all');
+      const chosen = (this.topic==='all'||mode==='puzzle') ? topics[randInt(0,topics.length-1)].id : this.topic;
+      let text='', ans='', hint='', choices=[], diagram='';
 
       if (mode === 'puzzle') {
-        const a = randInt(10, 20 + g * 8), b = randInt(6, 15 + g * 4);
-        ans = String(b); text = `${a} + ? = ${a + b}`;
-        hint = L(`試下用 ${a + b} 減去 ${a}，就會搵到答案！`, `Try subtracting ${a} from ${a + b}!`);
-        choices = makeNumChoices(b, optionCount).map(String);
-        return { text, ans, hint, choices, diagram: '', topic: chosen };
+        const a=randInt(10,20+g*8), b=randInt(6,15+g*4); ans=String(b); text=`${a} + ? = ${a+b}`;
+        hint=L(`試下用 ${a+b} 減去 ${a}！`,`Try ${a+b} minus ${a}!`);
+        return { text, ans, hint, choices: makeNumChoices(b, optionCount).map(String), diagram:'', topic:chosen };
       }
-
-      if (g === 2) {
-        if (chosen === 'addsub') {
-          const a = randInt(14, 48), b = randInt(8, 35);
-          if (Math.random() < 0.5) {
-            ans=String(a+b); text=`${a} + ${b} = ?`;
-            hint=L(`先加個位 ${a%10} + ${b%10}，記得進位呀！`, `Add the ones (${a%10} + ${b%10}) first, and remember to carry!`);
-            choices=makeNumChoices(a+b).map(String);
-          } else {
-            const big=Math.max(a,b)+12, sm=Math.min(a,b); ans=String(big-sm); text=`${big} - ${sm} = ?`;
-            hint=L(`由 ${big} 減去 ${sm}，唔夠減向十位借 10！`, `Subtract ${sm} from ${big}; borrow 10 if needed!`);
-            choices=makeNumChoices(big-sm).map(String);
-          }
-        } else if (chosen === 'mul2') {
-          const a=randInt(2,6), b=randInt(2,9); ans=String(a*b); text=`${a} × ${b} = ?`;
-          hint=L(`${a} 個 ${b} 加埋一齊係幾多？`, `What is ${a} groups of ${b} added together?`);
-          choices=makeNumChoices(a*b).map(String);
-        } else {
-          if (Math.random() < 0.5) {
-            const a=randInt(3,8), b=randInt(2,7); text=`${a} [ ? ] ${b} = ${a*b}`; ans='×';
-            hint=L(`結果比兩個數大好多，試下用乘號 ×！`, `The result is much bigger—try multiplication (×)!`);
-            choices=shuffle(['+','-','×','÷']);
-          } else {
-            const a=randInt(12,25), c=a+randInt(-3,5), sum=a+5;
-            ans=sum>c?'>':(sum<c?'<':'='); text=`${a} + 5 [ ? ] ${c}`;
-            hint=L(`先計左邊 ${a} + 5 = ${sum}，再同 ${c} 比較！`, `First compute ${a} + 5 = ${sum}, then compare with ${c}!`);
-            choices=['>','=','<','≠'];
-          }
-        }
-      } else if (g === 3) {
-        if (chosen === 'addsub3') {
-          const a=randInt(120,480), b=randInt(110,350); ans=String(a+b); text=`${a} + ${b} = ?`;
-          hint=L(`先加百位，再加十位同個位！`, `Add the hundreds, then tens, then ones!`);
-          choices=makeNumChoices(a+b,4,25).map(String);
-        } else if (chosen === 'muldiv3') {
-          if (Math.random()<0.5) {
-            const q=randInt(4,9), d=randInt(3,8), r=randInt(1,d-1), tot=q*d+r; ans=String(r);
-            text = L(`${tot} ÷ ${d} = ${q} ⋯ 餘數 ?`, `${tot} ÷ ${d} = ${q} R ?`);
-            hint = L(`${d} × ${q} = ${d*q}，${tot} 減去 ${d*q} 就係餘數！`, `${d} × ${q} = ${d*q}. Subtract ${d*q} from ${tot} to find the remainder!`);
-            choices=makeNumChoices(r,4,4).map(String);
-          } else {
-            const a=randInt(12,34), b=randInt(3,7); ans=String(a*b); text=`${a} × ${b} = ?`;
-            hint=L(`分開計：${Math.floor(a/10)*10} × ${b} + ${a%10} × ${b}！`, `Split it: (${Math.floor(a/10)*10} × ${b}) + (${a%10} × ${b})!`);
-            choices=makeNumChoices(a*b,4,15).map(String);
-          }
-        } else if (chosen === 'frac3') {
-          const den=randInt(5,9), n1=randInt(1,den-3), n2=randInt(1,den-n1); ans=`${n1+n2}/${den}`; text=`${n1}/${den} + ${n2}/${den} = ?`;
-          hint=L(`同分母分數相加，分母不變，分子 ${n1} + ${n2}！`, `Same denominator! Keep ${den} and add ${n1} + ${n2}!`);
-          choices=makeStrChoices(ans,[`${n1+n2}/${den*2}`,`${n1+n2+1}/${den}`,`${Math.max(1,n1+n2-1)}/${den}`,`${n1}/${den}`]);
-        } else {
-          const w=randInt(4,12), h=randInt(3,9), perim=(w+h)*2; ans=String(perim);
-          text = L(`長方形周界是多少 cm？`, `Find the perimeter (cm):`);
-          diagram=svgRect(`${w}cm`,`${h}cm`);
-          hint=L(`長方形周界 = (${w} + ${h}) × 2！`, `Perimeter = (${w} + ${h}) × 2!`);
-          choices=makeNumChoices(perim,4,8).map(String);
-        }
-      } else if (g === 4) {
-        if (chosen === 'mixed4') {
-          const a=randInt(4,12), b=randInt(3,8), c=randInt(2,6); ans=String(a+b*c); text=`${a} + ${b} × ${c} = ?`;
-          hint=L(`先乘除後加減！先計 ${b} × ${c} = ${b*c}！`, `Multiply before adding! First compute ${b} × ${c} = ${b*c}!`);
-          choices=makeNumChoices(a+b*c,4,12).map(String);
-        } else if (chosen === 'factor4') {
-          const ps=[[12,18,6,[4,5,9]],[16,24,8,[6,12,5]],[15,25,5,[3,10,15]],[18,27,9,[6,12,4]]];
-          const p=ps[randInt(0,ps.length-1)]; ans=String(p[2]);
-          text = L(`${p[0]} 和 ${p[1]} 的最大公因數是？`, `HCF (GCF) of ${p[0]} and ${p[1]}?`);
-          hint = L(`搵出同時整除 ${p[0]} 同 ${p[1]} 嘅最大數字！`, `Find the largest number that divides both ${p[0]} and ${p[1]}!`);
-          choices=makeStrChoices(ans,p[3].map(String));
-        } else if (chosen === 'area4') {
-          const w=randInt(5,14), h=randInt(4,10); ans=String(w*h);
-          text = L(`長方形面積是多少 cm²？`, `Find the area (cm²):`);
-          diagram=svgRect(`${w}cm`,`${h}cm`);
-          hint=L(`長方形面積 = 長 × 闊 = ${w} × ${h}！`, `Area = Length × Width = ${w} × ${h}!`);
-          choices=makeNumChoices(w*h,4,14).map(String);
-        } else {
-          const a=randInt(12,45)/10, b=randInt(11,35)/10, res=(a+b).toFixed(1); ans=res; text=`${a.toFixed(1)} + ${b.toFixed(1)} = ?`;
-          hint=L(`小數點對齊，由小數位開始相加！`, `Line up the decimal points and add the tenths first!`);
-          choices=makeStrChoices(res,[(a+b+0.2).toFixed(1),(a+b-0.1).toFixed(1),(a+b+1).toFixed(1),(a+b-0.5).toFixed(1)]);
-        }
-      } else if (g === 5) {
-        if (chosen === 'frac5') {
-          const ps=[[1,2,1,3,5,6],[1,2,1,4,3,4],[1,3,1,6,1,2],[2,3,1,6,5,6],[1,4,1,8,3,8]];
-          const p=ps[randInt(0,ps.length-1)]; ans=`${p[4]}/${p[5]}`; text=`${p[0]}/${p[1]} + ${p[2]}/${p[3]} = ?`;
-          hint=L(`先通分母，變成相同分母再相加！`, `Find a common denominator first, then add the numerators!`);
-          choices=makeStrChoices(ans,[`${p[0]+p[2]}/${p[1]+p[3]}`,`1/${p[5]}`,`${Math.min(p[5]-1,p[4]+1)}/${p[5]}`,`2/${p[5]}`]);
-        } else if (chosen === 'dec5') {
-          const a=randInt(12,35)/10, b=randInt(2,6), res=(a*b).toFixed(1); ans=res; text=`${a.toFixed(1)} × ${b} = ?`;
-          hint=L(`當整數乘：${Math.round(a*10)} × ${b}，再放返 1 個小數位！`, `Multiply ${Math.round(a*10)} × ${b}, then place 1 decimal digit!`);
-          choices=makeStrChoices(res,[(a*b+1).toFixed(1),(a*b-0.2).toFixed(1),(a*b*10).toFixed(1),(a*b+0.4).toFixed(1)]);
-        } else if (chosen === 'area5') {
-          const base=randInt(4,12)*2, height=randInt(3,9), area=(base*height)/2; ans=String(area);
-          text = L(`三角形面積是多少 cm²？`, `Find the triangle's area (cm²):`);
-          diagram=svgTriangle(base,height);
-          hint=L(`三角形面積 = 底 × 高 ÷ 2 = ${base} × ${height} ÷ 2！`, `Area = Base × Height ÷ 2 = ${base} × ${height} ÷ 2!`);
-          choices=makeNumChoices(area,4,12).map(String);
-        } else {
-          const k=randInt(2,6), x=randInt(3,10), add=randInt(4,15), tot=k*x+add; ans=String(x);
-          text = L(`${k}x + ${add} = ${tot}，x = ?`, `${k}x + ${add} = ${tot},  x = ?`);
-          hint = L(`先算 ${tot} - ${add} = ${tot-add}，再除以 ${k}！`, `First compute ${tot} - ${add} = ${tot-add}, then divide by ${k}!`);
-          choices=makeNumChoices(x,4,5).map(String);
-        }
+      if (g===2) {
+        if (chosen==='addsub') { const a=randInt(14,48),b=randInt(8,35); if(Math.random()<0.5){ans=String(a+b);text=`${a} + ${b} = ?`;hint=L(`先加個位 ${a%10}+${b%10}！`,`Add ones (${a%10}+${b%10}) first!`);choices=makeNumChoices(a+b).map(String);} else {const big=Math.max(a,b)+12,sm=Math.min(a,b);ans=String(big-sm);text=`${big} - ${sm} = ?`;hint=L(`由 ${big} 減去 ${sm}！`,`Subtract ${sm} from ${big}!`);choices=makeNumChoices(big-sm).map(String);} }
+        else if (chosen==='mul2') { const a=randInt(2,6),b=randInt(2,9); ans=String(a*b); text=`${a} × ${b} = ?`; hint=L(`${a} 個 ${b} 相加！`,`${a} groups of ${b}!`); choices=makeNumChoices(a*b).map(String); }
+        else { const a=randInt(3,8),b=randInt(2,7); text=`${a} [ ? ] ${b} = ${a*b}`; ans='×'; hint=L(`試下用乘號 ×！`,`Try multiplication (×)!`); choices=shuffle(['+','-','×','÷']); }
+      } else if (g===3) {
+        if (chosen==='addsub3') { const a=randInt(120,480),b=randInt(110,350); ans=String(a+b); text=`${a} + ${b} = ?`; hint=L(`先加百位再加十位個位！`,`Add hundreds, tens, then ones!`); choices=makeNumChoices(a+b,4,25).map(String); }
+        else if (chosen==='muldiv3') { const q=randInt(4,9),d=randInt(3,8),r=randInt(1,d-1),tot=q*d+r; ans=String(r); text=L(`${tot} ÷ ${d} = ${q} ⋯ 餘數 ?`,`${tot} ÷ ${d} = ${q} R ?`); hint=L(`${d}×${q}=${d*q}，用 ${tot} 減去佢！`,`${d}×${q}=${d*q}; subtract from ${tot}!`); choices=makeNumChoices(r,4,4).map(String); }
+        else if (chosen==='frac3') { const den=randInt(5,9),n1=randInt(1,den-3),n2=randInt(1,den-n1); ans=`${n1+n2}/${den}`; text=`${n1}/${den} + ${n2}/${den} = ?`; hint=L(`分母不變，分子 ${n1}+${n2}！`,`Keep ${den}, add ${n1}+${n2}!`); choices=makeStrChoices(ans,[`${n1+n2}/${den*2}`,`${n1+n2+1}/${den}`,`${Math.max(1,n1+n2-1)}/${den}`,`${n1}/${den}`]); }
+        else { const w=randInt(4,12),h=randInt(3,9),p=(w+h)*2; ans=String(p); text=L(`長方形周界是多少 cm？`,`Find the perimeter (cm):`); diagram=svgRect(`${w}cm`,`${h}cm`); hint=L(`周界 = (${w}+${h}) × 2！`,`Perimeter = (${w}+${h}) × 2!`); choices=makeNumChoices(p,4,8).map(String); }
+      } else if (g===4) {
+        if (chosen==='mixed4') { const a=randInt(4,12),b=randInt(3,8),c=randInt(2,6); ans=String(a+b*c); text=`${a} + ${b} × ${c} = ?`; hint=L(`先乘除後加減！先計 ${b}×${c}=${b*c}！`,`Multiply first: ${b}×${c}=${b*c}!`); choices=makeNumChoices(a+b*c,4,12).map(String); }
+        else if (chosen==='factor4') { const ps=[[12,18,6,[4,5,9]],[16,24,8,[6,12,5]],[15,25,5,[3,10,15]],[18,27,9,[6,12,4]]]; const p=ps[randInt(0,ps.length-1)]; ans=String(p[2]); text=L(`${p[0]} 和 ${p[1]} 的最大公因數是？`,`HCF of ${p[0]} and ${p[1]}?`); hint=L(`同時整除 ${p[0]} 同 ${p[1]} 嘅最大數！`,`Largest number dividing both ${p[0]} & ${p[1]}!`); choices=makeStrChoices(ans,p[3].map(String)); }
+        else if (chosen==='area4') { const w=randInt(5,14),h=randInt(4,10); ans=String(w*h); text=L(`長方形面積是多少 cm²？`,`Find the area (cm²):`); diagram=svgRect(`${w}cm`,`${h}cm`); hint=L(`面積 = ${w} × ${h}！`,`Area = ${w} × ${h}!`); choices=makeNumChoices(w*h,4,14).map(String); }
+        else { const a=randInt(12,45)/10,b=randInt(11,35)/10,res=(a+b).toFixed(1); ans=res; text=`${a.toFixed(1)} + ${b.toFixed(1)} = ?`; hint=L(`小數點對齊相加！`,`Align decimal points and add!`); choices=makeStrChoices(res,[(a+b+0.2).toFixed(1),(a+b-0.1).toFixed(1),(a+b+1).toFixed(1),(a+b-0.5).toFixed(1)]); }
+      } else if (g===5) {
+        if (chosen==='frac5') { const ps=[[1,2,1,3,5,6],[1,2,1,4,3,4],[1,3,1,6,1,2],[2,3,1,6,5,6],[1,4,1,8,3,8]]; const p=ps[randInt(0,ps.length-1)]; ans=`${p[4]}/${p[5]}`; text=`${p[0]}/${p[1]} + ${p[2]}/${p[3]} = ?`; hint=L(`先通分母再相加！`,`Find a common denominator first!`); choices=makeStrChoices(ans,[`${p[0]+p[2]}/${p[1]+p[3]}`,`1/${p[5]}`,`${Math.min(p[5]-1,p[4]+1)}/${p[5]}`,`2/${p[5]}`]); }
+        else if (chosen==='dec5') { const a=randInt(12,35)/10,b=randInt(2,6),res=(a*b).toFixed(1); ans=res; text=`${a.toFixed(1)} × ${b} = ?`; hint=L(`先計 ${Math.round(a*10)}×${b} 再放小數點！`,`Compute ${Math.round(a*10)}×${b} then place 1 decimal!`); choices=makeStrChoices(res,[(a*b+1).toFixed(1),(a*b-0.2).toFixed(1),(a*b*10).toFixed(1),(a*b+0.4).toFixed(1)]); }
+        else if (chosen==='area5') { const base=randInt(4,12)*2,height=randInt(3,9),area=(base*height)/2; ans=String(area); text=L(`三角形面積是多少 cm²？`,`Find triangle area (cm²):`); diagram=svgTriangle(base,height); hint=L(`面積 = ${base} × ${height} ÷ 2！`,`Area = ${base} × ${height} ÷ 2!`); choices=makeNumChoices(area,4,12).map(String); }
+        else { const k=randInt(2,6),x=randInt(3,10),add=randInt(4,15),tot=k*x+add; ans=String(x); text=L(`${k}x + ${add} = ${tot}，x = ?`,`${k}x + ${add} = ${tot},  x = ?`); hint=L(`先計 ${tot}-${add}=${tot-add}，再除以 ${k}！`,`Compute ${tot}-${add}=${tot-add}, then divide by ${k}!`); choices=makeNumChoices(x,4,5).map(String); }
       } else {
-        if (chosen === 'pct6') {
-          const price=randInt(4,12)*20, disc=[8,7,9,5][randInt(0,3)], res=price*disc/10, offPct=(10-disc)*10; ans=String(res);
-          text = L(`魔法藥水原價 $${price}，${disc} 折後售幾元？`, `Potion is $${price} with ${offPct}% off. Sale price?`);
-          hint = L(`${disc} 折即係原價 × ${disc*10}%！`, `${offPct}% off means you pay ${disc*10}% of $${price}!`);
-          choices=makeNumChoices(res,4,20).map(String);
-        } else if (chosen === 'avg6') {
-          const avg=randInt(12,25), d1=randInt(2,6), d2=randInt(1,5), nums=[avg-d1,avg+d1-d2,avg+d2]; ans=String(avg);
-          text = L(`${nums[0]}、${nums[1]}、${nums[2]} 的平均數是多少？`, `Average of ${nums[0]}, ${nums[1]}, and ${nums[2]}?`);
-          hint = L(`平均數 = 總和 (${nums[0]+nums[1]+nums[2]}) ÷ 3！`, `Average = Sum (${nums[0]+nums[1]+nums[2]}) ÷ 3!`);
-          choices=makeNumChoices(avg,4,6).map(String);
-        } else if (chosen === 'speed6') {
-          const spd=randInt(4,9)*10, hr=randInt(2,5), dist=spd*hr; ans=String(spd);
-          text = L(`快艇 ${hr} 小時行了 ${dist} km，速率是多少 km/h？`, `Boat travels ${dist} km in ${hr} hrs. Speed (km/h)?`);
-          hint = L(`速率 = 距離 ÷ 時間 = ${dist} ÷ ${hr}！`, `Speed = Distance ÷ Time = ${dist} ÷ ${hr}!`);
-          choices=makeNumChoices(spd,4,20).map(String);
-        } else {
-          const k=randInt(3,8), x=randInt(4,12), sub=randInt(3,10), res=k*x-sub; ans=String(x);
-          text = L(`${k}y - ${sub} = ${res}，y = ?`, `${k}y - ${sub} = ${res},  y = ?`);
-          hint = L(`先將 ${res} 加返 ${sub} = ${res+sub}，再除以 ${k}！`, `Add ${sub} to ${res} (= ${res+sub}), then divide by ${k}!`);
-          choices=makeNumChoices(x,4,5).map(String);
-        }
+        if (chosen==='pct6') { const price=randInt(4,12)*20,disc=[8,7,9,5][randInt(0,3)],res=price*disc/10,off=(10-disc)*10; ans=String(res); text=L(`藥水原價 $${price}，${disc} 折後售幾元？`,`Potion is $${price} at ${off}% off. Sale price?`); hint=L(`原價 × ${disc*10}%！`,`Pay ${disc*10}% of $${price}!`); choices=makeNumChoices(res,4,20).map(String); }
+        else if (chosen==='avg6') { const avg=randInt(12,25),d1=randInt(2,6),d2=randInt(1,5),nums=[avg-d1,avg+d1-d2,avg+d2]; ans=String(avg); text=L(`${nums[0]}、${nums[1]}、${nums[2]} 的平均數是？`,`Average of ${nums[0]}, ${nums[1]}, ${nums[2]}?`); hint=L(`總和 (${nums[0]+nums[1]+nums[2]}) ÷ 3！`,`Sum (${nums[0]+nums[1]+nums[2]}) ÷ 3!`); choices=makeNumChoices(avg,4,6).map(String); }
+        else if (chosen==='speed6') { const spd=randInt(4,9)*10,hr=randInt(2,5),dist=spd*hr; ans=String(spd); text=L(`${hr} 小時行了 ${dist} km，速率是多少 km/h？`,`Travels ${dist} km in ${hr} hrs. Speed (km/h)?`); hint=L(`速率 = ${dist} ÷ ${hr}！`,`Speed = ${dist} ÷ ${hr}!`); choices=makeNumChoices(spd,4,20).map(String); }
+        else { const k=randInt(3,8),x=randInt(4,12),sub=randInt(3,10),res=k*x-sub; ans=String(x); text=L(`${k}y - ${sub} = ${res}，y = ?`,`${k}y - ${sub} = ${res},  y = ?`); hint=L(`${res}+${sub}=${res+sub}，再除以 ${k}！`,`Add ${sub} (= ${res+sub}), then divide by ${k}!`); choices=makeNumChoices(x,4,5).map(String); }
       }
       return { text, ans, hint, choices, diagram, topic: chosen };
     }
@@ -733,9 +535,9 @@
   function makeOcta(r=0.5){const v=[[0,r,0],[r,0,0],[0,0,r],[-r,0,0],[0,0,-r],[0,-r,0]],f=[[0,2,1],[0,3,2],[0,4,3],[0,1,4],[5,1,2],[5,2,3],[5,3,4],[5,4,1]],p=[],n=[],idx=[];f.forEach((t,ti)=>{const a=v[t[0]],b=v[t[1]],c=v[t[2]],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;[a,b,c].forEach(pt=>{p.push(...pt);n.push(nx,ny,nz);});idx.push(ti*3,ti*3+1,ti*3+2);});return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};}
 
   const canvas = document.getElementById('gl'), gl = canvas.getContext('webgl', { antialias: true, alpha: false });
-  if (!gl) { alert('WebGL is not supported on this browser.'); return; }
+  if (!gl) { alert('WebGL is not supported.'); return; }
   const VS = `attribute vec3 aPos; attribute vec3 aNorm; uniform mat4 uProj, uView, uModel; varying vec3 vNorm, vWP; void main(){ vec4 wp=uModel*vec4(aPos,1.0); vWP=wp.xyz; vNorm=normalize(mat3(uModel)*aNorm); gl_Position=uProj*uView*wp; }`;
-  const FS = `precision mediump float; varying vec3 vNorm, vWP; uniform vec3 uColor, uEmissive, uCamPos, uSunDir, uFogColor; uniform float uAlpha; void main(){ vec3 N=normalize(vNorm),L=normalize(uSunDir),V=normalize(uCamPos-vWP); float ndl=dot(N,L),toon=ndl>0.45?1.02:(ndl>0.05?0.76:0.44); vec3 hemi=mix(vec3(0.28,0.36,0.52),vec3(0.96,0.99,1.0),N.y*0.5+0.5); float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.30; vec3 col=uColor*(toon*0.82+hemi*0.25)+vec3(0.88,0.98,1.0)*rim+uEmissive; float fog=clamp((length(uCamPos-vWP)-52.0)/82.0,0.0,0.78); gl_FragColor=vec4(mix(col,uFogColor,fog),uAlpha); }`;
+  const FS = `precision mediump float; varying vec3 vNorm, vWP; uniform vec3 uColor, uEmissive, uCamPos, uSunDir, uFogColor; uniform float uAlpha; void main(){ vec3 N=normalize(vNorm),L=normalize(uSunDir),V=normalize(uCamPos-vWP); float ndl=dot(N,L),toon=ndl>0.45?1.02:(ndl>0.05?0.76:0.44); vec3 hemi=mix(vec3(0.28,0.36,0.52),vec3(0.96,0.99,1.0),N.y*0.5+0.5); float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.30; vec3 col=uColor*(toon*0.82+hemi*0.25)+vec3(0.95,0.96,0.88)*rim+uEmissive; float fog=clamp((length(uCamPos-vWP)-54.0)/85.0,0.0,0.78); gl_FragColor=vec4(mix(col,uFogColor,fog),uAlpha); }`;
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
   const prog = gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); gl.useProgram(prog);
   const LOC = { aPos:gl.getAttribLocation(prog,'aPos'),aNorm:gl.getAttribLocation(prog,'aNorm'),uProj:gl.getUniformLocation(prog,'uProj'),uView:gl.getUniformLocation(prog,'uView'),uModel:gl.getUniformLocation(prog,'uModel'),uColor:gl.getUniformLocation(prog,'uColor'),uEmissive:gl.getUniformLocation(prog,'uEmissive'),uAlpha:gl.getUniformLocation(prog,'uAlpha'),uCamPos:gl.getUniformLocation(prog,'uCamPos'),uSunDir:gl.getUniformLocation(prog,'uSunDir'),uFogColor:gl.getUniformLocation(prog,'uFogColor') };
@@ -746,147 +548,170 @@
   function drawPart(pMat,geo,pos,rot,sc,col,em=[0,0,0],alpha=1){Mat4.fromTRS(tmpMat,pos,rot,sc);if(pMat){Mat4.multiply(childMat,pMat,tmpMat);drawMesh(geo,childMat,col,em,alpha);}else drawMesh(geo,tmpMat,col,em,alpha);}
 
   // =========================================================================
-  // 6. GAME STATE
+  // 6. FOUR COMPLETELY DISTINCT 3D WORLDS STATE
   // =========================================================================
   const state = {
     started: false, victory: false,
-    worldId: saveData.worldId || 'sky',
+    worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean'
     hearts: 3, maxHearts: 3, time: 0, timeScale: 1.0,
-    camYaw: 0, camPitch: 0.44, camDist: 11.8, camPos: [0,6,12], hintTimer: 0,
+    camYaw: 0, camPitch: 0.44, camDist: 12.2, camPos: [0,6,12], hintTimer: 0,
     player: { x:0,y:0,z:5,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,coyoteTimer:0,jumpBufTimer:0,walkPhase:0,castAnim:0,safeX:0,safeY:0,safeZ:5,targetPos:null },
     fairy: { x:1.2, y:2.0, z:5 },
-    bridgeUnlocked: false, bridgeAnim: 0, bridgePuzzle: null,
+    stageUnlocked: false, bridgeAnim: 0, bridgePuzzle: null,
     pads: [
       { x:-3.2, z:-6.5, val:'0', active:false, hold:0, triggered:false },
       { x: 0.0, z:-7.2, val:'0', active:false, hold:0, triggered:false },
       { x: 3.2, z:-6.5, val:'0', active:false, hold:0, triggered:false }
     ],
-    coralLocks: [
-      { id:'cl_left', zh:'粉紅珊瑚水晶鎖', en:'Pink Coral Crystal', x:-6.5, y:1.4, z:1.4, unlocked:false, eq:null },
-      { id:'cl_right', zh:'青藍珊瑚水晶鎖', en:'Cyan Coral Crystal', x: 6.5, y:1.4, z:1.4, unlocked:false, eq:null }
+    // Stage-specific interactive locks (Pyramid Obelisks / Lava Valves / Ocean Twin Corals)
+    locks: [],
+    // Stage 2: Wind Jump Boost Pads
+    jumpPads: [],
+    // Stage 3: Rotating Lava Gears
+    gears: [
+      { cx:-7.2, cz:-12.5, r:4.4, ang:0, spd: 0.55 },
+      { cx: 7.2, cz:-12.5, r:4.4, ang:1, spd:-0.55 }
     ],
+    // Stage 4: Moving Jellyfish Ferry
     jellyPlat: { x:0, y:0, z:-15.5, prevX:0, prevZ:-15.5 },
+
     sprint: { active:false, timer:0, collected:0, total:8, stars:[], ringX:0, ringZ:8.2 },
-    boss: { active:true, zh:'暗影大法師', en:'Shadow Archmage', hp:3, maxHp:3, eq:null, introShown:false },
-    monsters: [], chests: [], altars: [], pickups: [], orbs: [], particles: [], bubbles: [],
+    boss: { active:true, zh:'', en:'', x:0, y:0, z:-37, hp:3, maxHp:3, eq:null, introShown:false },
+    monsters: [], chests: [], altars: [], pickups: [], orbs: [], particles: [], ambientMotes: [],
     activeEncounter: null
   };
-  for (let i=0;i<26;i++) state.bubbles.push({ x:randInt(-28,28), y:randInt(-8,16), z:randInt(-50,12), r:0.22+Math.random()*0.38, spd:0.8+Math.random()*1.1 });
+  for (let i=0;i<28;i++) state.ambientMotes.push({ x:randInt(-28,28), y:randInt(-4,16), z:randInt(-42,14), r:0.2+Math.random()*0.35, spd:0.7+Math.random()*1.1 });
 
-  const SKY_TREES = [{x:-8.0,y:0,z:-1.5,s:1.2},{x:-8.2,y:0,z:4.5,s:1.05},{x:7.8,y:0,z:2.8,s:1.25},{x:7.2,y:0,z:-4.2,s:1.05},{x:-7.0,y:0,z:-27.5,s:1.2},{x:7.2,y:0,z:-27.8,s:1.15}];
-  const OCEAN_CORALS = [{x:-7.8,y:0,z:-1.8,s:1.2,col:[0.98,0.42,0.58]},{x:-7.6,y:0,z:4.8,s:1.1,col:[1.0,0.62,0.22]},{x:7.8,y:0,z:2.5,s:1.3,col:[0.25,0.92,0.78]},{x:7.0,y:0,z:-4.0,s:1.05,col:[0.88,0.45,0.98]},{x:-6.8,y:0,z:-27.2,s:1.25,col:[1.0,0.50,0.62]},{x:7.2,y:0,z:-28.0,s:1.15,col:[0.28,0.95,0.85]}];
-  const OCEAN_PILLARS = [{x:-9.2,z:-6.5,h:4.2},{x:9.2,z:-6.5,h:3.6},{x:-8.5,z:-24.5,h:4.8},{x:8.5,z:-24.5,h:4.5},{x:-6.2,z:-36.2,h:5.5},{x:6.2,z:-36.2,h:5.5}];
+  const SKY_TREES = [{x:-8,y:0,z:-1.5,s:1.2},{x:-8.2,y:0,z:4.5,s:1.05},{x:7.8,y:0,z:2.8,s:1.25},{x:7.2,y:0,z:-4.2,s:1.05},{x:-7,y:0,z:-27.5,s:1.2},{x:7.2,y:0,z:-27.8,s:1.15}];
   const CLOUDS = [{x:-24,y:-3,z:-8,s:4.5,spd:0.25},{x:26,y:-1,z:-18,s:5.2,spd:0.18},{x:-20,y:4,z:-42,s:6.0,spd:0.22},{x:22,y:2,z:12,s:4.0,spd:0.2}];
-  const DISTANT_ISLANDS = [{x:-28,y:4,z:-30,r:5.5},{x:30,y:2,z:-38,r:6.2},{x:-16,y:8,z:-60,r:4.5}];
 
-  // =========================================================================
-  // 7. LANGUAGE REFRESH & WORLD INIT
-  // =========================================================================
   function applyLanguageUI() {
     document.documentElement.lang = isEN() ? 'en' : 'zh-Hant';
     document.getElementById('btn-lang').textContent = isEN() ? '🌐 中文' : '🌐 EN';
-
     const mapSel = document.getElementById('map-select');
-    mapSel.innerHTML = `
-      <option value="sky" ${state.worldId==='sky'?'selected':''}>${L('☁️ 第 1–3 章：雲端數學島','☁️ Ch 1–3: Sky Island')}</option>
-      <option value="ocean" ${state.worldId==='ocean'?'selected':''}>${L('🌊 第 4 章：星辰海底神殿','🌊 Ch 4: Sunken Temple')}</option>
-    `;
-
+    mapSel.innerHTML = WORLDS.map(w => `<option value="${w.id}" ${state.worldId===w.id?'selected':''}>${w.icon} ${isEN()?w.en:w.zh}</option>`).join('');
     const gSel = document.getElementById('grade-select');
     gSel.innerHTML = [2,3,4,5,6].map(g => {
-      const sec = 30 - (g - 2) * 2;
-      const zhName = ['','','小二','小三','小四','小五','小六'][g];
-      return `<option value="${g}" ${mathGen.grade===g?'selected':''}>${L(`${zhName} P${g} (${sec}秒)`,`Grade ${g} / P${g} (${sec}s)`)}</option>`;
+      const sec = 30 - (g - 2)*2, zh = ['','','小二','小三','小四','小五','小六'][g];
+      return `<option value="${g}" ${mathGen.grade===g?'selected':''}>${L(`${zh} P${g} (${sec}s)`,`P${g} / G${g} (${sec}s)`)}</option>`;
     }).join('');
-
     populateTopics();
     document.getElementById('btn-sound').textContent = sfx.enabled ? L('🔊 音效','🔊 SFX') : L('🔇 靜音','🔇 Mute');
     document.getElementById('btn-shop').textContent = L('🛍️ 商店','🛍️ Shop');
     document.getElementById('btn-book').textContent = L('📖 魔法書','📖 Book');
     document.getElementById('dash-btn-label').textContent = L('🔒 家長報告','🔒 Parent');
-    document.getElementById('btn-dash').title = L('長按 1.5 秒開啟家長報告','Hold 1.5s to open Parent Report');
     document.getElementById('btn-reset').textContent = L('↻ 重來','↻ Reset');
     document.getElementById('btn-jump').textContent = L('跳躍','Jump');
-    document.getElementById('combat-keys-hint').textContent = L('按數字鍵 1–4 或點擊施法','Press 1–4 or Click to Cast');
-    document.getElementById('controls-help').innerHTML = L(
-      '<b>點擊地面</b> 自動跑過去　<b>WASD/方向鍵</b> 移動　<b>空白鍵</b> 跳躍　<b>F</b> 互動　<b>拖曳畫面</b> 轉視角',
-      '<b>Click Ground</b> Walk　<b>WASD/Arrows</b> Move　<b>Space</b> Jump　<b>F</b> Interact　<b>Drag</b> Rotate Camera'
-    );
+    document.getElementById('combat-keys-hint').textContent = L('按數字鍵 1–4 或點擊施法','Press 1–4 or Click');
+    document.getElementById('controls-help').innerHTML = L('<b>點擊地面</b> 移動　<b>WASD</b> 跑步　<b>空白鍵</b> 跳躍　<b>F</b> 互動　<b>拖曳</b> 轉視角','<b>Click Ground</b> Walk　<b>WASD</b> Move　<b>Space</b> Jump　<b>F</b> Interact　<b>Drag</b> Camera');
 
-    // Refresh active questions in new language
-    if (!state.bridgeUnlocked) setupBridgePuzzle();
-    state.coralLocks.forEach(cl => { if (!cl.unlocked) cl.eq = mathGen.generate('combat', 4); });
-    state.monsters.forEach(m => { if (m.alive) m.eq = mathGen.generate('combat', 4); });
-    state.boss.eq = mathGen.generate('combat', 4);
-
-    updateHUD();
-    updateQuest();
+    if (!state.stageUnlocked && state.worldId === 'sky') setupBridgePuzzle();
+    state.locks.forEach(l => { if(!l.unlocked) l.eq = mathGen.generate('combat',4); });
+    state.monsters.forEach(m => { if(m.alive) m.eq = mathGen.generate('combat',4); });
+    state.boss.eq = mathGen.generate('combat',4);
+    updateHUD(); updateQuest();
   }
 
   function populateTopics() {
-    const sel = document.getElementById('topic-select');
-    const prev = mathGen.topic;
+    const sel = document.getElementById('topic-select'), prev = mathGen.topic;
     sel.innerHTML = '';
-    GRADE_TOPICS[mathGen.grade].forEach(t => {
-      const o = document.createElement('option');
-      o.value = t.id; o.textContent = isEN() ? t.en : t.zh;
-      sel.appendChild(o);
-    });
-    sel.value = GRADE_TOPICS[mathGen.grade].some(t => t.id === prev) ? prev : 'all';
-    mathGen.topic = sel.value;
+    GRADE_TOPICS[mathGen.grade].forEach(t => { const o=document.createElement('option'); o.value=t.id; o.textContent=isEN()?t.en:t.zh; sel.appendChild(o); });
+    sel.value = GRADE_TOPICS[mathGen.grade].some(t=>t.id===prev) ? prev : 'all'; mathGen.topic = sel.value;
   }
 
+  // =========================================================================
+  // 7. INIT EACH OF THE 4 DISTINCT WORLDS
+  // =========================================================================
   function initWorld(worldId = state.worldId, showStory = false) {
     state.worldId = worldId; saveData.worldId = worldId; persistSave();
     state.victory = false; state.hearts = 3; state.timeScale = 1.0; state.activeEncounter = null;
     state.sprint.active = false; document.getElementById('sprint-hud').classList.remove('active');
     closeCombatUI();
-
-    Object.assign(state.player, { x:0,y:0,z:5.0,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,coyoteTimer:0,jumpBufTimer:0,walkPhase:0,castAnim:0,safeX:0,safeY:0,safeZ:5.0,targetPos:null });
-    state.camYaw = 0; state.bridgeUnlocked = false; state.bridgeAnim = 0;
-    setupBridgePuzzle();
-    state.coralLocks.forEach(cl => { cl.unlocked = false; cl.eq = mathGen.generate('combat', 4); });
-    state.sprint.ringX = 0; state.sprint.ringZ = 8.2;
-
-    if (worldId === 'ocean') {
-      state.boss = { active:true, zh:'潮汐海龍王', en:'Tidal Leviathan', hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
-      state.monsters = [
-        { id:'om1', zh:'深海墨魚怪', en:'Deep Ink Squid', kind:'squid', x:5.6, y:0, z:-2.4, homeX:5.6, homeZ:-2.4, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
-        { id:'om2', zh:'電光水母怪', en:'Volt Jellyfish', kind:'jelly', x:-4.2, y:0, z:-27.0, homeX:-4.2, homeZ:-27.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:1.8 },
-        { id:'om3', zh:'珊瑚蟹守衛', en:'Coral Guard', kind:'squid', x:4.2, y:0, z:-30.8, homeX:4.2, homeZ:-30.8, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:3.6 }
-      ];
-      state.chests = [{id:'oc1',x:-6.5,y:1.4,z:4.4,opened:false,openAnim:0},{id:'oc2',x:6.5,y:1.4,z:4.4,opened:false,openAnim:0},{id:'oc3',x:-7.4,y:0,z:-33.5,opened:false,openAnim:0}];
-      state.altars = [
-        { id:'mem', x:-5.8, z:-4.2, zh:'🐚 深海珍珠記憶陣', en:'🐚 Pearl Memory Shrine', done:false },
-        { id:'catch', x:6.2, z:-33.2, zh:'🐠 泡泡星光接寶戰', en:'🐠 Bubble Star Catcher', done:false }
-      ];
-      if (showStory) {
-        playDialogue([
-          { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'我們抵達「第四章：星辰海底神殿」了！這裡重力更輕盈，跳得更高喔！', en:'Welcome to Chapter 4: Starlight Sunken Temple! Gravity is lighter underwater so you jump higher!' },
-          { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'前面的深海水門被鎖住了⋯⋯要怎樣才能啟動漂浮水母平台呢？', en:'The water gate is sealed... how do we activate the floating jellyfish platform?' },
-          { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'跳上左右兩座「珊瑚高台」，解開粉紅與青藍兩顆水晶鎖，水門就會打開！', en:'Jump onto both Coral Terraces and unlock the Pink and Cyan Crystals to raise the bridge!' }
-        ]);
-      }
-    } else {
-      state.boss = { active:true, zh:'暗影大法師', en:'Shadow Archmage', hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
-      state.monsters = [
-        { id:'m1', zh:'暗影史萊姆', en:'Shadow Slime', kind:'slime', x:5.2, y:0, z:-0.5, homeX:5.2, homeZ:-0.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
-        { id:'m2', zh:'紫影小惡魔', en:'Shadow Imp', kind:'imp', x:-4.0, y:0, z:-27.2, homeX:-4.0, homeZ:-27.2, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:2.1 },
-        { id:'m3', zh:'遺跡守衛怪', en:'Ruin Guardian', kind:'slime', x:4.0, y:0, z:-30.5, homeX:4.0, homeZ:-30.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:4.2 }
-      ];
-      state.chests = [{id:'c1',x:-6.5,y:1.4,z:3.5,opened:false,openAnim:0},{id:'c2',x:-7.5,y:0,z:-33.5,opened:false,openAnim:0},{id:'c3',x:7.0,y:0,z:-25.0,opened:false,openAnim:0}];
-      state.altars = [
-        { id:'mem', x:-5.8, z:-3.2, zh:'🧩 記憶符文配對陣', en:'🧩 Rune Memory Match', done:false },
-        { id:'catch', x:6.2, z:-33.2, zh:'🌟 星光接寶石祭壇', en:'🌟 Starfall Catcher', done:false }
-      ];
-      if (showStory) {
-        playDialogue([
-          { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'見習魔法使，歡迎來到雲端「魔法數學島」！島上的斷橋被暗影大法師鎖上了數字符文。', en:'Welcome to Sky Math Island! The Shadow Archmage sealed the ancient bridge with number runes.' },
-          { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'交給我吧！我會用數學魔法解開符文石台，還會挑戰南邊的「3D 追逐星光賽跑」！', en:'Leave it to me! I will solve the stepping pads and try the 3D Starlight Sprint too!' }
-        ]);
-      }
-    }
+    state.stageUnlocked = false; state.bridgeAnim = 0; state.locks = []; state.jumpPads = [];
     state.pickups = []; state.orbs = []; state.particles = [];
+
+    if (worldId === 'sky') {
+      // STAGE 1: SKY MEADOW ISLAND (Classic Stepping-Pad Bridge)
+      Object.assign(state.player, { x:0,y:0,z:5,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:5,targetPos:null });
+      setupBridgePuzzle();
+      state.sprint.ringX = 0; state.sprint.ringZ = 8.4;
+      state.boss = { active:true, zh:'暗影大法師', en:'Shadow Archmage', x:0, y:0.65, z:-37.2, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'s1', zh:'暗影史萊姆', en:'Shadow Slime', kind:'slime', x:5.2, y:0, z:-0.5, homeX:5.2, homeZ:-0.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'s2', zh:'紫影小惡魔', en:'Shadow Imp', kind:'imp', x:-4.0, y:0, z:-27.2, homeX:-4.0, homeZ:-27.2, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:2 },
+        { id:'s3', zh:'遺跡守衛怪', en:'Ruin Guardian', kind:'slime', x:4.0, y:0, z:-30.5, homeX:4.0, homeZ:-30.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:4 }
+      ];
+      state.chests = [{id:'sc1',x:-6.5,y:1.4,z:3.5,opened:false,openAnim:0},{id:'sc2',x:-7.5,y:0,z:-33.5,opened:false,openAnim:0}];
+      state.altars = [{id:'mem',x:-5.8,z:-3.2,zh:'🧩 記憶符文配對陣',en:'🧩 Rune Memory Match',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'歡迎來到第 1 關「☁️ 晨曦浮空島」！站上石門前正確數字石台就能拼合斷橋！', en:'Welcome to Stage 1: Sky Meadow! Stand on the right number pad to assemble the bridge!' }
+      ]);
+    }
+    else if (worldId === 'pyramid') {
+      // STAGE 2: GOLDEN PYRAMID LABYRINTH (Square Desert Courtyard + 3-Tier Pyramid Climb + Wind Jump Pads!)
+      Object.assign(state.player, { x:0,y:0,z:12,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:12,targetPos:null });
+      state.sprint.ringX = -9.5; state.sprint.ringZ = 10.5;
+      state.locks = [
+        { id:'p_ob1', zh:'太陽方尖碑 (啟動 1 層彈跳風陣)', en:'Sun Obelisk (Tier 1 Jump Pad)', x:-7.5, y:0, z:3.5, unlocked:false, eq:mathGen.generate('combat',4), boostIdx:0 },
+        { id:'p_ob2', zh:'星月方尖碑 (啟動 2 層彈跳風陣)', en:'Moon Obelisk (Tier 2 Jump Pad)', x: 6.0, y:1.8, z:-6.0, unlocked:false, eq:mathGen.generate('combat',4), boostIdx:1 }
+      ];
+      state.jumpPads = [
+        { x: 0, y: 0.1, z: 2.2, vy: 11.2, vz: -5.5, active: false, labelZh:'🌪️ 1 層彈跳風陣', labelEn:'🌪️ Tier 1 Boost' },
+        { x: 0, y: 1.9, z: -3.2, vy: 11.4, vz: -5.5, active: false, labelZh:'🌪️ 登頂彈跳風陣', labelEn:'🌪️ Summit Boost' }
+      ];
+      state.boss = { active:true, zh:'獅身人面算術王', en:'Sphinx Guardian', x:0, y:3.6, z:-10.5, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'p1', zh:'黃金木乃伊', en:'Golden Mummy', kind:'mummy', x:7.5, y:0, z:5.5, homeX:7.5, homeZ:5.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'p2', zh:'沙漠聖甲蟲', en:'Desert Scarab', kind:'scarab', x:-5.5, y:1.8, z:-6.0, homeX:-5.5, homeZ:-6.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:1.7 }
+      ];
+      state.chests = [{id:'pc1',x:9.8,y:0,z:11.0,opened:false,openAnim:0},{id:'pc2',x:-6.2,y:1.8,z:-12.5,opened:false,openAnim:0}];
+      state.altars = [{id:'catch',x:9.5,z:1.5,zh:'🌟 綠洲星光接寶戰',en:'🌟 Oasis Star Catcher',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'🏜️', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'歡迎來到第 2 關「黃金金字塔」！這座巨型三層金字塔高聳入雲！', en:'Welcome to Stage 2: Golden Pyramid! A giant 3-tier pyramid towers ahead!' },
+        { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'好高呀！解開「太陽方尖碑」啟動魔法彈跳風陣，就能一飛沖天登上金字塔頂端！', en:'Unlock the Sun & Moon Obelisks to power up the Wind Jump Pads and launch to the summit!' }
+      ]);
+    }
+    else if (worldId === 'lava') {
+      // STAGE 3: LAVA GEAR FORTRESS (Triangle Obsidian Islands + 2 Spinning Lava Gears + Central Forge!)
+      Object.assign(state.player, { x:0,y:0,z:6,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6,targetPos:null });
+      state.sprint.ringX = 0; state.sprint.ringZ = 9.5;
+      state.locks = [
+        { id:'lv_l', zh:'西側冷卻閥門', en:'West Cooling Valve', x:-12.5, y:0, z:-19.5, unlocked:false, eq:mathGen.generate('combat',4) },
+        { id:'lv_r', zh:'東側冷卻閥門', en:'East Cooling Valve', x: 12.5, y:0, z:-19.5, unlocked:false, eq:mathGen.generate('combat',4) }
+      ];
+      state.boss = { active:true, zh:'炎魔齒輪王', en:'Inferno Gear King', x:0, y:0.6, z:-28.5, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'l1', zh:'熔岩火球怪', en:'Magma Imp', kind:'magma', x:-10.0, y:0, z:-23.5, homeX:-10.0, homeZ:-23.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'l2', zh:'黑曜石巨人', en:'Obsidian Golem', kind:'golem', x:10.0, y:0, z:-23.5, homeX:10.0, homeZ:-23.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:2.2 }
+      ];
+      state.chests = [{id:'lc1',x:-14.5,y:0,z:-24.5,opened:false,openAnim:0},{id:'lc2',x:14.5,y:0,z:-24.5,opened:false,openAnim:0}];
+      state.altars = [{id:'mem',x:5.8,z:2.5,zh:'🔥 熔岩符文記憶陣',en:'🔥 Forge Rune Match',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'🌋', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'好熱啊！我們到了第 3 關「熔岩齒輪要塞」！腳下是滾燙的岩漿海！', en:'Whoa, it is hot! Welcome to Stage 3: Lava Gear Fortress above a molten lake!' },
+        { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'看！左右兩邊有「旋轉巨型石齒輪」！跳上齒輪前往東西兩島打開冷卻閥門，就能直通炎魔核心！', en:'Ride the spinning Stone Gears to both side islands, open the Cooling Valves, and face the Inferno King!' }
+      ]);
+    }
+    else {
+      // STAGE 4: STARLIGHT SUNKEN TEMPLE (Cross-Shaped Atlantis Plaza + Twin Coral Locks + Moving Jellyfish Ferry!)
+      Object.assign(state.player, { x:0,y:0,z:6,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6,targetPos:null });
+      state.sprint.ringX = 0; state.sprint.ringZ = 9.2;
+      state.locks = [
+        { id:'cl_l', zh:'西翼粉紅珊瑚鎖', en:'West Pink Coral Lock', x:-12.0, y:1.2, z:-1.0, unlocked:false, eq:mathGen.generate('combat',4) },
+        { id:'cl_r', zh:'東翼青藍珊瑚鎖', en:'East Cyan Coral Lock', x: 12.0, y:1.2, z:-1.0, unlocked:false, eq:mathGen.generate('combat',4) }
+      ];
+      state.boss = { active:true, zh:'潮汐海龍王', en:'Tidal Leviathan', x:0, y:0.65, z:-34.5, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'o1', zh:'深海墨魚怪', en:'Deep Ink Squid', kind:'squid', x:-9.0, y:1.2, z:-1.0, homeX:-9.0, homeZ:-1.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'o2', zh:'電光水母怪', en:'Volt Jellyfish', kind:'jelly', x: 9.0, y:1.2, z:-1.0, homeX: 9.0, homeZ:-1.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:1.8 },
+        { id:'o3', zh:'珊瑚守衛', en:'Coral Guard', kind:'squid', x: 0.0, y:0.0, z:-26.5, homeX: 0.0, homeZ:-26.5, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:3.4 }
+      ];
+      state.chests = [{id:'oc1',x:-14.0,y:1.2,z:-1.0,opened:false,openAnim:0},{id:'oc2',x:14.0,y:1.2,z:-1.0,opened:false,openAnim:0}];
+      state.altars = [{id:'catch',x:5.2,z:4.8,zh:'🐠 泡泡星光接寶戰',en:'🐠 Bubble Star Catcher',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'🌊', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'歡迎來到第 4 關「星辰海底神殿」！這是一座十字形亞特蘭提斯廣場！', en:'Welcome to Stage 4: Starlight Sunken Temple—a cross-shaped Atlantis plaza!' },
+        { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'先探索東西兩側的珊瑚長翼解開雙水晶鎖，就能召喚「漂浮水母渡輪」渡海挑戰海龍王！', en:'Unlock both West & East Coral Wings to summon the Jellyfish Ferry across the trench!' }
+      ]);
+    }
     applyLanguageUI();
   }
 
@@ -896,39 +721,79 @@
   }
 
   function startStarlightSprint() {
+    const p = state.player;
     const spots = [
-      {x:-6.5, y:2.1, z:3.5}, {x:6.5, y:state.worldId==='ocean'?2.1:0.8, z:3.5},
-      {x:-4.5, y:0.8, z:7.0}, {x:4.5, y:0.8, z:7.0}, {x:-6.8, y:0.8, z:-3.0}, {x:6.8, y:0.8, z:-3.0},
-      {x:0.0,  y:0.8, z:-4.2}, {x:0.0,  y:0.8, z:1.2}
-    ];
+      {x:p.x-5, y:0.8, z:p.z-3}, {x:p.x+5, y:0.8, z:p.z-3}, {x:p.x-3, y:0.8, z:p.z-7}, {x:p.x+3, y:0.8, z:p.z-7},
+      {x:p.x-6, y:0.8, z:p.z+1}, {x:p.x+6, y:0.8, z:p.z+1}, {x:p.x,   y:0.8, z:p.z-9}, {x:p.x,   y:0.8, z:p.z-1}
+    ].map(s => { const gh = getGroundHeight(s.x, s.z); return { x:s.x, y:(gh>-50?gh:0)+0.85, z:s.z, got:false }; });
     state.sprint.active = true; state.sprint.timer = 25.0; state.sprint.collected = 0; state.sprint.total = spots.length;
-    state.sprint.stars = spots.map(s => ({ ...s, got: false }));
+    state.sprint.stars = spots;
     document.getElementById('sprint-hud').classList.add('active'); sfx.unlock();
-    showFairyHint(L('3D 追逐星光開始！快跑跳收集島上 8 顆發光星星！', '3D Starlight Sprint started! Run and jump to collect all 8 glowing stars!'), 3.5);
+    showFairyHint(L('3D 追逐星光開始！25 秒內收集 8 顆發光星星！', '3D Starlight Sprint! Collect 8 glowing stars in 25s!'), 3.2);
   }
 
+  // =========================================================================
+  // 8. STAGE-SPECIFIC 3D TERRAIN COLLISION (4 Unique Geometries!)
+  // =========================================================================
   function getGroundHeight(x, z) {
-    if (Math.hypot(x - (-6.5), z - 3.5) < 3.1) return 1.4;
-    if (state.worldId === 'ocean' && Math.hypot(x - 6.5, z - 3.5) < 3.1) return 1.4;
-    if (Math.hypot(x, z) < 11.4) return 0.0;
-    if (state.worldId === 'ocean' && state.bridgeUnlocked) {
-      if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.6) return 0.25;
-      if (Math.abs(x) < 2.6 && z <= -10.0 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
-    } else if (state.bridgeUnlocked && state.bridgeAnim > 0.75 && Math.abs(x) < 2.6 && z <= -10.0 && z >= -22.2) return 0.0;
-    if (Math.hypot(x, z - (-31.0)) < 10.6) { if (Math.hypot(x, z - (-36.8)) < 3.6) return 0.65; return 0.0; }
+    const w = state.worldId;
+    if (w === 'sky') {
+      if (Math.hypot(x + 6.5, z - 3.5) < 3.1) return 1.4;
+      if (Math.hypot(x, z) < 11.4) return 0.0;
+      if (state.stageUnlocked && state.bridgeAnim > 0.75 && Math.abs(x) < 2.6 && z <= -10.0 && z >= -22.2) return 0.0;
+      if (Math.hypot(x, z + 31.0) < 10.6) return Math.hypot(x, z + 36.8) < 3.6 ? 0.65 : 0.0;
+      return -999;
+    }
+    if (w === 'pyramid') {
+      // Summit Tier 3 (y = 3.6): x in [-4.5, 4.5], z in [-14.5, -6.5]
+      if (Math.abs(x) <= 4.6 && z >= -14.6 && z <= -6.4) return 3.6;
+      // Middle Tier 2 (y = 1.8): x in [-8.2, 8.2], z in [-16.5, -2.5]
+      if (Math.abs(x) <= 8.2 && z >= -16.5 && z <= -2.5) return 1.8;
+      // Wide Square Desert Oasis Courtyard (y = 0.0): x in [-13.5, 13.5], z in [-19, 15.5]
+      if (Math.abs(x) <= 13.5 && z >= -19.0 && z <= 15.5) return 0.0;
+      return -999;
+    }
+    if (w === 'lava') {
+      // South Spawn Rock (circle at 0, 5.5, r=6.8)
+      if (Math.hypot(x, z - 5.5) < 6.8) return 0.0;
+      // 2 Rotating Giant Stone Gears!
+      for (const g of state.gears) {
+        if (Math.hypot(x - g.cx, z - g.cz) < g.r + 0.35) return 0.1;
+      }
+      // Stepping bridge rocks connecting South -> Gears -> West/East
+      if (Math.abs(x + 5.5) < 2.2 && z <= -1.0 && z >= -8.5) return 0.0;
+      if (Math.abs(x - 5.5) < 2.2 && z <= -1.0 && z >= -8.5) return 0.0;
+      // West & East Valve Islands
+      if (Math.hypot(x + 11.5, z + 21.5) < 6.5) return 0.0;
+      if (Math.hypot(x - 11.5, z + 21.5) < 6.5) return 0.0;
+      // Unlocked Obsidian Lava Bridges from West/East to North Boss Core
+      if (state.stageUnlocked && Math.abs(x) < 9.5 && z <= -24.5 && z >= -31.5) return 0.0;
+      // Central-North Volcano Boss Core Island
+      if (Math.hypot(x, z + 28.5) < 6.2) return 0.6;
+      return -999;
+    }
+    // Stage 4: Cross-Shaped Atlantis Sunken Temple!
+    if (Math.hypot(x, z - 1.0) < 7.6) return 0.0; // Central Plaza
+    if (Math.abs(x) < 3.4 && z >= 6.0 && z <= 11.5) return 0.0; // South Entrance
+    // West & East Raised Coral Wings (y = 1.2)
+    if (x >= -15.5 && x <= -6.2 && Math.abs(z + 1.0) < 3.2) return 1.2;
+    if (x >=  6.2 && x <=  15.5 && Math.abs(z + 1.0) < 3.2) return 1.2;
+    // Moving Jellyfish Ferry + Crystal Causeway
+    if (state.stageUnlocked) {
+      if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.8) return 0.25;
+      if (Math.abs(x) < 2.4 && z <= -6.2 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
+    }
+    // North Abyss Sanctuary
+    if (Math.hypot(x, z + 30.5) < 9.0) return Math.hypot(x, z + 34.5) < 3.6 ? 0.65 : 0.0;
     return -999;
   }
 
   function spawnParticles(x,y,z,color,count=14,speed=4.5){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,spd=(0.35+Math.random()*0.65)*speed;state.particles.push({x,y,z,vx:Math.cos(a)*spd,vy:1.8+Math.random()*speed*0.8,vz:Math.sin(a)*spd,life:0.55+Math.random()*0.4,maxLife:1,size:0.14+Math.random()*0.16,color});}}
   function spawnWorldPop(wx,wy,wz,text,color='#fde047'){const p=projectToScreen(wx,wy,wz);if(!p.visible)return;const el=document.createElement('div');el.className='float-pop';el.textContent=text;el.style.color=color;el.style.left=p.x+'px';el.style.top=p.y+'px';document.getElementById('world-labels').appendChild(el);setTimeout(()=>el.remove(),1150);}
-  function showFairyHint(msg, dur = 4.5) {
-    const el = document.getElementById('fairy-hint');
-    el.textContent = L('✨ 星光小精靈：', '✨ Starlight Fairy: ') + msg;
-    el.classList.add('show'); state.hintTimer = dur;
-  }
+  function showFairyHint(msg, dur = 4.5) { const el=document.getElementById('fairy-hint'); el.textContent=L('✨ 星光小精靈：','✨ Starlight Fairy: ')+msg; el.classList.add('show'); state.hintTimer=dur; }
 
   // =========================================================================
-  // 8. HUD, QUESTS & ENCOUNTERS
+  // 9. HUD, QUESTS & ENCOUNTERS
   // =========================================================================
   const uiHearts=document.getElementById('hud-hearts'), uiCoins=document.getElementById('hud-coins'),
         uiGems=document.getElementById('hud-gems'), uiCombo=document.getElementById('hud-combo'),
@@ -942,159 +807,118 @@
   function updateHUD() {
     uiHearts.textContent = '❤️'.repeat(state.hearts) + '🤍'.repeat(Math.max(0, state.maxHearts - state.hearts));
     uiCoins.textContent = saveData.coins; uiGems.textContent = saveData.gems;
-    uiCombo.textContent = L(
-      `🔥 連擊 ${mathGen.streak}/3${mathGen.streak>=3?' 🌟大招！':''}`,
-      `🔥 Combo ${mathGen.streak}/3${mathGen.streak>=3?' 🌟ULT!':''}`
-    );
+    uiCombo.textContent = L(`🔥 連擊 ${mathGen.streak}/3${mathGen.streak>=3?' 🌟大招！':''}`, `🔥 Combo ${mathGen.streak}/3${mathGen.streak>=3?' 🌟ULT!':''}`);
   }
 
   function updateQuest() {
-    if (state.worldId === 'ocean') {
-      const done = state.coralLocks.filter(l => l.unlocked).length;
-      if (!state.bridgeUnlocked) {
-        uiQuestTitle.textContent = L(`🌊 第四章：雙珊瑚水晶鎖 (${done}/2)`, `🌊 Ch 4: Twin Coral Crystals (${done}/2)`);
-        uiQuestDesc.textContent = L('跳上左右珊瑚高台，解開兩顆水晶鎖以啟動漂浮水母平台！', 'Jump onto both Coral Terraces and unlock both crystals to summon the Jellyfish Platform!');
-      } else if (state.monsters.some(m => m.alive)) {
-        const rem = state.monsters.filter(m => m.alive).length;
-        uiQuestTitle.textContent = L(`🌊 第四章：淨化深海魔物（剩 ${rem} 隻）`, `🌊 Ch 4: Purify Sea Monsters (${rem} left)`);
-        uiQuestDesc.textContent = L('搭上發光水母平台過海，擊退墨魚怪與電光水母怪！', 'Ride the glowing Jellyfish Platform across and defeat the sea monsters!');
-      } else if (state.boss.active) {
-        uiQuestTitle.textContent = L(`🐉 第四章 Boss：潮汐海龍王 (${state.boss.hp}/3)`, `🐉 Ch 4 Boss: Tidal Leviathan (${state.boss.hp}/3)`);
-        uiQuestDesc.textContent = L('前往北端祭壇，連破 3 層潮汐護盾贏取「海神徽章」！', 'Head to the north shrine and break 3 tidal shields for the Tidal Badge!');
-      } else {
-        uiQuestTitle.textContent = L('🏆 星辰海底神殿已淨化！', '🏆 Starlight Sunken Temple Restored!');
-        uiQuestDesc.textContent = L('可挑戰 3D 追逐星光賽跑、記憶陣或切換地圖繼續冒險！', 'Try 3D Starlight Sprint, mini-games, or switch maps anytime!');
-      }
-      return;
-    }
-    if (!state.bridgeUnlocked) {
-      uiQuestTitle.textContent = L('📖 第一章：晨曦草原的封印', '📖 Ch 1: The Sealed Bridge');
-      uiQuestDesc.textContent = L('站上石門前正確數字石台 0.5 秒拼合斷橋！', 'Stand on the matching number pad for 0.5s to assemble the magic bridge!');
-    } else if (state.monsters.some(m => m.alive)) {
-      const rem = state.monsters.filter(m => m.alive).length;
-      uiQuestTitle.textContent = L(`📖 第二章：古代遺跡（剩 ${rem} 隻怪）`, `📖 Ch 2: Ancient Ruins (${rem} left)`);
-      uiQuestDesc.textContent = L('過橋淨化暗影怪，亦可玩記憶配對、接寶石與 3D 星光賽跑！', 'Cross the bridge to purify monsters, or try the 3 mini-games!');
-    } else if (state.boss.active) {
-      uiQuestTitle.textContent = L(`📖 第三章：暗影大法師 (${state.boss.hp}/3)`, `📖 Ch 3: Shadow Archmage (${state.boss.hp}/3)`);
-      uiQuestDesc.textContent = L('前往北端水晶塔，連破 3 層護盾解鎖第四章海底神殿！', 'Break 3 shields at the north tower to unlock Chapter 4: Sunken Temple!');
+    const w = state.worldId, doneLocks = state.locks.filter(l=>l.unlocked).length;
+    if (w === 'sky') {
+      if (!state.stageUnlocked) { uiQuestTitle.textContent=L('☁️ 第 1 關：晨曦浮空島','☁️ Stage 1: Sky Meadow'); uiQuestDesc.textContent=L('站上石門前正確數字石台 0.5 秒拼合斷橋！','Stand on the matching number pad (0.5s) to build the bridge!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`☁️ 第 1 關 Boss：暗影大法師 (${state.boss.hp}/3)`,`☁️ Stage 1 Boss: Archmage (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('過橋擊退暗影怪並破除水晶塔 3 層護盾！','Cross the bridge and break 3 shields at the north tower!'); }
+      else { uiQuestTitle.textContent=L('🏆 第 1 關通關！','🏆 Stage 1 Cleared!'); uiQuestDesc.textContent=L('前往第 2 關「🏜️ 黃金金字塔」！','Head to Stage 2: Golden Pyramid!'); }
+    } else if (w === 'pyramid') {
+      if (doneLocks < 2) { uiQuestTitle.textContent=L(`🏜️ 第 2 關：攀登黃金金字塔 (${doneLocks}/2 方尖碑)`,`🏜️ Stage 2: Golden Pyramid (${doneLocks}/2 Obelisks)`); uiQuestDesc.textContent=L('解開方尖碑啟動「🌪️ 魔法彈跳風陣」，一躍登上金字塔頂端！','Unlock Obelisks to power up Wind Jump Pads and leap to the summit!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`🦁 金字塔頂端：獅身人面王 (${state.boss.hp}/3)`,`🦁 Summit Boss: Sphinx (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上 2 層彈跳風陣登頂挑戰獅身人面算術王！','Ride the Tier 2 Boost Pad to the top and challenge the Sphinx!'); }
+      else { uiQuestTitle.textContent=L('🏆 第 2 關通關！','🏆 Stage 2 Cleared!'); uiQuestDesc.textContent=L('前往第 3 關「🌋 熔岩齒輪要塞」！','Head to Stage 3: Lava Fortress!'); }
+    } else if (w === 'lava') {
+      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌋 第 3 關：熔岩齒輪要塞 (${doneLocks}/2 閥門)`,`🌋 Stage 3: Lava Fortress (${doneLocks}/2 Valves)`); uiQuestDesc.textContent=L('踏上左右「旋轉巨型石齒輪」前往兩島打開冷卻閥門！','Ride the spinning Stone Gears to open West & East Cooling Valves!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`🔥 火山核心：炎魔齒輪王 (${state.boss.hp}/3)`,`🔥 Core Boss: Inferno King (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('黑曜石橋已冷卻！前往北端核心挑戰炎魔齒輪王！','Obsidian bridge cooled! Cross to face the Inferno Gear King!'); }
+      else { uiQuestTitle.textContent=L('🏆 第 3 關通關！','🏆 Stage 3 Cleared!'); uiQuestDesc.textContent=L('前往第 4 關「🌊 星辰海底神殿」！','Head to Stage 4: Sunken Temple!'); }
     } else {
-      uiQuestTitle.textContent = L('🏆 雲端數學島已修復！', '🏆 Sky Math Island Restored!');
-      uiQuestDesc.textContent = L('立即前往第四章「🌊 星辰海底神殿」探索新機關！', 'Head to Chapter 4: Starlight Sunken Temple now!');
+      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌊 第 4 關：十字星辰神殿 (${doneLocks}/2 珊瑚鎖)`,`🌊 Stage 4: Sunken Temple (${doneLocks}/2 Crystals)`); uiQuestDesc.textContent=L('探索東西兩翼解開雙珊瑚鎖，召喚漂浮水母渡輪！','Unlock West & East Coral Wings to summon the Jellyfish Ferry!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`🐉 深海祭壇：潮汐海龍王 (${state.boss.hp}/3)`,`🐉 Boss: Tidal Leviathan (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上發光水母渡輪北上，連破 3 層潮汐護盾！','Ride the glowing Jellyfish Ferry north and defeat the Leviathan!'); }
+      else { uiQuestTitle.textContent=L('🏆 全 4 關制霸！','🏆 All 4 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 4 大世界或挑戰 3D 星光賽跑！','Replay any of the 4 unique worlds anytime!'); }
     }
   }
 
   function startEncounter(type, target, customEq = null) {
     if (state.activeEncounter || state.victory) return;
-    const eq = customEq || (type === 'monster' ? target.eq : (type === 'coralLock' ? target.eq : state.boss.eq));
+    const eq = customEq || (type==='monster' ? target.eq : (type==='lock' ? target.eq : state.boss.eq));
     const maxTime = mathGen.getBulletTimeSeconds();
-    state.activeEncounter = { type, target, eq, timer: maxTime, maxTime, startAt: performance.now() };
+    state.activeEncounter = { type, target, eq, timer:maxTime, maxTime, startAt:performance.now() };
     state.timeScale = 0.22; uiVignette.classList.add('active');
 
-    if (type === 'monster') uiCombatTag.textContent = L(`⏱️ 慢動作鎖定：${target.zh}`, `⏱️ Bullet-Time Lock: ${target.en}`);
-    else if (type === 'coralLock') uiCombatTag.textContent = L(`🔮 解開神殿機關：${target.zh}`, `🔮 Temple Seal: ${target.en}`);
-    else if (type === 'boss') uiCombatTag.textContent = L(`👑 ${state.boss.zh} Boss戰（護盾 ${state.boss.hp}/3）`, `👑 Boss: ${state.boss.en} (Shield ${state.boss.hp}/3)`);
-    else uiCombatTag.textContent = L('📖 錯題魔法書溫習挑戰', '📖 Spellbook Mistake Review');
+    if (type==='monster') uiCombatTag.textContent = L(`⏱️ 慢動作鎖定：${target.zh}`, `⏱️ Bullet-Time: ${target.en}`);
+    else if (type==='lock') uiCombatTag.textContent = L(`🔮 解開機關：${target.zh}`, `🔮 Unlock: ${target.en}`);
+    else if (type==='boss') uiCombatTag.textContent = L(`👑 Boss：${state.boss.zh} (${state.boss.hp}/3)`, `👑 Boss: ${state.boss.en} (${state.boss.hp}/3)`);
+    else uiCombatTag.textContent = L('📖 錯題溫習挑戰', '📖 Spellbook Review');
 
     uiCombatEq.textContent = eq.text;
     if (eq.diagram) { uiCombatDiag.innerHTML = eq.diagram; uiCombatDiag.style.display = 'block'; } else uiCombatDiag.style.display = 'none';
-    uiCombatSub.textContent = mathGen.streak >= 3
-      ? L('🌟 星辰流星雨已就緒！答對觸發雙倍金幣暴擊！', '🌟 Starlight Meteor Ultimate Ready! Double Bonus Coins!')
-      : L(`限時 ${maxTime} 秒：越快答對金幣 Bonus 越多！`, `Time Limit: ${maxTime}s — Answer faster for extra Bonus Coins!`);
+    uiCombatSub.textContent = mathGen.streak >= 3 ? L('🌟 星辰流星雨已就緒！雙倍金幣暴擊！','🌟 Starlight Ultimate Ready! Double Bonus!') : L(`限時 ${maxTime} 秒：越快答對金幣 Bonus 越多！`,`${maxTime}s Limit — Answer fast for Bonus Coins!`);
     uiTimerFill.style.width = '100%'; uiTimerSec.textContent = maxTime + 's';
-
     uiAnswerGrid.innerHTML = '';
     eq.choices.forEach((val, idx) => {
-      const btn = document.createElement('button'); btn.className = 'ans-btn';
-      btn.innerHTML = `<span class="kbd">${idx+1}</span>${val}`;
-      btn.onclick = () => submitEncounterAnswer(val);
-      uiAnswerGrid.appendChild(btn);
+      const btn = document.createElement('button'); btn.className='ans-btn'; btn.innerHTML=`<span class="kbd">${idx+1}</span>${val}`;
+      btn.onclick = () => submitEncounterAnswer(val); uiAnswerGrid.appendChild(btn);
     });
     uiCombatPanel.classList.add('active'); sfx.cast();
   }
-  function closeCombatUI() { state.activeEncounter = null; state.timeScale = 1.0; uiVignette.classList.remove('active'); uiCombatPanel.classList.remove('active'); }
+  function closeCombatUI() { state.activeEncounter=null; state.timeScale=1.0; uiVignette.classList.remove('active'); uiCombatPanel.classList.remove('active'); }
 
   function recordTopicStat(topic, correct, sec) {
-    if (!saveData.stats[topic]) saveData.stats[topic] = { correct: 0, total: 0, totalTime: 0 };
-    saveData.stats[topic].total++; if (correct) saveData.stats[topic].correct++;
-    saveData.stats[topic].totalTime += sec; persistSave();
+    if (!saveData.stats[topic]) saveData.stats[topic] = { correct:0, total:0, totalTime:0 };
+    saveData.stats[topic].total++; if (correct) saveData.stats[topic].correct++; saveData.stats[topic].totalTime += sec; persistSave();
   }
 
   function submitEncounterAnswer(val) {
     const enc = state.activeEncounter; if (!enc) return;
-    const elapsed = Math.max(0.5, (performance.now() - enc.startAt)/1000), ratio = enc.timer / enc.maxTime;
-
+    const elapsed = Math.max(0.5, (performance.now()-enc.startAt)/1000), ratio = enc.timer / enc.maxTime;
     if (String(val) === String(enc.eq.ans)) {
       recordTopicStat(enc.eq.topic, true, elapsed); mathGen.streak++; state.player.castAnim = 0.55;
       let bonus = 0, speedMsg = '';
-      if (ratio >= 0.65) {
-        bonus = 20; speedMsg = L('⚡ 閃電施法！+20 🪙', '⚡ Lightning Cast! +20 🪙');
-        saveData.daily.fastCasts++; if (saveData.daily.fastCasts >= 3) awardBadge('speed_mage');
-      } else if (ratio >= 0.35) {
-        bonus = 10; speedMsg = L('✨ 精準施法！+10 🪙', '✨ Quick Cast! +10 🪙');
-      }
+      if (ratio >= 0.65) { bonus=20; speedMsg=L('⚡ 閃電施法！+20 🪙','⚡ Lightning Cast! +20 🪙'); saveData.daily.fastCasts++; if(saveData.daily.fastCasts>=3) awardBadge('speed_mage'); }
+      else if (ratio >= 0.35) { bonus=10; speedMsg=L('✨ 精準施法！+10 🪙','✨ Quick Cast! +10 🪙'); }
       const isUlt = mathGen.streak >= 3;
-      if (isUlt) { bonus += 15; mathGen.streak = 0; speedMsg = L(`🌟 星辰流星雨大招！+${bonus} 🪙`, `🌟 Starlight Ultimate! +${bonus} 🪙`); }
+      if (isUlt) { bonus+=15; mathGen.streak=0; speedMsg=L(`🌟 星辰流星雨！+${bonus} 🪙`,`🌟 Starlight Ult! +${bonus} 🪙`); }
       saveData.coins += bonus;
-      const wandCol = (SHOP_WANDS.find(w => w.id === saveData.equippedWand) || SHOP_WANDS[0]).color;
+      const wandCol = (SHOP_WANDS.find(w=>w.id===saveData.equippedWand)||SHOP_WANDS[0]).color;
 
-      if (enc.type === 'wrongReview') {
-        saveData.wrongBank.splice(enc.target, 1); saveData.gems++; sfx.unlock();
-        closeCombatUI(); awardBadge('wrong_slayer');
-      } else if (enc.type === 'coralLock') {
-        const cl = enc.target; cl.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock();
-        spawnParticles(cl.x, cl.y + 1.2, cl.z, [0.3, 0.95, 1.0], 24, 6); closeCombatUI();
-        if (state.coralLocks.every(l => l.unlocked)) {
-          state.bridgeUnlocked = true;
-          spawnWorldPop(0, 2.8, -10.5, L('🌊 雙珊瑚共鳴！水母平台啟動！', '🌊 Twin Crystals Resonated! Jellyfish Platform Active!'), '#7dd3fc');
-          showFairyHint(L('太好了！兩顆珊瑚鎖全部解開，快搭上漂浮水母平台前往北端神殿！', 'Awesome! Both crystals unlocked—ride the floating Jellyfish Platform north!'), 5.0);
-        } else {
-          spawnWorldPop(cl.x, cl.y + 2.2, cl.z, L('✨ 已解鎖 1/2！快去另一邊珊瑚台！', '✨ 1/2 Unlocked! Go to the other Coral Terrace!'), '#fef08a');
+      if (enc.type === 'wrongReview') { saveData.wrongBank.splice(enc.target,1); saveData.gems++; sfx.unlock(); closeCombatUI(); awardBadge('wrong_slayer'); }
+      else if (enc.type === 'lock') {
+        const lk = enc.target; lk.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock();
+        spawnParticles(lk.x, lk.y+1.2, lk.z, [0.3,0.95,1], 24, 6); closeCombatUI();
+        if (state.worldId === 'pyramid' && lk.boostIdx !== undefined) {
+          state.jumpPads[lk.boostIdx].active = true;
+          spawnWorldPop(lk.x, lk.y+2.2, lk.z, L('🌪️ 魔法彈跳風陣已啟動！','🌪️ Wind Jump Pad Activated!'), '#fde047');
+        }
+        if (state.locks.every(l => l.unlocked)) {
+          state.stageUnlocked = true;
+          showFairyHint(L('所有機關已啟動！前進挑戰關卡 Boss 吧！','All seals unlocked! Head onward to challenge the Boss!'), 4.8);
         }
       } else if (enc.type === 'monster') {
-        const m = enc.target; const bKey = m.zh + ' / ' + m.en;
-        saveData.bestiary[bKey] = (saveData.bestiary[bKey] || 0) + 1;
+        const m = enc.target; saveData.bestiary[m.zh+' / '+m.en] = (saveData.bestiary[m.zh+' / '+m.en]||0)+1;
         state.orbs.push({ x:state.player.x, y:state.player.y+1.3, z:state.player.z, target:m, speed:24, color:wandCol, ult:isUlt });
         if (speedMsg) spawnWorldPop(state.player.x, state.player.y+2.4, state.player.z, speedMsg, '#fef08a');
         closeCombatUI();
       } else if (enc.type === 'boss') {
-        state.boss.hp--; sfx.hit(); spawnParticles(0, 5.5, -37.2, wandCol, isUlt ? 40 : 24, 7);
+        state.boss.hp--; sfx.hit(); spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, wandCol, isUlt?40:24, 7);
         if (state.boss.hp > 0) {
-          spawnWorldPop(0, 6.2, -37.2, L(`💥 破除一層護盾！${speedMsg}`, `💥 Shield Broken! ${speedMsg}`), '#7dd3fc');
-          state.boss.eq = mathGen.generate('combat', 4); closeCombatUI();
-          setTimeout(() => startEncounter('boss', null), 650);
+          spawnWorldPop(state.boss.x, state.boss.y+4.2, state.boss.z, L(`💥 破除一層護盾！${speedMsg}`,`💥 Shield Broken! ${speedMsg}`), '#7dd3fc');
+          state.boss.eq = mathGen.generate('combat',4); closeCombatUI(); setTimeout(()=>startEncounter('boss',null), 650);
         } else {
-          state.boss.active = false;
-          const bKey = state.boss.zh + ' / ' + state.boss.en;
-          saveData.bestiary[bKey] = (saveData.bestiary[bKey] || 0) + 1;
-          saveData.coins += state.worldId==='ocean'?80:60; saveData.gems += 2; sfx.victory();
-          spawnParticles(0, 5.5, -37.2, [0.3, 0.96, 1.0], 45, 8); closeCombatUI();
-          awardBadge(state.worldId === 'ocean' ? 'ocean_hero' : 'sky_hero');
-          playDialogue(state.worldId === 'ocean' ? [
-            { avatar:'🐉', nameZh:'潮汐海龍王', nameEn:'Tidal Leviathan', zh:'謝謝你，勇敢的見習魔法使！暗影迷霧散去了，這枚【🌊 星海海神徽章】送給你！', en:'Thank you, brave mage! The shadow mist has cleared—please accept the [🌊 Tidal Champion] badge!' },
-            { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'我們成功修復了星辰海底神殿！你現在是真正的「星海大魔導士」了！', en:'We restored the Sunken Temple! You are now a true Starlight Grand Mage!' }
-          ] : [
-            { avatar:'🔮', nameZh:'能量核心', nameEn:'Energy Core', zh:'島嶼的古代能量恢復了！暗影封印解除後，深海傳來了神祕的星光呼喚⋯⋯', en:'Ancient energy is restored! From beneath the clouds, a mysterious ocean temple awakens...' },
-            { avatar:'✨', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'太棒了！我們獲得【☁️ 雲端守護者】徽章，現在可以前往「第四章：星辰海底神殿」了！', en:'Amazing! We earned the [☁️ Sky Guardian] badge! Let us explore Chapter 4: Sunken Temple!' }
-          ], showVictoryModal);
+          state.boss.active = false; saveData.bestiary[state.boss.zh+' / '+state.boss.en]=(saveData.bestiary[state.boss.zh+' / '+state.boss.en]||0)+1;
+          saveData.coins += 75; saveData.gems += 2; sfx.victory();
+          spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, [1,0.9,0.2], 45, 8); closeCombatUI();
+          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero'}[state.worldId]);
+          setTimeout(showVictoryModal, 900);
         }
       }
       persistSave(); updateHUD(); updateQuest();
     } else {
-      recordTopicStat(enc.eq.topic, false, elapsed); mathGen.streak = 0; sfx.wrong();
-      if (enc.type !== 'wrongReview' && !saveData.wrongBank.some(w => w.text === enc.eq.text)) {
-        saveData.wrongBank.unshift({ ...enc.eq, grade: mathGen.grade }); if (saveData.wrongBank.length > 20) saveData.wrongBank.pop(); persistSave();
-      }
+      recordTopicStat(enc.eq.topic, false, elapsed); mathGen.streak=0; sfx.wrong();
+      if (enc.type!=='wrongReview' && !saveData.wrongBank.some(w=>w.text===enc.eq.text)) { saveData.wrongBank.unshift({...enc.eq, grade:mathGen.grade}); if(saveData.wrongBank.length>20) saveData.wrongBank.pop(); persistSave(); }
       showFairyHint(enc.eq.hint, 5.5);
-      if (state.hearts > 1) { state.hearts--; spawnWorldPop(state.player.x, state.player.y+2.2, state.player.z, L('💥 唔緊要，睇下提示再試！','💥 No worries, check the hint and try again!'), '#fca5a5'); }
-      else spawnWorldPop(state.player.x, state.player.y+2.2, state.player.z, L('🛡️ 星光護盾保護咗你！','🛡️ Starlight Shield protected you!'), '#93c5fd');
-      enc.timer = Math.min(enc.maxTime, enc.timer + 5.0); updateHUD();
+      if (state.hearts > 1) { state.hearts--; spawnWorldPop(state.player.x,state.player.y+2.2,state.player.z,L('💥 唔緊要，睇提示再試！','💥 Check the hint & try again!'),'#fca5a5'); }
+      else spawnWorldPop(state.player.x,state.player.y+2.2,state.player.z,L('🛡️ 星光護盾保護咗你！','🛡️ Starlight Shield saved you!'),'#93c5fd');
+      enc.timer = Math.min(enc.maxTime, enc.timer+5.0); updateHUD();
     }
   }
 
   // =========================================================================
-  // 9. BILINGUAL MODALS (Start, Victory, Shop, Spellbook, Parent Report, Mini-Games)
+  // 10. MODALS (4-World Picker, Victory Progression, Shop, Spellbook, Parent Report, Mini-Games)
   // =========================================================================
-  const modalOverlay = document.getElementById('modal-overlay'), modalContent = document.getElementById('modal-content');
+  const modalOverlay=document.getElementById('modal-overlay'), modalContent=document.getElementById('modal-content');
   function closeModal() { modalOverlay.classList.add('hidden'); }
 
   function showStartModal() {
@@ -1104,276 +928,166 @@
         <button class="lang-pill ${isEN()?'active':''}" id="m-lang-en">English</button>
       </div>
       <h1>${L('✨ 魔法數學島：符文解密','✨ Math Island 3D: Rune Quest')}</h1>
-      <p>${L(
-        '探索 <b>雲端數學島</b> 與 <b>第四章：星辰海底神殿（雙珊瑚水晶鎖＋水母平台）</b>！<br/>包含 P2–P6 香港數學課題、3 款趣味小遊戲、成就徽章與家長學習報告！',
-        'Explore <b>Sky Math Island</b> & <b>Ch 4: Starlight Sunken Temple</b>!<br/>Includes P2–P6 math topics, 3 fun mini-games, badges & Parent Learning Report!'
-      )}</p>
+      <p>${L('4 座截然不同的 3D 冒險世界（浮空島、金字塔彈跳、熔岩旋轉齒輪、十字海底神殿），搭配 P2–P6 數學題庫！','4 completely unique 3D worlds (Sky Island, Pyramid Climb, Lava Gears, Sunken Temple) with P2–P6 math!')}</p>
       <div class="world-picks">
-        <div class="world-pick ${state.worldId==='sky'?'selected':''}" data-w="sky">
-          <b>${L('☁️ 第 1–3 章：雲端數學島','☁️ Ch 1–3: Sky Island')}</b>
-          <span>${L('草原、踩踏斷橋、暗影大法師','Meadow, Stepping Bridge, Archmage')}</span>
-        </div>
-        <div class="world-pick ${state.worldId==='ocean'?'selected':''}" data-w="ocean">
-          <b>${L('🌊 第 4 章：星辰海底神殿','🌊 Ch 4: Sunken Temple')}</b>
-          <span>${L('雙珊瑚鎖、水母平台、海龍王','Twin Crystals, Jellyfish, Leviathan')}</span>
-        </div>
+        ${WORLDS.map(w => `<div class="world-pick ${state.worldId===w.id?'selected':''}" data-w="${w.id}"><b>${w.icon} ${isEN()?w.en:w.zh}</b><span>${isEN()?w.subEn:w.subZh}</span></div>`).join('')}
       </div>
       <div class="grade-picks">
         ${[2,3,4,5,6].map(g => {
-          const sec = 30 - (g - 2) * 2;
-          const zh = ['','','小二','小三','小四','小五','小六'][g];
-          return `<div class="grade-pick ${mathGen.grade===g?'selected':''}" data-g="${g}"><b>${L(`${zh} P${g}`,`P${g} / G${g}`)}</b><span>${L(`${sec} 秒`,`${sec}s`)}</span></div>`;
+          const sec=30-(g-2)*2, zh=['','','小二','小三','小四','小五','小六'][g];
+          return `<div class="grade-pick ${mathGen.grade===g?'selected':''}" data-g="${g}"><b>${L(`${zh} P${g}`,`P${g} / G${g}`)}</b><span>${sec}s</span></div>`;
         }).join('')}
       </div>
       <button class="start-btn" id="btn-start">${L('🪄 開始 3D 冒險！','🪄 Start 3D Adventure!')}</button>
     `;
     modalOverlay.classList.remove('hidden');
-
-    document.getElementById('m-lang-zh').onclick = () => { saveData.lang = 'zh'; persistSave(); applyLanguageUI(); showStartModal(); };
-    document.getElementById('m-lang-en').onclick = () => { saveData.lang = 'en'; persistSave(); applyLanguageUI(); showStartModal(); };
-    modalContent.querySelectorAll('.world-pick').forEach(el => {
-      el.onclick = () => { modalContent.querySelectorAll('.world-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); state.worldId = el.dataset.w; initWorld(state.worldId, false); };
-    });
-    modalContent.querySelectorAll('.grade-pick').forEach(el => {
-      el.onclick = () => { modalContent.querySelectorAll('.grade-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); mathGen.grade = parseInt(el.dataset.g,10); saveData.grade = mathGen.grade; persistSave(); applyLanguageUI(); };
-    });
-    document.getElementById('btn-start').onclick = () => { sfx.init(); state.started = true; closeModal(); initWorld(state.worldId, true); };
+    document.getElementById('m-lang-zh').onclick = () => { saveData.lang='zh'; persistSave(); applyLanguageUI(); showStartModal(); };
+    document.getElementById('m-lang-en').onclick = () => { saveData.lang='en'; persistSave(); applyLanguageUI(); showStartModal(); };
+    modalContent.querySelectorAll('.world-pick').forEach(el => { el.onclick = () => { modalContent.querySelectorAll('.world-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); state.worldId=el.dataset.w; initWorld(state.worldId,false); }; });
+    modalContent.querySelectorAll('.grade-pick').forEach(el => { el.onclick = () => { modalContent.querySelectorAll('.grade-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); mathGen.grade=parseInt(el.dataset.g,10); saveData.grade=mathGen.grade; persistSave(); applyLanguageUI(); }; });
+    document.getElementById('btn-start').onclick = () => { sfx.init(); state.started=true; closeModal(); initWorld(state.worldId,true); };
   }
 
   function showVictoryModal() {
-    state.victory = true; const isOcean = state.worldId === 'ocean';
-    modalContent.innerHTML = isOcean ? `
-      <h1>${L('🐉 第四章通關：星辰海底神殿復活！','🐉 Chapter 4 Cleared: Sunken Temple Restored!')}</h1>
-      <p>${L(`你已收集 <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b> 枚成就徽章！`,`Badges Collected: <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b>!`)}<br/>🪙 <b>${saveData.coins}</b>　｜　💎 <b>${saveData.gems}</b></p>
+    state.victory = true;
+    const idx = WORLDS.findIndex(w => w.id === state.worldId);
+    const nextW = WORLDS[(idx + 1) % WORLDS.length];
+    modalContent.innerHTML = `
+      <h1>🏆 ${L(`${WORLDS[idx].zh} 通關！`,`${WORLDS[idx].en} Cleared!`)}</h1>
+      <p>${L(`已收集 <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b> 枚成就徽章！`,`Badges: <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b>!`)}<br/>🪙 <b>${saveData.coins}</b>　｜　💎 <b>${saveData.gems}</b></p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button class="start-btn" id="btn-next-act">${L('🌊 再戰海底神殿','🌊 Replay Sunken Temple')}</button>
-        <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-switch-sky">${L('☁️ 返回雲端數學島','☁️ Back to Sky Island')}</button>
-      </div>` : `
-      <h1>${L('🏆 第三章通關：能量核心復活！','🏆 Chapter 3 Cleared: Energy Core Restored!')}</h1>
-      <p>${L('全新地圖 <b>「🌊 第四章：星辰海底神殿」</b> 現已開啟！','New Map Unlocked: <b>🌊 Chapter 4: Starlight Sunken Temple</b>!')}<br/>🪙 <b>${saveData.coins}</b>　｜　💎 <b>${saveData.gems}</b></p>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-        <button class="start-btn" id="btn-next-act">${L('🌊 前往第四章：海底神殿！','🌊 Enter Ch 4: Sunken Temple!')}</button>
-        <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-replay">${L('↻ 重玩雲端數學島','↻ Replay Sky Island')}</button>
+        <button class="start-btn" id="btn-next-stage">${nextW.icon} ${L(`下一關：${nextW.zh}`,`Next: ${nextW.en}`)}</button>
+        <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-replay-stage">${L('↻ 重玩本關','↻ Replay Stage')}</button>
       </div>`;
     modalOverlay.classList.remove('hidden');
-    if (isOcean) {
-      document.getElementById('btn-next-act').onclick = () => { closeModal(); initWorld('ocean', false); };
-      document.getElementById('btn-switch-sky').onclick = () => { closeModal(); initWorld('sky', true); };
-    } else {
-      document.getElementById('btn-next-act').onclick = () => { closeModal(); initWorld('ocean', true); };
-      document.getElementById('btn-replay').onclick = () => { closeModal(); initWorld('sky', false); };
-    }
+    document.getElementById('btn-next-stage').onclick = () => { closeModal(); initWorld(nextW.id, true); };
+    document.getElementById('btn-replay-stage').onclick = () => { closeModal(); initWorld(state.worldId, false); };
   }
 
   function showShopModal() {
-    let html = `<h1>${L('🛍️ 魔法裝備商店','🛍️ Magic Gear Shop')}</h1><p>${L(`用金幣 🪙 解鎖新造型！（目前：<b>${saveData.coins} 🪙</b>）`,`Spend coins 🪙 to unlock new looks! (Balance: <b>${saveData.coins} 🪙</b>)`)}</p>`;
-    html += `<div style="text-align:left;font-weight:800;color:#fde047;margin:6px 0;">${L('🎩 魔法帽造型','🎩 Wizard Hats')}</div><div class="shop-grid">`;
-    SHOP_HATS.forEach(h => {
-      const owned=saveData.ownedHats.includes(h.id), eq=saveData.equippedHat===h.id;
-      html += `<div class="shop-item ${eq?'equipped':''}"><div><b>${isEN()?h.en:h.zh}</b><br/><span style="font-size:11px;color:#93c5fd;">${owned?L('已擁有','Owned'):h.price+' 🪙'}</span></div><button class="mini-btn ${owned?'owned':''}" data-type="hat" data-id="${h.id}" ${!owned&&saveData.coins<h.price?'disabled':''}>${eq?L('裝備中','Equipped'):(owned?L('換上','Equip'):L('購買','Buy'))}</button></div>`;
-    });
+    let html = `<h1>${L('🛍️ 魔法裝備商店','🛍️ Magic Gear Shop')}</h1><p>${L(`目前金幣：<b>${saveData.coins} 🪙</b>`,`Coins: <b>${saveData.coins} 🪙</b>`)}</p><div style="text-align:left;font-weight:800;color:#fde047;margin:6px 0;">${L('🎩 魔法帽造型','🎩 Wizard Hats')}</div><div class="shop-grid">`;
+    SHOP_HATS.forEach(h => { const owned=saveData.ownedHats.includes(h.id),eq=saveData.equippedHat===h.id; html+=`<div class="shop-item ${eq?'equipped':''}"><div><b>${isEN()?h.en:h.zh}</b><br/><span style="font-size:11px;color:#93c5fd;">${owned?L('已擁有','Owned'):h.price+' 🪙'}</span></div><button class="mini-btn ${owned?'owned':''}" data-type="hat" data-id="${h.id}" ${!owned&&saveData.coins<h.price?'disabled':''}>${eq?L('裝備中','Equipped'):(owned?L('換上','Equip'):L('購買','Buy'))}</button></div>`; });
     html += `</div><div style="text-align:left;font-weight:800;color:#7dd3fc;margin:6px 0;">${L('🪄 屬性魔杖特效','🪄 Magic Wands')}</div><div class="shop-grid">`;
-    SHOP_WANDS.forEach(w => {
-      const owned=saveData.ownedWands.includes(w.id), eq=saveData.equippedWand===w.id;
-      html += `<div class="shop-item ${eq?'equipped':''}"><div><b>${isEN()?w.en:w.zh}</b><br/><span style="font-size:11px;color:#93c5fd;">${owned?L('已擁有','Owned'):w.price+' 🪙'}</span></div><button class="mini-btn ${owned?'owned':''}" data-type="wand" data-id="${w.id}" ${!owned&&saveData.coins<w.price?'disabled':''}>${eq?L('裝備中','Equipped'):(owned?L('換上','Equip'):L('購買','Buy'))}</button></div>`;
-    });
-    html += `</div><button class="start-btn" id="btn-close-modal">${L('返回冒險','Back to Adventure')}</button>`;
+    SHOP_WANDS.forEach(w => { const owned=saveData.ownedWands.includes(w.id),eq=saveData.equippedWand===w.id; html+=`<div class="shop-item ${eq?'equipped':''}"><div><b>${isEN()?w.en:w.zh}</b><br/><span style="font-size:11px;color:#93c5fd;">${owned?L('已擁有','Owned'):w.price+' 🪙'}</span></div><button class="mini-btn ${owned?'owned':''}" data-type="wand" data-id="${w.id}" ${!owned&&saveData.coins<w.price?'disabled':''}>${eq?L('裝備中','Equipped'):(owned?L('換上','Equip'):L('購買','Buy'))}</button></div>`; });
+    html += `</div><button class="start-btn" id="btn-close-modal">${L('返回冒險','Back')}</button>`;
     modalContent.innerHTML = html; modalOverlay.classList.remove('hidden');
-    modalContent.querySelectorAll('.mini-btn').forEach(b => {
-      b.onclick = () => {
-        const type=b.dataset.type, id=b.dataset.id;
-        if(type==='hat'){const it=SHOP_HATS.find(x=>x.id===id);if(!saveData.ownedHats.includes(id)&&saveData.coins>=it.price){saveData.coins-=it.price;saveData.ownedHats.push(id);sfx.unlock();}saveData.equippedHat=id;}
-        else{const it=SHOP_WANDS.find(x=>x.id===id);if(!saveData.ownedWands.includes(id)&&saveData.coins>=it.price){saveData.coins-=it.price;saveData.ownedWands.push(id);sfx.unlock();}saveData.equippedWand=id;}
-        persistSave(); updateHUD(); showShopModal();
-      };
-    });
+    modalContent.querySelectorAll('.mini-btn').forEach(b => { b.onclick = () => { const type=b.dataset.type,id=b.dataset.id; if(type==='hat'){const it=SHOP_HATS.find(x=>x.id===id);if(!saveData.ownedHats.includes(id)&&saveData.coins>=it.price){saveData.coins-=it.price;saveData.ownedHats.push(id);sfx.unlock();}saveData.equippedHat=id;}else{const it=SHOP_WANDS.find(x=>x.id===id);if(!saveData.ownedWands.includes(id)&&saveData.coins>=it.price){saveData.coins-=it.price;saveData.ownedWands.push(id);sfx.unlock();}saveData.equippedWand=id;} persistSave();updateHUD();showShopModal(); }; });
     document.getElementById('btn-close-modal').onclick = closeModal;
   }
 
   function showSpellbookModal(tab = 'badges') {
     let body = '';
-    if (tab === 'badges') {
-      body = `<div class="badge-grid">` + BADGE_CATALOG.map(b => {
-        const got = saveData.badges.includes(b.id);
-        return `<div class="badge-card ${got?'earned':''}"><b>${b.icon} ${isEN()?b.en:b.zh}</b><br/><span style="font-size:11px;color:#cbd5e1;">${got?'✅ ':'🔒 '}${isEN()?b.dEn:b.dZh}</span></div>`;
-      }).join('') + `</div>`;
-    } else if (tab === 'wrong') {
-      body = saveData.wrongBank.length === 0 ? `<p style="padding:18px 0;color:#86efac;">${L('🎉 目前無錯題記錄，繼續保持！','🎉 No mistakes yet—keep it up!')}</p>`
-        : saveData.wrongBank.slice(0, 6).map((w, idx) => `<div class="stat-row"><div><b>${w.text}</b> <span style="font-size:11px;color:#93c5fd;">(P${w.grade})</span></div><button class="mini-btn" data-widx="${idx}">${L('溫習 (+1💎)','Review (+1💎)')}</button></div>`).join('');
-    } else if (tab === 'bestiary') {
-      const entries = Object.entries(saveData.bestiary);
-      body = entries.length === 0 ? `<p style="padding:18px 0;">${L('未有淨化怪物記錄，快去冒險吧！','No monsters purified yet—start exploring!')}</p>`
-        : entries.map(([n, c]) => `<div class="stat-row"><span>👾 <b>${n}</b></span><span style="color:#fde047;">${L(`已淨化 ${c} 次`,`Purified ×${c}`)}</span></div>`).join('');
-    } else {
-      const d = saveData.daily;
-      body = `<div class="stat-row"><span>${L('⚡ 閃電施法 (快速答題)','⚡ Lightning Casts (Fast Answers)')}</span><b>${Math.min(3, d.fastCasts)} / 3</b></div>
-              <div class="stat-row"><span>${L('🌉 解開環境符文機關','🌉 Temple / Bridge Puzzles')}</span><b>${Math.min(2, d.puzzles)} / 2</b></div>
-              <div class="stat-row"><span>${L('🎮 遊玩趣味小遊戲','🎮 Mini-Games Played')}</span><b>${Math.min(2, d.minigames)} / 2</b></div>`;
-    }
-    modalContent.innerHTML = `<h1>${L('📖 魔法書、徽章與圖鑑','📖 Spellbook, Badges & Bestiary')}</h1>
+    if (tab==='badges') body = `<div class="badge-grid">` + BADGE_CATALOG.map(b => { const got=saveData.badges.includes(b.id); return `<div class="badge-card ${got?'earned':''}"><b>${b.icon} ${isEN()?b.en:b.zh}</b><br/><span style="font-size:11px;color:#cbd5e1;">${got?'✅ ':'🔒 '}${isEN()?b.dEn:b.dZh}</span></div>`; }).join('') + `</div>`;
+    else if (tab==='wrong') body = saveData.wrongBank.length===0 ? `<p style="padding:18px 0;color:#86efac;">${L('🎉 目前無錯題記錄！','🎉 No mistakes yet!')}</p>` : saveData.wrongBank.slice(0,6).map((w,idx)=>`<div class="stat-row"><div><b>${w.text}</b> <span style="font-size:11px;color:#93c5fd;">(P${w.grade})</span></div><button class="mini-btn" data-widx="${idx}">${L('溫習 (+1💎)','Review (+1💎)')}</button></div>`).join('');
+    else if (tab==='bestiary') { const e=Object.entries(saveData.bestiary); body = e.length===0 ? `<p style="padding:18px 0;">${L('未有淨化記錄','No monsters purified yet')}</p>` : e.map(([n,c])=>`<div class="stat-row"><span>👾 <b>${n}</b></span><span style="color:#fde047;">×${c}</span></div>`).join(''); }
+    else { const d=saveData.daily; body=`<div class="stat-row"><span>${L('⚡ 閃電施法','⚡ Lightning Casts')}</span><b>${Math.min(3,d.fastCasts)} / 3</b></div><div class="stat-row"><span>${L('🌉 關卡機關解謎','🌉 Stage Puzzles')}</span><b>${Math.min(2,d.puzzles)} / 2</b></div><div class="stat-row"><span>${L('🎮 趣味小遊戲','🎮 Mini-Games')}</span><b>${Math.min(2,d.minigames)} / 2</b></div>`; }
+    modalContent.innerHTML = `<h1>${L('📖 魔法書、徽章與圖鑑','📖 Spellbook & Badges')}</h1>
       <div class="tab-bar">
         <button class="tab-btn ${tab==='badges'?'active':''}" data-t="badges">${L(`🏅 徽章 (${saveData.badges.length}/${BADGE_CATALOG.length})`,`🏅 Badges (${saveData.badges.length}/${BADGE_CATALOG.length})`)}</button>
         <button class="tab-btn ${tab==='wrong'?'active':''}" data-t="wrong">${L(`錯題 (${saveData.wrongBank.length})`,`Review (${saveData.wrongBank.length})`)}</button>
-        <button class="tab-btn ${tab==='bestiary'?'active':''}" data-t="bestiary">${L('淨化圖鑑','Bestiary')}</button>
+        <button class="tab-btn ${tab==='bestiary'?'active':''}" data-t="bestiary">${L('圖鑑','Bestiary')}</button>
         <button class="tab-btn ${tab==='daily'?'active':''}" data-t="daily">${L('每日任務','Daily')}</button>
       </div>${body}<button class="start-btn" style="margin-top:8px;" id="btn-close-modal">${L('關閉','Close')}</button>`;
     modalOverlay.classList.remove('hidden');
-    modalContent.querySelectorAll('.tab-btn').forEach(b => b.onclick = () => showSpellbookModal(b.dataset.t));
-    modalContent.querySelectorAll('[data-widx]').forEach(b => b.onclick = () => { const idx=parseInt(b.dataset.widx,10); closeModal(); startEncounter('wrongReview', idx, saveData.wrongBank[idx]); });
+    modalContent.querySelectorAll('.tab-btn').forEach(b=>b.onclick=()=>showSpellbookModal(b.dataset.t));
+    modalContent.querySelectorAll('[data-widx]').forEach(b=>b.onclick=()=>{const i=parseInt(b.dataset.widx,10);closeModal();startEncounter('wrongReview',i,saveData.wrongBank[i]);});
     document.getElementById('btn-close-modal').onclick = closeModal;
-  }
-
-  function buildTextReport() {
-    const entries = Object.entries(saveData.stats);
-    let lines = isEN()
-      ? [`[Math Island 3D — Learning Report]`, `Grade: P${saveData.grade} | Coins: ${saveData.coins} | Gems: ${saveData.gems} | Badges: ${saveData.badges.length}/${BADGE_CATALOG.length}`, `--- Topic Performance ---`]
-      : [`【魔法數學島：學習報告】`, `年級：P${saveData.grade} ｜ 金幣：${saveData.coins} ｜ 寶石：${saveData.gems} ｜ 徽章：${saveData.badges.length}/${BADGE_CATALOG.length}`, `--- 各課題表現 ---`];
-    if (entries.length === 0) lines.push(L('尚無作答數據', 'No answers recorded yet.'));
-    else entries.forEach(([k, v]) => {
-      const acc = Math.round(v.correct/Math.max(1,v.total)*100), avg = (v.totalTime/Math.max(1,v.total)).toFixed(1);
-      lines.push(L(`• ${k}：${v.total} 題，正確率 ${acc}%，平均 ${avg} 秒`, `• ${k}: ${v.total} Qs, ${acc}% accuracy, avg ${avg}s`));
-    });
-    if (saveData.wrongBank.length > 0) {
-      lines.push(L(`--- 待溫習錯題 (${saveData.wrongBank.length} 題) ---`, `--- Questions to Review (${saveData.wrongBank.length}) ---`));
-      saveData.wrongBank.slice(0, 5).forEach(w => lines.push(`• ${w.text} (Ans: ${w.ans})`));
-    }
-    return lines.join('\n');
   }
 
   function showDashboardModal() {
     const entries = Object.entries(saveData.stats);
-    const rows = entries.length === 0 ? `<p style="padding:14px 0;">${L('未有作答數據，開始冒險答題後會自動統計！','No data yet—stats update automatically as your child plays!')}</p>`
-      : entries.map(([k, v]) => {
-          const acc = Math.round((v.correct / Math.max(1, v.total))*100), avg = (v.totalTime / Math.max(1, v.total)).toFixed(1);
-          return `<div class="stat-row"><span>📘 <b>${k}</b> (${v.total})</span><span style="color:${acc>=75?'#86efac':'#fca5a5'};">${L(`正確率 ${acc}% · 平均 ${avg}s`,`${acc}% Acc · Avg ${avg}s`)}</span></div>`;
-        }).join('');
-    modalContent.innerHTML = `<h1>${L('📊 家長 / 老師學習報告','📊 Parent / Teacher Learning Report')}</h1>
-      <p>${L('已通過家長鎖驗證！即時追蹤小朋友各課題正確率與反應速度：','Parent Lock unlocked! Track accuracy and response speed by topic:')}</p>${rows}
+    const rows = entries.length===0 ? `<p style="padding:14px 0;">${L('未有作答數據，開始冒險答題後會自動統計！','No stats yet—data updates as your child plays!')}</p>`
+      : entries.map(([k,v])=>{const acc=Math.round(v.correct/Math.max(1,v.total)*100),avg=(v.totalTime/Math.max(1,v.total)).toFixed(1); return `<div class="stat-row"><span>📘 <b>${k}</b> (${v.total})</span><span style="color:${acc>=75?'#86efac':'#fca5a5'};">${L(`正確率 ${acc}% · 平均 ${avg}s`,`${acc}% Acc · Avg ${avg}s`)}</span></div>`;}).join('');
+    modalContent.innerHTML = `<h1>${L('📊 家長 / 老師學習報告','📊 Parent / Teacher Report')}</h1><p>${L('已通過家長鎖驗證！即時追蹤各課題表現：','Track accuracy & response speed by topic:')}</p>${rows}
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:10px;">
-        <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-copy-rep">${L('📋 一鍵複製報告','📋 Copy Summary')}</button>
+        <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-copy-rep">${L('📋 複製報告','📋 Copy Summary')}</button>
         <button class="start-btn" id="btn-close-modal">${L('關閉','Close')}</button>
       </div>`;
     modalOverlay.classList.remove('hidden');
     document.getElementById('btn-copy-rep').onclick = (e) => {
-      const txt = buildTextReport();
+      const txt = `Math Island 3D (P${saveData.grade}) | Coins: ${saveData.coins} | Badges: ${saveData.badges.length}/${BADGE_CATALOG.length}\n` + entries.map(([k,v])=>`${k}: ${Math.round(v.correct/Math.max(1,v.total)*100)}% (${v.total} Qs)`).join('\n');
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(()=>{});
-      e.target.textContent = L('✅ 已複製文字摘要！','✅ Copied!');
+      e.target.textContent = L('✅ 已複製！','✅ Copied!');
     };
     document.getElementById('btn-close-modal').onclick = closeModal;
   }
 
   function startMemoryMiniGame(altar) {
-    const syms = state.worldId==='ocean' ? shuffle(['🐚','🐠','🐙','🌊','💎','⭐','🐚','🐠','🐙','🌊','💎','⭐']) : shuffle(['🌟','🔮','🌙','⚡','💎','🍀','🌟','🔮','🌙','⚡','💎','🍀']);
+    const syms = shuffle(['🌟','🔮','🔥','⚡','💎','🍀','🌟','🔮','🔥','⚡','💎','🍀']);
     let flipped=[], matched=0, lock=false;
-    modalContent.innerHTML = `<h1>${isEN()?altar.en:altar.zh}</h1><p>${L('翻開兩張相同圖案，配對全部 6 組贏取 <b>+30 🪙 與 +1 💎</b>！','Flip & match all 6 pairs to win <b>+30 🪙 & +1 💎</b>!')}</p><div class="mem-grid" id="mem-grid"></div><button class="icon-btn" id="btn-close-modal">${L('稍後再玩','Close')}</button>`;
+    modalContent.innerHTML = `<h1>${isEN()?altar.en:altar.zh}</h1><p>${L('配對全部 6 組贏取 <b>+30 🪙 與 +1 💎</b>！','Match all 6 pairs for <b>+30 🪙 & +1 💎</b>!')}</p><div class="mem-grid" id="mem-grid"></div><button class="icon-btn" id="btn-close-modal">${L('關閉','Close')}</button>`;
     modalOverlay.classList.remove('hidden');
     const grid = document.getElementById('mem-grid');
     syms.forEach((sym, i) => {
-      const card = document.createElement('button'); card.className='mem-card'; card.textContent=state.worldId==='ocean'?'🫧':'✨';
-      card.onclick = () => {
-        if (lock||card.classList.contains('flipped')||card.classList.contains('matched')) return;
-        card.classList.add('flipped'); card.textContent=sym; sfx.tone(520+i*25,0.08,'sine',0.1); flipped.push({card,sym});
-        if (flipped.length===2) {
-          lock=true; const [a,b]=flipped;
-          if (a.sym===b.sym) { a.card.classList.add('matched'); b.card.classList.add('matched'); matched++; sfx.coin(); flipped=[]; lock=false;
-            if (matched===6){altar.done=true;saveData.coins+=30;saveData.gems++;saveData.daily.minigames++;persistSave();updateHUD();sfx.victory();setTimeout(()=>{closeModal();showFairyHint(L('記憶大師！贏得 +30 金幣同 1 粒寶石！','Memory Master! Earned +30 Coins & +1 Gem!'),4.5);},450);}
-          } else { setTimeout(()=>{a.card.classList.remove('flipped');a.card.textContent=state.worldId==='ocean'?'🫧':'✨';b.card.classList.remove('flipped');b.card.textContent=state.worldId==='ocean'?'🫧':'✨';flipped=[];lock=false;},600); }
-        }
+      const card=document.createElement('button'); card.className='mem-card'; card.textContent='✨';
+      card.onclick=()=>{
+        if(lock||card.classList.contains('flipped')||card.classList.contains('matched'))return;
+        card.classList.add('flipped');card.textContent=sym;sfx.tone(520+i*25,0.08,'sine',0.1);flipped.push({card,sym});
+        if(flipped.length===2){lock=true;const[a,b]=flipped;if(a.sym===b.sym){a.card.classList.add('matched');b.card.classList.add('matched');matched++;sfx.coin();flipped=[];lock=false;if(matched===6){altar.done=true;saveData.coins+=30;saveData.gems++;saveData.daily.minigames++;persistSave();updateHUD();sfx.victory();setTimeout(()=>{closeModal();showFairyHint(L('記憶大師！贏得 +30 金幣同 1 粒寶石！','Memory Master! +30 Coins & +1 Gem!'),4.5);},450);}}else{setTimeout(()=>{a.card.classList.remove('flipped');a.card.textContent='✨';b.card.classList.remove('flipped');b.card.textContent='✨';flipped=[];lock=false;},600);}}
       }; grid.appendChild(card);
     });
     document.getElementById('btn-close-modal').onclick = closeModal;
   }
 
   function startCatcherMiniGame(altar) {
-    modalContent.innerHTML = `<h1>${isEN()?altar.en:altar.zh} (15s)</h1><p>${L('左右移動滑鼠或手指接住寶物，避開暗影球！','Move left/right to catch treasures and dodge the dark orbs!')}</p><canvas id="catcher-canvas" width="440" height="240"></canvas><div id="catcher-score" style="font-size:16px;font-weight:900;color:#fde047;margin:6px 0;">0</div><button class="icon-btn" id="btn-close-modal">${L('提早結束','Stop')}</button>`;
+    modalContent.innerHTML = `<h1>${isEN()?altar.en:altar.zh} (15s)</h1><p>${L('左右移動接住寶物，避開暗影球！','Move left/right to catch treasures & dodge dark orbs!')}</p><canvas id="catcher-canvas" width="440" height="240"></canvas><div id="catcher-score" style="font-size:16px;font-weight:900;color:#fde047;margin:6px 0;">0</div><button class="icon-btn" id="btn-close-modal">${L('結束','Stop')}</button>`;
     modalOverlay.classList.remove('hidden');
     const c=document.getElementById('catcher-canvas'), ctx=c.getContext('2d');
     let bx=220, score=0, tl=15.0, running=true; const drops=[];
-    c.addEventListener('pointermove', e=>{const r=c.getBoundingClientRect(); bx=((e.clientX-r.left)/r.width)*c.width;});
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect();bx=((e.clientX-r.left)/r.width)*c.width;});
     document.getElementById('btn-close-modal').onclick=()=>{running=false;closeModal();};
     let last=performance.now();
     function tick(now){
       if(!running)return; const dt=Math.min(0.05,(now-last)/1000); last=now; tl-=dt;
       if(Math.random()<dt*3.2) drops.push({x:randInt(24,c.width-24),y:-12,vy:randInt(110,175),bad:Math.random()<0.25});
-      ctx.clearRect(0,0,c.width,c.height);
-      ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.roundRect(bx-34,c.height-28,68,18,9); ctx.fill();
+      ctx.clearRect(0,0,c.width,c.height); ctx.fillStyle='#38bdf8'; ctx.beginPath(); ctx.roundRect(bx-34,c.height-28,68,18,9); ctx.fill();
       ctx.fillStyle='#fde047'; ctx.font='bold 16px sans-serif'; ctx.textAlign='center'; ctx.fillText('🎩',bx,c.height-13);
-      for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.y+=d.vy*dt;ctx.font='22px sans-serif';ctx.fillText(d.bad?'🐙':(state.worldId==='ocean'?'🐚':'🌟'),d.x,d.y);
-        if(d.y>c.height-34&&d.y<c.height-6&&Math.abs(d.x-bx)<38){if(d.bad){score=Math.max(0,score-5);sfx.wrong();}else{score+=5;sfx.coin();}drops.splice(i,1);}else if(d.y>c.height+20)drops.splice(i,1);}
-      document.getElementById('catcher-score').textContent=L(`得分：${score}　｜　剩餘：${Math.max(0,Math.ceil(tl))} 秒`,`Score: ${score}  |  Time: ${Math.max(0,Math.ceil(tl))}s`);
-      if(tl<=0){running=false;altar.done=true;const rw=Math.max(15,score);saveData.coins+=rw;saveData.gems++;saveData.daily.minigames++;persistSave();updateHUD();sfx.victory();closeModal();showFairyHint(L(`接寶完成！賺到 +${rw} 金幣同 1 粒寶石！`,`Great catch! Earned +${rw} Coins & +1 Gem!`),4.5);return;}
+      for(let i=drops.length-1;i>=0;i--){const d=drops[i];d.y+=d.vy*dt;ctx.font='22px sans-serif';ctx.fillText(d.bad?'👾':'🌟',d.x,d.y);if(d.y>c.height-34&&d.y<c.height-6&&Math.abs(d.x-bx)<38){if(d.bad){score=Math.max(0,score-5);sfx.wrong();}else{score+=5;sfx.coin();}drops.splice(i,1);}else if(d.y>c.height+20)drops.splice(i,1);}
+      document.getElementById('catcher-score').textContent=L(`得分：${score} ｜ 剩餘：${Math.max(0,Math.ceil(tl))}s`,`Score: ${score} | Time: ${Math.max(0,Math.ceil(tl))}s`);
+      if(tl<=0){running=false;altar.done=true;const rw=Math.max(15,score);saveData.coins+=rw;saveData.gems++;saveData.daily.minigames++;persistSave();updateHUD();sfx.victory();closeModal();showFairyHint(L(`接寶完成！+${rw} 金幣 +1 寶石！`,`Great catch! +${rw} Coins & +1 Gem!`),4.5);return;}
       requestAnimationFrame(tick);
     } requestAnimationFrame(tick);
   }
 
   // =========================================================================
-  // 10. INPUTS & PARENT HOLD LOCK
+  // 11. INPUTS
   // =========================================================================
-  const keys = {}; const joy = { active: false, vx: 0, vz: 0 };
-  const joyBase = document.getElementById('joystick-base'), joyKnob = document.getElementById('joystick-knob');
+  const keys = {}; const joy = { active:false, vx:0, vz:0 };
+  const joyBase=document.getElementById('joystick-base'), joyKnob=document.getElementById('joystick-knob');
   function updateJoy(e){const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const mR=r.width/2-14,d=Math.hypot(dx,dy);if(d>mR){dx=(dx/d)*mR;dy=(dy/d)*mR;}joyKnob.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;joy.vx=dx/mR;joy.vz=dy/mR;state.player.targetPos=null;}
   joyBase.addEventListener('pointerdown',e=>{e.stopPropagation();joy.active=true;updateJoy(e);});
   window.addEventListener('pointermove',e=>{if(joy.active)updateJoy(e);});
   window.addEventListener('pointerup',()=>{if(joy.active){joy.active=false;joy.vx=0;joy.vz=0;joyKnob.style.transform='translate(-50%,-50%)';}});
   document.getElementById('btn-jump').addEventListener('pointerdown',e=>{e.preventDefault();state.player.jumpBufTimer=0.16;});
 
-  let dashHoldStart = 0, dashHolding = false;
-  const btnDash = document.getElementById('btn-dash'), dashFill = document.getElementById('dash-hold-fill');
-  btnDash.addEventListener('pointerdown', () => { dashHolding = true; dashHoldStart = performance.now(); });
-  const stopDashHold = () => {
-    if (dashHolding && (performance.now() - dashHoldStart) < 1500) showFairyHint(L('🔒 家長保護鎖：請長按「家長報告」按鈕 1.5 秒開啟！','🔒 Parent Lock: Hold the Parent button for 1.5 seconds to open!'), 2.6);
-    dashHolding = false; dashHoldStart = 0; dashFill.style.width = '0%';
-  };
-  btnDash.addEventListener('pointerup', stopDashHold);
-  btnDash.addEventListener('pointerleave', () => { dashHolding = false; dashHoldStart = 0; dashFill.style.width = '0%'; });
+  let dashHoldStart=0, dashHolding=false;
+  const btnDash=document.getElementById('btn-dash'), dashFill=document.getElementById('dash-hold-fill');
+  btnDash.addEventListener('pointerdown',()=>{dashHolding=true;dashHoldStart=performance.now();});
+  const stopDashHold=()=>{if(dashHolding&&(performance.now()-dashHoldStart)<1500)showFairyHint(L('🔒 家長保護鎖：請長按 1.5 秒開啟！','🔒 Parent Lock: Hold for 1.5s to open!'),2.6);dashHolding=false;dashHoldStart=0;dashFill.style.width='0%';};
+  btnDash.addEventListener('pointerup',stopDashHold); btnDash.addEventListener('pointerleave',()=>{dashHolding=false;dashHoldStart=0;dashFill.style.width='0%';});
 
-  let ptrDown = false, ptrMoved = false, downX = 0, downY = 0;
-  canvas.addEventListener('pointerdown', e => { ptrDown=true; ptrMoved=false; downX=e.clientX; downY=e.clientY; });
-  window.addEventListener('pointermove', e => {
-    if (!ptrDown) return;
-    if (Math.hypot(e.clientX-downX, e.clientY-downY) > 6) ptrMoved = true;
-    if (ptrMoved) { state.camYaw -= (e.clientX-downX)*0.0055; state.camPitch = Math.max(0.2, Math.min(0.92, state.camPitch+(e.clientY-downY)*0.004)); downX=e.clientX; downY=e.clientY; }
-  });
-  window.addEventListener('pointerup', e => {
-    if (ptrDown && !ptrMoved && e.target === canvas && state.started && !state.activeEncounter && !state.victory && !uiDlgBox.classList.contains('show')) {
-      const rect=canvas.getBoundingClientRect(), ndcX=((e.clientX-rect.left)/rect.width)*2-1, ndcY=1-((e.clientY-rect.top)/rect.height)*2, invVP=invertMat4(vpMat);
-      if (invVP) { const pN=unproject(invVP,ndcX,ndcY,-1), pF=unproject(invVP,ndcX,ndcY,1), dy=pF[1]-pN[1]; if(Math.abs(dy)>0.001){const t=-pN[1]/dy;if(t>0&&t<120){const wx=pN[0]+(pF[0]-pN[0])*t,wz=pN[2]+(pF[2]-pN[2])*t;state.player.targetPos={x:wx,z:wz};spawnParticles(wx,0.15,wz,[0.4,0.95,1.0],5,1.6);}}}
-    } ptrDown = false;
-  });
+  let ptrDown=false, ptrMoved=false, downX=0, downY=0;
+  canvas.addEventListener('pointerdown',e=>{ptrDown=true;ptrMoved=false;downX=e.clientX;downY=e.clientY;});
+  window.addEventListener('pointermove',e=>{if(!ptrDown)return;if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)ptrMoved=true;if(ptrMoved){state.camYaw-=(e.clientX-downX)*0.0055;state.camPitch=Math.max(0.2,Math.min(0.92,state.camPitch+(e.clientY-downY)*0.004));downX=e.clientX;downY=e.clientY;}});
+  window.addEventListener('pointerup',e=>{if(ptrDown&&!ptrMoved&&e.target===canvas&&state.started&&!state.activeEncounter&&!state.victory&&!uiDlgBox.classList.contains('show')){const rect=canvas.getBoundingClientRect(),ndcX=((e.clientX-rect.left)/rect.width)*2-1,ndcY=1-((e.clientY-rect.top)/rect.height)*2,invVP=invertMat4(vpMat);if(invVP){const pN=unproject(invVP,ndcX,ndcY,-1),pF=unproject(invVP,ndcX,ndcY,1),dy=pF[1]-pN[1];if(Math.abs(dy)>0.001){const planeY=state.player.y;const t=(planeY-pN[1])/dy;if(t>0&&t<120){const wx=pN[0]+(pF[0]-pN[0])*t,wz=pN[2]+(pF[2]-pN[2])*t;state.player.targetPos={x:wx,z:wz};spawnParticles(wx,planeY+0.15,wz,[0.4,0.95,1],5,1.6);}}}}ptrDown=false;});
   function unproject(inv,x,y,z){const w=inv[3]*x+inv[7]*y+inv[11]*z+inv[15];return[(inv[0]*x+inv[4]*y+inv[8]*z+inv[12])/w,(inv[1]*x+inv[5]*y+inv[9]*z+inv[13])/w,(inv[2]*x+inv[6]*y+inv[10]*z+inv[14])/w];}
   function invertMat4(m){const inv=new Float32Array(16);inv[0]=m[5]*m[10]*m[15]-m[5]*m[11]*m[14]-m[9]*m[6]*m[15]+m[9]*m[7]*m[14]+m[13]*m[6]*m[11]-m[13]*m[7]*m[10];inv[4]=-m[4]*m[10]*m[15]+m[4]*m[11]*m[14]+m[8]*m[6]*m[15]-m[8]*m[7]*m[14]-m[12]*m[6]*m[11]+m[12]*m[7]*m[10];inv[8]=m[4]*m[9]*m[15]-m[4]*m[11]*m[13]-m[8]*m[5]*m[15]+m[8]*m[7]*m[13]+m[12]*m[5]*m[11]-m[12]*m[7]*m[9];inv[12]=-m[4]*m[9]*m[14]+m[4]*m[10]*m[13]+m[8]*m[5]*m[14]-m[8]*m[6]*m[13]-m[12]*m[5]*m[10]+m[12]*m[6]*m[9];inv[1]=-m[1]*m[10]*m[15]+m[1]*m[11]*m[14]+m[9]*m[2]*m[15]-m[9]*m[3]*m[14]-m[13]*m[2]*m[11]+m[13]*m[3]*m[10];inv[5]=m[0]*m[10]*m[15]-m[0]*m[11]*m[14]-m[8]*m[2]*m[15]+m[8]*m[3]*m[14]+m[12]*m[2]*m[11]-m[12]*m[3]*m[10];inv[9]=-m[0]*m[9]*m[15]+m[0]*m[11]*m[13]+m[8]*m[1]*m[15]-m[8]*m[3]*m[13]-m[12]*m[1]*m[11]+m[12]*m[3]*m[9];inv[13]=m[0]*m[9]*m[14]-m[0]*m[10]*m[13]-m[8]*m[1]*m[14]+m[8]*m[2]*m[13]+m[12]*m[1]*m[10]-m[12]*m[2]*m[9];inv[2]=m[1]*m[6]*m[15]-m[1]*m[7]*m[14]-m[5]*m[2]*m[15]+m[5]*m[3]*m[14]+m[13]*m[2]*m[7]-m[13]*m[3]*m[6];inv[6]=-m[0]*m[6]*m[15]+m[0]*m[7]*m[14]+m[4]*m[2]*m[15]-m[4]*m[3]*m[14]-m[12]*m[2]*m[7]+m[12]*m[3]*m[6];inv[10]=m[0]*m[5]*m[15]-m[0]*m[7]*m[13]-m[4]*m[1]*m[15]+m[4]*m[3]*m[13]+m[12]*m[1]*m[7]-m[12]*m[3]*m[5];inv[14]=-m[0]*m[5]*m[14]+m[0]*m[6]*m[13]+m[4]*m[1]*m[14]-m[4]*m[2]*m[13]-m[12]*m[1]*m[6]+m[12]*m[2]*m[5];inv[3]=-m[1]*m[6]*m[11]+m[1]*m[7]*m[10]+m[5]*m[2]*m[11]-m[5]*m[3]*m[10]-m[9]*m[2]*m[7]+m[9]*m[3]*m[6];inv[7]=m[0]*m[6]*m[11]-m[0]*m[7]*m[10]-m[4]*m[2]*m[11]+m[4]*m[3]*m[10]+m[8]*m[2]*m[7]-m[8]*m[3]*m[6];inv[11]=-m[0]*m[5]*m[11]+m[0]*m[7]*m[9]+m[4]*m[1]*m[11]-m[4]*m[3]*m[9]-m[8]*m[1]*m[7]+m[8]*m[3]*m[5];inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*m[6]-m[8]*m[2]*m[5];let det=m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];if(Math.abs(det)<1e-6)return null;det=1/det;for(let i=0;i<16;i++)inv[i]*=det;return inv;}
 
   window.addEventListener('keydown', e => {
-    keys[e.code] = true;
-    if (['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) state.player.targetPos = null;
-    if (e.code === 'Space') { state.player.jumpBufTimer = 0.16; if (state.started) e.preventDefault(); }
-    if (uiDlgBox.classList.contains('show') && (e.code === 'Space' || e.code === 'Enter')) { advanceDialogue(); return; }
-    if (state.activeEncounter) {
-      const idx = ['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);
-      if (idx >= 0 && state.activeEncounter.eq.choices[idx] !== undefined) submitEncounterAnswer(state.activeEncounter.eq.choices[idx]);
-      if (e.code === 'Escape') closeCombatUI();
-    } else if (e.code === 'KeyF' || e.code === 'Enter') triggerNearestInteract();
+    keys[e.code]=true;
+    if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) state.player.targetPos=null;
+    if(e.code==='Space'){state.player.jumpBufTimer=0.16;if(state.started)e.preventDefault();}
+    if(uiDlgBox.classList.contains('show')&&(e.code==='Space'||e.code==='Enter')){advanceDialogue();return;}
+    if(state.activeEncounter){const idx=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(idx>=0&&state.activeEncounter.eq.choices[idx]!==undefined)submitEncounterAnswer(state.activeEncounter.eq.choices[idx]);if(e.code==='Escape')closeCombatUI();}
+    else if(e.code==='KeyF'||e.code==='Enter') triggerNearestInteract();
   });
-  window.addEventListener('keyup', e => { keys[e.code] = false; });
+  window.addEventListener('keyup', e => { keys[e.code]=false; });
 
-  document.getElementById('btn-lang').onclick = () => {
-    saveData.lang = isEN() ? 'zh' : 'en'; persistSave();
-    applyLanguageUI();
-    if (!modalOverlay.classList.contains('hidden') && !state.started) showStartModal();
-    showFairyHint(L('已切換至繁體中文！','Switched to English!'), 2.4);
-  };
+  document.getElementById('btn-lang').onclick = () => { saveData.lang=isEN()?'zh':'en'; persistSave(); applyLanguageUI(); if(!modalOverlay.classList.contains('hidden')&&!state.started) showStartModal(); showFairyHint(L('已切換至繁體中文！','Switched to English!'),2.4); };
   document.getElementById('map-select').addEventListener('change', e => initWorld(e.target.value, true));
-  document.getElementById('grade-select').addEventListener('change', e => {
-    mathGen.grade = parseInt(e.target.value, 10); saveData.grade = mathGen.grade; persistSave();
-    applyLanguageUI();
-    showFairyHint(L(`已切換至 P${mathGen.grade}（限時 ${mathGen.getBulletTimeSeconds()} 秒）！`,`Switched to P${mathGen.grade} (${mathGen.getBulletTimeSeconds()}s timer)!`), 2.8);
-  });
-  document.getElementById('topic-select').addEventListener('change', e => {
-    mathGen.topic = e.target.value;
-    state.monsters.forEach(m=>{if(m.alive)m.eq=mathGen.generate('combat',4);});
-    state.boss.eq = mathGen.generate('combat',4);
-  });
-  document.getElementById('btn-sound').onclick = () => { sfx.enabled = !sfx.enabled; applyLanguageUI(); };
+  document.getElementById('grade-select').addEventListener('change', e => { mathGen.grade=parseInt(e.target.value,10); saveData.grade=mathGen.grade; persistSave(); applyLanguageUI(); });
+  document.getElementById('topic-select').addEventListener('change', e => { mathGen.topic=e.target.value; state.monsters.forEach(m=>{if(m.alive)m.eq=mathGen.generate('combat',4);}); state.boss.eq=mathGen.generate('combat',4); });
+  document.getElementById('btn-sound').onclick = () => { sfx.enabled=!sfx.enabled; applyLanguageUI(); };
   document.getElementById('btn-shop').onclick = showShopModal;
   document.getElementById('btn-book').onclick = () => showSpellbookModal('badges');
   document.getElementById('btn-reset').onclick = () => { closeModal(); initWorld(state.worldId, false); };
@@ -1381,167 +1095,155 @@
   let nearestAction = null;
   uiActionPrompt.onclick = () => triggerNearestInteract();
   function triggerNearestInteract() {
-    if (!nearestAction || state.activeEncounter || !state.started || uiDlgBox.classList.contains('show')) return;
-    if (nearestAction.type === 'monster') startEncounter('monster', nearestAction.target);
-    else if (nearestAction.type === 'coralLock') startEncounter('coralLock', nearestAction.target);
-    else if (nearestAction.type === 'sprint') startStarlightSprint();
-    else if (nearestAction.type === 'boss') {
-      if (!state.boss.introShown) {
-        state.boss.introShown = true;
-        playDialogue(state.worldId === 'ocean' ? [
-          { avatar:'🐉', nameZh:'潮汐海龍王', nameEn:'Tidal Leviathan', zh:'吼——誰敢闖入星辰海底神殿！想打破我的三層潮汐水盾，先接下數學試煉吧！', en:'Roar! Who dares enter the Sunken Temple? Break my 3 tidal shields with math!' }
-        ] : [
-          { avatar:'😈', nameZh:'暗影大法師', nameEn:'Shadow Archmage', zh:'哼，小小見習魔法使竟敢來到能量核心前！有本事就連破我三層符文護盾！', en:'Hmph! A mere apprentice mage? Let us see if you can break my 3 rune shields!' }
-        ], () => startEncounter('boss', null));
-      } else startEncounter('boss', null);
-    } else if (nearestAction.type === 'chest') {
-      const c = nearestAction.target; c.opened = true; saveData.gems++; saveData.coins += 20; if(state.hearts<state.maxHearts) state.hearts++;
-      persistSave(); sfx.unlock(); spawnParticles(c.x, c.y+0.8, c.z, [1.0,0.88,0.2], 22, 5.5);
-      spawnWorldPop(c.x, c.y+1.6, c.z, L('💎 獲得符文寶石！ +20 🪙','💎 Rune Gem Found! +20 🪙'), '#fef08a'); updateHUD();
-    } else if (nearestAction.type === 'altar') {
-      if (nearestAction.target.id === 'mem') startMemoryMiniGame(nearestAction.target);
-      else startCatcherMiniGame(nearestAction.target);
-    }
+    if (!nearestAction||state.activeEncounter||!state.started||uiDlgBox.classList.contains('show')) return;
+    if (nearestAction.type==='monster') startEncounter('monster', nearestAction.target);
+    else if (nearestAction.type==='lock') startEncounter('lock', nearestAction.target);
+    else if (nearestAction.type==='sprint') startStarlightSprint();
+    else if (nearestAction.type==='boss') startEncounter('boss', null);
+    else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
+    else if (nearestAction.type==='altar') { if(nearestAction.target.id==='mem') startMemoryMiniGame(nearestAction.target); else startCatcherMiniGame(nearestAction.target); }
   }
 
   // =========================================================================
-  // 11. SIMULATION UPDATE & RENDERING
+  // 12. UPDATE LOOP (Including Pyramid Wind Jump Pads & Lava Rotating Gears!)
   // =========================================================================
   function update(rawDt) {
-    const dt = Math.min(rawDt, 0.05), wDt = dt * state.timeScale;
+    const dt=Math.min(rawDt,0.05), wDt=dt*state.timeScale;
     state.time += wDt;
-    if (state.hintTimer > 0) { state.hintTimer -= dt; if (state.hintTimer <= 0) document.getElementById('fairy-hint').classList.remove('show'); }
+    if (state.hintTimer>0) { state.hintTimer-=dt; if(state.hintTimer<=0) document.getElementById('fairy-hint').classList.remove('show'); }
+    if (dashHolding) { const ms=performance.now()-dashHoldStart; dashFill.style.width=Math.min(100,(ms/1500)*100)+'%'; if(ms>=1500){dashHolding=false;dashHoldStart=0;dashFill.style.width='0%';showDashboardModal();} }
 
-    if (dashHolding) {
-      const heldMs = performance.now() - dashHoldStart;
-      dashFill.style.width = Math.min(100, (heldMs / 1500) * 100) + '%';
-      if (heldMs >= 1500) { dashHolding = false; dashHoldStart = 0; dashFill.style.width = '0%'; showDashboardModal(); }
-    }
+    // Rotate Stage 3 Lava Gears
+    state.gears.forEach(g => { g.ang += g.spd * wDt; });
 
+    // Move Stage 4 Jellyfish Ferry
     const jp = state.jellyPlat; jp.prevX = jp.x; jp.prevZ = jp.z;
-    if (state.worldId === 'ocean' && state.bridgeUnlocked) {
-      jp.z = -16.0 + Math.sin(state.time * 0.85) * 4.8; jp.x = Math.cos(state.time * 0.85) * 1.4;
-    }
+    if (state.worldId==='ocean' && state.stageUnlocked) { jp.z = -14.2 + Math.sin(state.time*0.85)*6.2; jp.x = Math.cos(state.time*0.85)*1.6; }
 
     if (state.activeEncounter) {
-      const enc = state.activeEncounter; enc.timer -= dt;
-      uiTimerFill.style.width = Math.max(0, (enc.timer / enc.maxTime)*100) + '%';
-      uiTimerSec.textContent = Math.max(0, Math.ceil(enc.timer)) + 's';
-      if (enc.timer <= 0) { sfx.wrong(); showFairyHint(L('時間到囉！唔緊要，','Time is up! No worries—') + enc.eq.hint, 5.0); enc.timer = enc.maxTime; }
+      const enc=state.activeEncounter; enc.timer-=dt;
+      uiTimerFill.style.width=Math.max(0,(enc.timer/enc.maxTime)*100)+'%'; uiTimerSec.textContent=Math.max(0,Math.ceil(enc.timer))+'s';
+      if(enc.timer<=0){sfx.wrong();showFairyHint(L('時間到囉！','Time up! ')+enc.eq.hint,5);enc.timer=enc.maxTime;}
     }
+    if (keys['KeyQ']) state.camYaw+=1.9*dt; if (keys['KeyE']) state.camYaw-=1.9*dt;
 
-    if (keys['KeyQ']) state.camYaw += 1.9 * dt; if (keys['KeyE']) state.camYaw -= 1.9 * dt;
-
-    const p = state.player, canMove = state.started && !state.activeEncounter && !state.victory && !uiDlgBox.classList.contains('show');
+    const p=state.player, canMove=state.started&&!state.activeEncounter&&!state.victory&&!uiDlgBox.classList.contains('show');
     if (canMove) {
-      if (state.worldId === 'ocean' && state.bridgeUnlocked && p.grounded && Math.hypot(p.x - jp.prevX, p.z - jp.prevZ) < 2.6) {
-        p.x += (jp.x - jp.prevX); p.z += (jp.z - jp.prevZ);
+      // Carry on Stage 4 Jellyfish Ferry
+      if (state.worldId==='ocean' && state.stageUnlocked && p.grounded && Math.hypot(p.x-jp.prevX,p.z-jp.prevZ)<2.8) { p.x+=(jp.x-jp.prevX); p.z+=(jp.z-jp.prevZ); }
+      // Carry slightly on Stage 3 Rotating Stone Gears!
+      if (state.worldId==='lava' && p.grounded) {
+        for (const g of state.gears) {
+          const dx=p.x-g.cx, dz=p.z-g.cz;
+          if (Math.hypot(dx,dz) < g.r) {
+            const da = g.spd * wDt;
+            p.x = g.cx + dx*Math.cos(da) - dz*Math.sin(da);
+            p.z = g.cz + dx*Math.sin(da) + dz*Math.cos(da);
+          }
+        }
       }
-      let ix = joy.vx, iz = joy.vz;
-      if (keys['KeyW']||keys['ArrowUp']) iz -= 1; if (keys['KeyS']||keys['ArrowDown']) iz += 1;
-      if (keys['KeyA']||keys['ArrowLeft']) ix -= 1; if (keys['KeyD']||keys['ArrowRight']) ix += 1;
-      const mag = Math.hypot(ix, iz), speed = state.sprint.active ? 9.0 : 7.6;
-      if (mag > 0.08) {
-        ix /= Math.max(1, mag); iz /= Math.max(1, mag);
-        const sY=Math.sin(state.camYaw), cY=Math.cos(state.camYaw), mx=ix*cY+iz*sY, mz=-ix*sY+iz*cY;
-        p.vx += (mx*speed - p.vx)*Math.min(1, 14*wDt); p.vz += (mz*speed - p.vz)*Math.min(1, 14*wDt);
-        const tY = Math.atan2(mx, mz); let df = tY - p.yaw; while(df>Math.PI)df-=Math.PI*2; while(df<-Math.PI)df+=Math.PI*2;
-        p.yaw += df*Math.min(1, 12*wDt); p.walkPhase += wDt*12;
+
+      let ix=joy.vx, iz=joy.vz;
+      if(keys['KeyW']||keys['ArrowUp'])iz-=1; if(keys['KeyS']||keys['ArrowDown'])iz+=1;
+      if(keys['KeyA']||keys['ArrowLeft'])ix-=1; if(keys['KeyD']||keys['ArrowRight'])ix+=1;
+      const mag=Math.hypot(ix,iz), speed=state.sprint.active?9.2:7.8;
+      if (mag>0.08) {
+        ix/=Math.max(1,mag); iz/=Math.max(1,mag);
+        const sY=Math.sin(state.camYaw),cY=Math.cos(state.camYaw),mx=ix*cY+iz*sY,mz=-ix*sY+iz*cY;
+        p.vx+=(mx*speed-p.vx)*Math.min(1,14*wDt); p.vz+=(mz*speed-p.vz)*Math.min(1,14*wDt);
+        const tY=Math.atan2(mx,mz); let df=tY-p.yaw; while(df>Math.PI)df-=Math.PI*2; while(df<-Math.PI)df+=Math.PI*2;
+        p.yaw+=df*Math.min(1,12*wDt); p.walkPhase+=wDt*12;
       } else if (p.targetPos) {
         const dx=p.targetPos.x-p.x, dz=p.targetPos.z-p.z, d=Math.hypot(dx,dz);
-        if (d<0.45){p.targetPos=null;p.vx*=0.2;p.vz*=0.2;} else {const mx=dx/d,mz=dz/d;p.vx+=(mx*speed-p.vx)*Math.min(1,12*wDt);p.vz+=(mz*speed-p.vz)*Math.min(1,12*wDt);p.yaw=Math.atan2(mx,mz);p.walkPhase+=wDt*12;}
-      } else { p.vx *= Math.pow(0.001, wDt); p.vz *= Math.pow(0.001, wDt); }
+        if(d<0.45){p.targetPos=null;p.vx*=0.2;p.vz*=0.2;} else {const mx=dx/d,mz=dz/d;p.vx+=(mx*speed-p.vx)*Math.min(1,12*wDt);p.vz+=(mz*speed-p.vz)*Math.min(1,12*wDt);p.yaw=Math.atan2(mx,mz);p.walkPhase+=wDt*12;}
+      } else { p.vx*=Math.pow(0.001,wDt); p.vz*=Math.pow(0.001,wDt); }
 
-      if (p.grounded) p.coyoteTimer = 0.18; else p.coyoteTimer = Math.max(0, p.coyoteTimer - wDt);
-      if (p.jumpBufTimer > 0) p.jumpBufTimer = Math.max(0, p.jumpBufTimer - dt);
-      if (p.jumpBufTimer > 0 && p.coyoteTimer > 0) { p.vy = state.worldId==='ocean'?9.8:9.2; p.grounded=false; p.coyoteTimer=0; p.jumpBufTimer=0; sfx.jump(); spawnParticles(p.x,p.y+0.1,p.z,[0.85,0.98,1],6,2.2); }
+      if(p.grounded) p.coyoteTimer=0.18; else p.coyoteTimer=Math.max(0,p.coyoteTimer-wDt);
+      if(p.jumpBufTimer>0) p.jumpBufTimer=Math.max(0,p.jumpBufTimer-dt);
+      if(p.jumpBufTimer>0 && p.coyoteTimer>0) { p.vy=state.worldId==='ocean'?9.8:9.2; p.grounded=false; p.coyoteTimer=0; p.jumpBufTimer=0; sfx.jump(); spawnParticles(p.x,p.y+0.1,p.z,[0.9,0.98,1],6,2.2); }
 
-      p.vy -= (state.worldId==='ocean'?19.5:22.0)*wDt; p.x += p.vx*wDt; p.z += p.vz*wDt; p.y += p.vy*wDt;
+      // Stage 2 Pyramid Wind Jump Boost Pads!
+      if (state.worldId === 'pyramid') {
+        state.jumpPads.forEach(pad => {
+          if (pad.active && Math.hypot(p.x-pad.x, p.z-pad.z)<1.6 && Math.abs(p.y-pad.y)<0.9 && p.vy <= 2.0) {
+            p.vy = pad.vy; p.vz = pad.vz; p.grounded = false; p.targetPos = null;
+            sfx.boost(); spawnParticles(pad.x, pad.y+0.5, pad.z, [1,0.9,0.2], 18, 5.5);
+            spawnWorldPop(pad.x, pad.y+1.8, pad.z, L('🌪️ 一飛沖天！','🌪️ Wind Boost!'), '#fef08a');
+          }
+        });
+      }
+
+      p.vy -= (state.worldId==='ocean'?19.5:22.0)*wDt; p.x+=p.vx*wDt; p.z+=p.vz*wDt; p.y+=p.vy*wDt;
       const gh = getGroundHeight(p.x, p.z);
-      if (gh > -100 && p.y <= gh && p.vy <= 0 && p.y > gh - 1.35) { p.y=gh; p.vy=0; p.grounded=true; if(Math.hypot(p.x,p.z)<9.5||Math.hypot(p.x,p.z+31)<8.8){p.safeX=p.x;p.safeY=gh;p.safeZ=p.z;} } else p.grounded = false;
-      if (p.y < -3.6) { p.x=p.safeX; p.y=p.safeY+2.2; p.z=p.safeZ; p.vx=0; p.vy=2.0; p.vz=0; p.targetPos=null; sfx.updraft(); spawnParticles(p.x,p.y-0.5,p.z,[0.4,0.92,1],18,4.2); spawnWorldPop(p.x,p.y+1.4,p.z,state.worldId==='ocean'?L('🫧 深海氣泡托回！','🫧 Bubble Updraft!'):L('🌬️ 上升氣流托回！','🌬️ Magic Updraft!'),'#7dd3fc'); }
+      if (gh > -100 && p.y <= gh && p.vy <= 0 && p.y > gh - 1.55) {
+        p.y=gh; p.vy=0; p.grounded=true;
+        // Record safe point (avoid saving on moving gears/jellyfish)
+        const onMoving = (state.worldId==='lava' && state.gears.some(g=>Math.hypot(p.x-g.cx,p.z-g.cz)<g.r+0.5)) || (state.worldId==='ocean' && Math.hypot(p.x-jp.x,p.z-jp.z)<3.0);
+        if (!onMoving) { p.safeX=p.x; p.safeY=gh; p.safeZ=p.z; }
+      } else p.grounded = false;
+
+      if (p.y < -3.2) {
+        p.x=p.safeX; p.y=p.safeY+2.2; p.z=p.safeZ; p.vx=0; p.vy=2.0; p.vz=0; p.targetPos=null; sfx.updraft();
+        spawnParticles(p.x,p.y-0.5,p.z,[0.4,0.92,1],18,4.2);
+        spawnWorldPop(p.x,p.y+1.4,p.z,state.worldId==='lava'?L('🔥 火焰護盾彈回安全處！','🔥 Fire Shield Bounce!'):L('🌬️ 魔法氣流安全托回！','🌬️ Safe Updraft!'),'#7dd3fc');
+      }
     }
 
     if (state.sprint.active) {
-      state.sprint.timer -= dt;
-      document.getElementById('sprint-hud').textContent = L(`⭐ 追逐星光：${state.sprint.collected} / ${state.sprint.total} ｜ ${Math.max(0,Math.ceil(state.sprint.timer))}s`,`⭐ Stars: ${state.sprint.collected} / ${state.sprint.total} | ${Math.max(0,Math.ceil(state.sprint.timer))}s`);
-      state.sprint.stars.forEach(s => {
-        if (!s.got && Math.hypot(p.x-s.x, p.z-s.z)<1.35 && Math.abs(p.y+0.8-s.y)<1.6) {
-          s.got=true; state.sprint.collected++; sfx.tone(520+state.sprint.collected*85,0.14,'triangle',0.14);
-          spawnParticles(s.x,s.y,s.z,[1,0.92,0.25],12,4.5); spawnWorldPop(s.x,s.y+0.8,s.z,`⭐ ${state.sprint.collected}/${state.sprint.total}`,'#fef08a');
-        }
-      });
-      if (state.sprint.collected >= state.sprint.total) {
-        state.sprint.active=false; document.getElementById('sprint-hud').classList.remove('active');
-        saveData.coins+=35; saveData.gems++; saveData.daily.minigames++; persistSave(); updateHUD(); sfx.victory(); awardBadge('star_runner');
-        spawnWorldPop(p.x,p.y+2.4,p.z,L('🌟 追逐星光通關！ +35 🪙 +1 💎','🌟 Sprint Complete! +35 🪙 +1 💎'),'#fef08a');
-      } else if (state.sprint.timer <= 0) {
-        state.sprint.active=false; document.getElementById('sprint-hud').classList.remove('active');
-        const rw=state.sprint.collected*3; saveData.coins+=rw; persistSave(); updateHUD();
-        showFairyHint(L(`時間到！收集了 ${state.sprint.collected} 顆星光，獲得 +${rw} 🪙！`,`Time up! Collected ${state.sprint.collected} stars (+${rw} 🪙)!`),4.2);
-      }
+      state.sprint.timer-=dt;
+      document.getElementById('sprint-hud').textContent=L(`⭐ 追逐星光：${state.sprint.collected}/${state.sprint.total} ｜ ${Math.max(0,Math.ceil(state.sprint.timer))}s`,`⭐ Stars: ${state.sprint.collected}/${state.sprint.total} | ${Math.max(0,Math.ceil(state.sprint.timer))}s`);
+      state.sprint.stars.forEach(s=>{if(!s.got&&Math.hypot(p.x-s.x,p.z-s.z)<1.4&&Math.abs(p.y+0.8-s.y)<1.8){s.got=true;state.sprint.collected++;sfx.tone(520+state.sprint.collected*85,0.14,'triangle',0.14);spawnParticles(s.x,s.y,s.z,[1,0.92,0.25],12,4.5);}});
+      if(state.sprint.collected>=state.sprint.total){state.sprint.active=false;document.getElementById('sprint-hud').classList.remove('active');saveData.coins+=35;saveData.gems++;saveData.daily.minigames++;persistSave();updateHUD();sfx.victory();awardBadge('star_runner');}
+      else if(state.sprint.timer<=0){state.sprint.active=false;document.getElementById('sprint-hud').classList.remove('active');saveData.coins+=state.sprint.collected*3;persistSave();updateHUD();}
     }
 
-    if (p.castAnim > 0) p.castAnim = Math.max(0, p.castAnim - dt);
-    const goal = !state.bridgeUnlocked ? (state.worldId==='ocean'?(state.coralLocks.find(l=>!l.unlocked)||{x:0,z:-7.2}):{x:0,z:-7.2}) : (state.monsters.some(m=>m.alive)?state.monsters.find(m=>m.alive):{x:0,z:-36.8});
-    const gx=goal.x-p.x, gz=goal.z-p.z, gd=Math.hypot(gx,gz)||1;
-    state.fairy.x += (p.x+(gx/gd)*1.4+Math.sin(state.time*2.5)*0.25-state.fairy.x)*Math.min(1,5*dt);
+    if (p.castAnim>0) p.castAnim=Math.max(0,p.castAnim-dt);
+    state.fairy.x += (p.x+1.3+Math.sin(state.time*2.5)*0.25-state.fairy.x)*Math.min(1,5*dt);
     state.fairy.y += (p.y+1.95+Math.sin(state.time*4.2)*0.22-state.fairy.y)*Math.min(1,5*dt);
-    state.fairy.z += (p.z+(gz/gd)*1.4+Math.cos(state.time*2.5)*0.25-state.fairy.z)*Math.min(1,5*dt);
+    state.fairy.z += (p.z-0.8+Math.cos(state.time*2.5)*0.25-state.fairy.z)*Math.min(1,5*dt);
 
-    if (state.worldId === 'sky' && !state.bridgeUnlocked && state.started) {
+    if (state.worldId==='sky' && !state.stageUnlocked && state.started) {
       state.pads.forEach(pad => {
-        const onPad = Math.hypot(p.x-pad.x, p.z-pad.z)<1.35 && Math.abs(p.y)<0.5; pad.active = onPad;
-        if (onPad && !pad.triggered) {
-          pad.hold += dt;
-          if (pad.hold >= 0.5) {
-            pad.triggered = true;
-            if (pad.val === state.bridgePuzzle.ans) {
-              state.bridgeUnlocked=true; saveData.coins+=25; saveData.daily.puzzles++; persistSave(); sfx.unlock();
-              spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6); spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Magic Bridge Assembled! +25 🪙'),'#fef08a'); updateHUD(); updateQuest();
-            } else {
-              sfx.wrong(); spawnWorldPop(pad.x,1.4,pad.z,L('再試其他石台喔！','Try another stone pad!'),'#fca5a5');
-              showFairyHint(state.bridgePuzzle.hint, 5.0); setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);
-            }
-          }
-        } else if (!onPad) pad.hold = 0;
+        const onPad=Math.hypot(p.x-pad.x,p.z-pad.z)<1.35&&Math.abs(p.y)<0.5; pad.active=onPad;
+        if(onPad&&!pad.triggered){pad.hold+=dt;if(pad.hold>=0.5){pad.triggered=true;if(pad.val===state.bridgePuzzle.ans){state.stageUnlocked=true;saveData.coins+=25;saveData.daily.puzzles++;persistSave();sfx.unlock();spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6);spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Bridge Built! +25 🪙'),'#fef08a');updateHUD();updateQuest();}else{sfx.wrong();showFairyHint(state.bridgePuzzle.hint,5);setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);}}} else if(!onPad) pad.hold=0;
       });
     }
-    if (state.bridgeUnlocked && state.bridgeAnim < 1) state.bridgeAnim = Math.min(1, state.bridgeAnim + dt*0.65);
+    if (state.stageUnlocked && state.bridgeAnim<1) state.bridgeAnim=Math.min(1,state.bridgeAnim+dt*0.65);
 
-    state.monsters.forEach(m => { if(m.alive){m.bobPhase+=wDt*3.5;m.x=m.homeX+Math.sin(m.bobPhase*0.45)*0.8;m.z=m.homeZ+Math.cos(m.bobPhase*0.45)*0.6;} else if(m.defeatedAnim<1){m.defeatedAnim=Math.min(1,m.defeatedAnim+dt*1.8);m.x+=m.knockVx*dt;m.z+=m.knockVz*dt;} });
-    for (let i=state.orbs.length-1;i>=0;i--){const o=state.orbs[i],t=o.target,dx=t.x-o.x,dy=(t.y+1)-o.y,dz=t.z-o.z,dist=Math.hypot(dx,dy,dz);if(dist<0.85){t.alive=false;const nl=Math.hypot(dx,dz)||1;t.knockVx=(dx/nl)*8;t.knockVz=(dz/nl)*8;sfx.hit();spawnParticles(t.x,t.y+1,t.z,o.color,o.ult?34:20,6.5);spawnWorldPop(t.x,t.y+2.2,t.z,o.ult?L('🌟 流星暴擊！','🌟 Meteor Crit!'):L('💥 魔法命中！','💥 Direct Hit!'),'#fef08a');for(let k=0;k<(o.ult?5:3);k++){const a=(k/3)*Math.PI*2;state.pickups.push({x:t.x+Math.cos(a)*1.1,y:t.y+0.7,z:t.z+Math.sin(a)*1.1,phase:k*1.5});}state.orbs.splice(i,1);updateQuest();}else{o.x+=(dx/dist)*o.speed*dt;o.y+=(dy/dist)*o.speed*dt;o.z+=(dz/dist)*o.speed*dt;}}
-    for (let i=state.pickups.length-1;i>=0;i--){const c=state.pickups[i];c.phase+=dt*4;const d=Math.hypot(p.x-c.x,p.z-c.z);if(d<3.4){c.x+=(p.x-c.x)*Math.min(1,8*dt);c.z+=(p.z-c.z)*Math.min(1,8*dt);}if(d<0.95){saveData.coins+=10;persistSave();sfx.coin();spawnWorldPop(c.x,c.y+1,c.z,'+10 🪙','#fde047');state.pickups.splice(i,1);updateHUD();}}
-    state.chests.forEach(c => { if(c.opened&&c.openAnim<1) c.openAnim=Math.min(1,c.openAnim+dt*3.5); });
+    state.monsters.forEach(m=>{if(m.alive){m.bobPhase+=wDt*3.5;m.x=m.homeX+Math.sin(m.bobPhase*0.45)*0.7;m.z=m.homeZ+Math.cos(m.bobPhase*0.45)*0.5;}else if(m.defeatedAnim<1){m.defeatedAnim=Math.min(1,m.defeatedAnim+dt*1.8);m.x+=m.knockVx*dt;m.z+=m.knockVz*dt;}});
+    for(let i=state.orbs.length-1;i>=0;i--){const o=state.orbs[i],t=o.target,dx=t.x-o.x,dy=(t.y+1)-o.y,dz=t.z-o.z,dist=Math.hypot(dx,dy,dz);if(dist<0.85){t.alive=false;const nl=Math.hypot(dx,dz)||1;t.knockVx=(dx/nl)*8;t.knockVz=(dz/nl)*8;sfx.hit();spawnParticles(t.x,t.y+1,t.z,o.color,o.ult?34:20,6.5);for(let k=0;k<(o.ult?5:3);k++){const a=(k/3)*Math.PI*2;state.pickups.push({x:t.x+Math.cos(a)*1.1,y:t.y+0.7,z:t.z+Math.sin(a)*1.1,phase:k*1.5});}state.orbs.splice(i,1);updateQuest();}else{o.x+=(dx/dist)*o.speed*dt;o.y+=(dy/dist)*o.speed*dt;o.z+=(dz/dist)*o.speed*dt;}}
+    for(let i=state.pickups.length-1;i>=0;i--){const c=state.pickups[i];c.phase+=dt*4;const d=Math.hypot(p.x-c.x,p.z-c.z);if(d<3.4){c.x+=(p.x-c.x)*Math.min(1,8*dt);c.z+=(p.z-c.z)*Math.min(1,8*dt);}if(d<0.95){saveData.coins+=10;persistSave();sfx.coin();spawnWorldPop(c.x,c.y+1,c.z,'+10 🪙','#fde047');state.pickups.splice(i,1);updateHUD();}}
+    state.chests.forEach(c=>{if(c.opened&&c.openAnim<1)c.openAnim=Math.min(1,c.openAnim+dt*3.5);});
 
     nearestAction = null;
     if (canMove && !state.sprint.active) {
-      if (state.worldId === 'ocean') {
-        for (const cl of state.coralLocks) { if(!cl.unlocked && Math.hypot(p.x-cl.x,p.z-cl.z)<2.6 && Math.abs(p.y-cl.y)<1.2){ nearestAction={type:'coralLock',target:cl,label:L(`🔮 按 F 解開「${cl.zh}」！`,`🔮 Press F to Unlock ${cl.en}!`)}; break; } }
-      }
-      if (!nearestAction) for (const m of state.monsters) { if(m.alive && Math.hypot(p.x-m.x,p.z-m.z)<5.2){ nearestAction={type:'monster',target:m,label:L(`🪄 按 F 鎖定「${m.zh}」！`,`🪄 Press F to Cast on ${m.en}!`)}; break; } }
-      if (!nearestAction && Math.hypot(p.x-state.sprint.ringX,p.z-state.sprint.ringZ)<2.6) nearestAction={type:'sprint',target:null,label:L('⭐ 按 F 開始「3D 追逐星光賽跑」(25秒)！','⭐ Press F for 3D Starlight Sprint (25s)!')};
-      if (!nearestAction) for (const a of state.altars) { if(!a.done && Math.hypot(p.x-a.x,p.z-a.z)<2.8){ nearestAction={type:'altar',target:a,label:L(`🎮 按 F 遊玩「${a.zh}」！`,`🎮 Press F to Play ${a.en}!`)}; break; } }
-      if (!nearestAction) for (const c of state.chests) { if(!c.opened && Math.hypot(p.x-c.x,p.z-c.z)<2.4 && Math.abs(p.y-c.y)<1.2){ nearestAction={type:'chest',target:c,label:L('🎁 按 F 打開隱藏發光寶箱！','🎁 Press F to Open Treasure Chest!')}; break; } }
-      if (!nearestAction && state.boss.active && Math.hypot(p.x,p.z-(-36.8))<4.8) nearestAction={type:'boss',target:null,label:L(`👑 按 F 挑戰「${state.boss.zh}」(${state.boss.hp}/3)！`,`👑 Press F to Challenge ${state.boss.en} (${state.boss.hp}/3)!`)};
+      for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
+      if(!nearestAction) for(const m of state.monsters){if(m.alive&&Math.hypot(p.x-m.x,p.z-m.z)<5.2&&Math.abs(p.y-m.y)<1.6){nearestAction={type:'monster',target:m,label:L(`🪄 按 F 鎖定「${m.zh}」！`,`🪄 Press F: ${m.en}`)};break;}}
+      if(!nearestAction&&Math.hypot(p.x-state.sprint.ringX,p.z-state.sprint.ringZ)<2.6) nearestAction={type:'sprint',target:null,label:L('⭐ 按 F 開始「3D 追逐星光賽跑」！','⭐ Press F: 3D Starlight Sprint!')};
+      if(!nearestAction) for(const a of state.altars){if(!a.done&&Math.hypot(p.x-a.x,p.z-a.z)<2.8){nearestAction={type:'altar',target:a,label:L(`🎮 按 F 遊玩「${a.zh}」！`,`🎮 Press F: ${a.en}`)};break;}}
+      if(!nearestAction) for(const c of state.chests){if(!c.opened&&Math.hypot(p.x-c.x,p.z-c.z)<2.4&&Math.abs(p.y-c.y)<1.4){nearestAction={type:'chest',target:c,label:L('🎁 按 F 打開寶箱！','🎁 Press F: Open Chest!')};break;}}
+      if(!nearestAction&&state.boss.active&&Math.hypot(p.x-state.boss.x,p.z-state.boss.z)<4.8&&Math.abs(p.y-state.boss.y)<1.8) nearestAction={type:'boss',target:null,label:L(`👑 按 F 挑戰「${state.boss.zh}」(${state.boss.hp}/3)！`,`👑 Press F: Boss ${state.boss.en} (${state.boss.hp}/3)!`)};
     }
-    if (nearestAction) { uiActionPrompt.textContent = nearestAction.label; uiActionPrompt.classList.add('show'); } else uiActionPrompt.classList.remove('show');
+    if(nearestAction){uiActionPrompt.textContent=nearestAction.label;uiActionPrompt.classList.add('show');}else uiActionPrompt.classList.remove('show');
 
-    for (let i=state.particles.length-1;i>=0;i--){const pt=state.particles[i];pt.life-=dt;if(pt.life<=0){state.particles.splice(i,1);continue;}pt.vy-=9.8*dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.z+=pt.vz*dt;}
+    for(let i=state.particles.length-1;i>=0;i--){const pt=state.particles[i];pt.life-=dt;if(pt.life<=0){state.particles.splice(i,1);continue;}pt.vy-=9.8*dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.z+=pt.vz*dt;}
     CLOUDS.forEach(cl=>{cl.x+=cl.spd*dt;if(cl.x>45)cl.x=-45;});
-    state.bubbles.forEach(b=>{b.y+=b.spd*dt;if(b.y>18)b.y=-8;});
+    state.ambientMotes.forEach(b=>{b.y+=b.spd*dt;if(b.y>18)b.y=-4;});
 
-    const tDist = state.activeEncounter ? 8.2 : 11.8;
-    state.camDist += (tDist - state.camDist)*Math.min(1, 5*dt);
-    const cx=p.x+Math.sin(state.camYaw)*Math.cos(state.camPitch)*state.camDist, cy=p.y+1.5+Math.sin(state.camPitch)*state.camDist, cz=p.z+Math.cos(state.camYaw)*Math.cos(state.camPitch)*state.camDist;
+    const tDist=state.activeEncounter?8.4:12.4;
+    state.camDist+=(tDist-state.camDist)*Math.min(1,5*dt);
+    const cx=p.x+Math.sin(state.camYaw)*Math.cos(state.camPitch)*state.camDist, cy=p.y+1.6+Math.sin(state.camPitch)*state.camDist, cz=p.z+Math.cos(state.camYaw)*Math.cos(state.camPitch)*state.camDist;
     state.camPos[0]+=(cx-state.camPos[0])*Math.min(1,8*dt); state.camPos[1]+=(cy-state.camPos[1])*Math.min(1,8*dt); state.camPos[2]+=(cz-state.camPos[2])*Math.min(1,8*dt);
   }
 
+  // =========================================================================
+  // 13. RENDERING 4 COMPLETELY DIFFERENT 3D WORLDS!
+  // =========================================================================
   const projMat=Mat4.create(), viewMat=Mat4.create(), vpMat=Mat4.create(), entityMat=Mat4.create();
   function resize(){const dpr=Math.min(window.devicePixelRatio||1,2),w=canvas.clientWidth,h=canvas.clientHeight;if(canvas.width!==Math.floor(w*dpr)||canvas.height!==Math.floor(h*dpr)){canvas.width=Math.floor(w*dpr);canvas.height=Math.floor(h*dpr);}gl.viewport(0,0,canvas.width,canvas.height);}
   window.addEventListener('resize', resize);
   function projectToScreen(wx,wy,wz){const x=vpMat[0]*wx+vpMat[4]*wy+vpMat[8]*wz+vpMat[12],y=vpMat[1]*wx+vpMat[5]*wy+vpMat[9]*wz+vpMat[13],z=vpMat[2]*wx+vpMat[6]*wy+vpMat[10]*wz+vpMat[14],w=vpMat[3]*wx+vpMat[7]*wy+vpMat[11]*wz+vpMat[15];if(w<=0.1)return{visible:false,x:0,y:0};const nx=x/w,ny=y/w;return{visible:nx>=-1.15&&nx<=1.15&&ny>=-1.15&&ny<=1.15&&z/w<1,x:(nx*0.5+0.5)*canvas.clientWidth,y:(1-(ny*0.5+0.5))*canvas.clientHeight};}
-  function drawShadow(x,y,z,r){drawPart(null,GEO.cyl,[x,y+0.03,z],[0,0,0],[r*2,0.02,r*2],[0.06,0.14,0.18],[0,0,0],0.42);}
+  function drawShadow(x,y,z,r){drawPart(null,GEO.cyl,[x,y+0.03,z],[0,0,0],[r*2,0.02,r*2],[0.06,0.12,0.14],[0,0,0],0.4);}
 
   function drawMage(p) {
     const bob=p.grounded?Math.abs(Math.sin(p.walkPhase))*0.12:0.05, leg=p.grounded&&Math.hypot(p.vx,p.vz)>0.4?Math.sin(p.walkPhase)*0.55:0, gh=getGroundHeight(p.x,p.z);
@@ -1551,140 +1253,200 @@
     drawPart(entityMat,GEO.box,[-0.22,0.22,leg*0.35],[leg,0,0],[0.24,0.38,0.32],[0.45,0.26,0.14]);
     drawPart(entityMat,GEO.box,[0.22,0.22,-leg*0.35],[-leg,0,0],[0.24,0.38,0.32],[0.45,0.26,0.14]);
     drawPart(entityMat,GEO.taper,[0,0.75,0],[0,0,0],[0.78,0.78,0.72],hatCol);
-    drawPart(entityMat,GEO.cyl,[0,0.62,0],[0,0,0],[0.76,0.14,0.72],[0.42,0.24,0.12]);
     drawPart(entityMat,GEO.sphere,[0,1.42,0],[0,0,0],[0.74,0.72,0.72],[1.0,0.85,0.70]);
-    drawPart(entityMat,GEO.sphere,[0,1.48,-0.14],[0,0,0],[0.72,0.55,0.62],[0.55,0.32,0.15]);
-    drawPart(entityMat,GEO.sphere,[-0.15,1.42,0.32],[0,0,0],[0.1,0.12,0.08],[0.12,0.1,0.1]);
-    drawPart(entityMat,GEO.sphere,[0.15,1.42,0.32],[0,0,0],[0.1,0.12,0.08],[0.12,0.1,0.1]);
     drawPart(entityMat,GEO.cyl,[0,1.72,-0.02],[-0.12,0,0],[1.45,0.10,1.45],hatCol);
     drawPart(entityMat,GEO.cone,[0,2.22,-0.14],[-0.28,0,0],[0.85,1.05,0.85],hatCol);
     drawPart(entityMat,GEO.octa,[0,1.96,0.34],[0,state.time*1.5,0],[0.24,0.24,0.12],[1.0,0.86,0.2],[0.4,0.32,0.05]);
-    drawPart(entityMat,GEO.cyl,[-0.46,0.88,-leg*0.25],[leg*0.8,0,0.25],[0.2,0.55,0.2],hatCol);
     const castTilt=p.castAnim>0||state.activeEncounter?-1.15:-0.35-leg*0.5;
-    drawPart(entityMat,GEO.cyl,[0.46,0.94,0.18],[castTilt,0,-0.2],[0.2,0.55,0.2],hatCol);
     drawPart(entityMat,GEO.cyl,[0.54,1.15+(castTilt<-0.8?0.28:0),0.55],[castTilt-0.5,0,-0.15],[0.08,0.95,0.08],[0.52,0.32,0.14]);
     drawPart(entityMat,GEO.octa,[0.58,1.45+(castTilt<-0.8?0.38:0),0.88],[state.time*2,state.time*3,0],[0.34,0.34,0.34],wandCol,[wandCol[0]*0.6,wandCol[1]*0.6,wandCol[2]*0.6]);
   }
 
   function drawMonster(m) {
-    if (!m.alive && m.defeatedAnim >= 1) return;
-    const sc=m.alive?1:Math.max(0.01,1-m.defeatedAnim), bounce=Math.abs(Math.sin(m.bobPhase))*0.32, gh=getGroundHeight(m.x,m.z);
-    if(gh>-100&&m.alive){drawShadow(m.x,gh,m.z,0.9);if(Math.hypot(state.player.x-m.x,state.player.z-m.z)<5.2)drawPart(null,GEO.cyl,[m.x,gh+0.05,m.z],[0,0,0],[2.4,0.04,2.4],[1.0,0.85,0.2],[0.6,0.45,0.05],0.65);}
-    Mat4.fromTRS(entityMat,[m.x,m.y+0.8+bounce+(m.kind==='jelly'||m.kind==='imp'?0.45:0),m.z],[0,Math.atan2(state.player.x-m.x,state.player.z-m.z),0],[sc,sc,sc]);
-    if (m.kind === 'jelly') {
-      drawPart(entityMat,GEO.sphere,[0,0.2,0],[0,0,0],[1.5,1.0,1.5],[0.25,0.85,1.0],[0.2,0.55,0.85],0.86);
-      for(let t=-1;t<=1;t++) drawPart(entityMat,GEO.cyl,[t*0.35,-0.5,0],[Math.sin(state.time*5+t)*0.2,0,0],[0.14,0.9,0.14],[0.65,0.95,1.0],[0.3,0.6,0.9]);
-      drawPart(entityMat,GEO.sphere,[-0.25,0.15,0.62],[0,0,0],[0.22,0.22,0.14],[1.0,0.95,0.3],[0.8,0.7,0.1]);
-      drawPart(entityMat,GEO.sphere,[0.25,0.15,0.62],[0,0,0],[0.22,0.22,0.14],[1.0,0.95,0.3],[0.8,0.7,0.1]);
-    } else if (m.kind === 'squid') {
+    if(!m.alive&&m.defeatedAnim>=1) return;
+    const sc=m.alive?1:Math.max(0.01,1-m.defeatedAnim), bounce=Math.abs(Math.sin(m.bobPhase))*0.3, gh=getGroundHeight(m.x,m.z);
+    if(gh>-100&&m.alive){drawShadow(m.x,gh,m.z,0.9);if(Math.hypot(state.player.x-m.x,state.player.z-m.z)<5.2)drawPart(null,GEO.cyl,[m.x,gh+0.05,m.z],[0,0,0],[2.4,0.04,2.4],[1,0.85,0.2],[0.6,0.45,0.05],0.65);}
+    Mat4.fromTRS(entityMat,[m.x,m.y+0.8+bounce,m.z],[0,Math.atan2(state.player.x-m.x,state.player.z-m.z),0],[sc,sc,sc]);
+    if (m.kind==='mummy') {
+      drawPart(entityMat,GEO.box,[0,0.2,0],[0,0,0],[1.0,1.6,0.85],[0.92,0.85,0.65]);
+      drawPart(entityMat,GEO.box,[0,0.5,0],[0,0,0],[1.06,0.25,0.9],[0.96,0.78,0.18],[0.3,0.2,0]);
+      drawPart(entityMat,GEO.sphere,[-0.22,0.65,0.45],[0,0,0],[0.2,0.2,0.12],[0.2,0.95,1],[0.2,0.7,0.9]);
+      drawPart(entityMat,GEO.sphere,[ 0.22,0.65,0.45],[0,0,0],[0.2,0.2,0.12],[0.2,0.95,1],[0.2,0.7,0.9]);
+    } else if (m.kind==='scarab') {
+      drawPart(entityMat,GEO.sphere,[0,0,0],[0,0,0],[1.5,0.9,1.7],[0.15,0.65,0.88],[0.1,0.3,0.4]);
+      drawPart(entityMat,GEO.octa,[0,0.55,0],[0,state.time*3,0],[0.6,0.4,0.6],[1,0.85,0.2],[0.5,0.4,0.1]);
+    } else if (m.kind==='magma' || m.kind==='golem') {
+      const c = m.kind==='golem' ? [0.22,0.18,0.25] : [0.95,0.32,0.12];
+      drawPart(entityMat,GEO.box,[0,0.2,0],[0,0,0],[1.4,1.5,1.2],c,[0.45,0.12,0.02]);
+      drawPart(entityMat,GEO.sphere,[-0.28,0.4,0.62],[0,0,0],[0.24,0.24,0.14],[1,0.92,0.2],[0.9,0.7,0.1]);
+      drawPart(entityMat,GEO.sphere,[ 0.28,0.4,0.62],[0,0,0],[0.24,0.24,0.14],[1,0.92,0.2],[0.9,0.7,0.1]);
+    } else if (m.kind==='jelly') {
+      drawPart(entityMat,GEO.sphere,[0,0.2,0],[0,0,0],[1.5,1.0,1.5],[0.25,0.85,1],[0.2,0.55,0.85],0.86);
+      for(let t=-1;t<=1;t++) drawPart(entityMat,GEO.cyl,[t*0.35,-0.5,0],[Math.sin(state.time*5+t)*0.2,0,0],[0.14,0.9,0.14],[0.65,0.95,1],[0.3,0.6,0.9]);
+    } else if (m.kind==='squid') {
       drawPart(entityMat,GEO.cone,[0,0.35,0],[0,0,0],[1.35,1.5,1.35],[0.88,0.28,0.48],[0.25,0.05,0.15]);
-      for(let t=0;t<4;t++){const a=(t/4)*Math.PI*2+state.time*2;drawPart(entityMat,GEO.cyl,[Math.cos(a)*0.42,-0.45,Math.sin(a)*0.42],[0.2,0,0.2],[0.2,0.65,0.2],[0.75,0.2,0.42]);}
-      drawPart(entityMat,GEO.sphere,[-0.26,0.05,0.54],[0,0,0],[0.24,0.26,0.14],[1.0,0.95,0.35],[0.8,0.7,0.1]);
-      drawPart(entityMat,GEO.sphere,[0.26,0.05,0.54],[0,0,0],[0.24,0.26,0.14],[1.0,0.95,0.35],[0.8,0.7,0.1]);
+      drawPart(entityMat,GEO.sphere,[-0.26,0.05,0.54],[0,0,0],[0.24,0.26,0.14],[1,0.95,0.35],[0.8,0.7,0.1]);
+      drawPart(entityMat,GEO.sphere,[ 0.26,0.05,0.54],[0,0,0],[0.24,0.26,0.14],[1,0.95,0.35],[0.8,0.7,0.1]);
     } else {
       const bc=m.kind==='imp'?[0.38,0.18,0.58]:[0.52,0.22,0.74];
       drawPart(entityMat,GEO.sphere,[0,0,0],[0,0,0],[1.45,1.32,1.45],bc,[0.12,0.03,0.18]);
       drawPart(entityMat,GEO.cone,[-0.42,0.62,0.05],[0,0,0.35],[0.32,0.52,0.32],[0.32,0.12,0.48]);
-      drawPart(entityMat,GEO.cone,[0.42,0.62,0.05],[0,0,-0.35],[0.32,0.52,0.32],[0.32,0.12,0.48]);
-      drawPart(entityMat,GEO.sphere,[-0.26,0.12,0.62],[0,0,0],[0.24,0.26,0.14],[1.0,0.95,0.35],[0.8,0.7,0.1]);
-      drawPart(entityMat,GEO.sphere,[0.26,0.12,0.62],[0,0,0],[0.24,0.26,0.14],[1.0,0.95,0.35],[0.8,0.7,0.1]);
+      drawPart(entityMat,GEO.cone,[ 0.42,0.62,0.05],[0,0,-0.35],[0.32,0.52,0.32],[0.32,0.12,0.48]);
+      drawPart(entityMat,GEO.sphere,[-0.26,0.12,0.62],[0,0,0],[0.24,0.26,0.14],[1,0.95,0.35],[0.8,0.7,0.1]);
+      drawPart(entityMat,GEO.sphere,[ 0.26,0.12,0.62],[0,0,0],[0.24,0.26,0.14],[1,0.95,0.35],[0.8,0.7,0.1]);
     }
   }
 
   function render() {
-    resize(); const isOcean = state.worldId === 'ocean';
+    resize(); const w = state.worldId;
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
-    if (isOcean) gl.clearColor(0.06, 0.25, 0.44, 1.0); else gl.clearColor(0.36, 0.74, 0.98, 1.0);
-    gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
+
+    const bg = w==='sky' ? [0.36,0.74,0.98] : (w==='pyramid' ? [0.95,0.68,0.36] : (w==='lava' ? [0.18,0.06,0.10] : [0.06,0.25,0.44]));
+    const fog = w==='sky' ? [0.55,0.84,0.99] : (w==='pyramid' ? [0.96,0.74,0.44] : (w==='lava' ? [0.24,0.08,0.10] : [0.06,0.28,0.48]));
+    gl.clearColor(bg[0], bg[1], bg[2], 1.0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const aspect = canvas.width / Math.max(1, canvas.height);
     Mat4.perspective(projMat, Math.PI/3.4, aspect, 0.3, 180);
     Mat4.lookAt(viewMat, state.camPos, [state.player.x, state.player.y+1.5, state.player.z], [0,1,0]);
     Mat4.multiply(vpMat, projMat, viewMat);
     gl.uniformMatrix4fv(LOC.uProj,false,projMat); gl.uniformMatrix4fv(LOC.uView,false,viewMat);
-    gl.uniform3fv(LOC.uCamPos,state.camPos); gl.uniform3fv(LOC.uSunDir, isOcean?[0.25,0.95,0.25]:[0.55,0.82,0.42]);
-    gl.uniform3fv(LOC.uFogColor, isOcean?[0.06,0.28,0.48]:[0.55,0.84,0.99]);
+    gl.uniform3fv(LOC.uCamPos,state.camPos); gl.uniform3fv(LOC.uSunDir,[0.55,0.82,0.42]); gl.uniform3fv(LOC.uFogColor,fog);
 
-    const top1=isOcean?[0.74,0.82,0.76]:[0.30,0.76,0.32], baseCol=isOcean?[0.16,0.32,0.42]:[0.46,0.43,0.40], top2=isOcean?[0.66,0.78,0.80]:[0.32,0.74,0.38];
-    drawPart(null,GEO.cyl,[0,-0.55,0],[0,0,0],[23,1.1,23],top1);
-    drawPart(null,GEO.islandCone,[0,-4.6,0],[0,0,0],[11.2,7.2,11.2],baseCol);
-    drawPart(null,GEO.cyl,[-6.5,0.7,3.5],[0,0,0],[6.2,1.4,6.2], isOcean?[0.85,0.52,0.62]:[0.34,0.80,0.34]);
-    if (isOcean) drawPart(null,GEO.cyl,[6.5,0.7,3.5],[0,0,0],[6.2,1.4,6.2],[0.26,0.78,0.76]);
-    else drawPart(null,GEO.box,[11.3,-4.2,-1.5],[0,0,0],[0.5,8.2,2.2],[0.38,0.88,1.0],[0.15,0.4,0.5],0.82);
-
-    for(let z=3.2;z>=-5.0;z-=1.8) drawPart(null,GEO.cyl,[0,0.04,z],[0,0,0],[1.2,0.08,1.0],isOcean?[0.4,0.92,0.98]:[0.85,0.83,0.72],isOcean?[0.15,0.45,0.6]:[0.12,0.12,0.05]);
-    drawPart(null,GEO.cyl,[0,-0.55,-31],[0,0,0],[21.2,1.1,21.2],top2);
-    drawPart(null,GEO.islandCone,[0,-4.5,-31],[0,0,0],[10.4,7.0,10.4],baseCol);
-    drawPart(null,GEO.cyl,[0,0.32,-36.8],[0,0,0],[7.2,0.65,7.2],isOcean?[0.42,0.72,0.82]:[0.68,0.67,0.64]);
-
-    drawPart(null,GEO.cyl,[state.sprint.ringX,0.14,state.sprint.ringZ],[0,0,0],[2.3,0.18,2.3],[1.0,0.85,0.2],[0.45,0.35,0.05]);
-    if (state.sprint.active) state.sprint.stars.forEach(s=>{if(!s.got)drawPart(null,GEO.octa,[s.x,s.y+Math.sin(state.time*5+s.x)*0.22,s.z],[0,state.time*4,0],[0.78,0.78,0.78],[1,0.92,0.22],[0.7,0.55,0.1]);});
-    if (state.player.targetPos){const tp=state.player.targetPos;drawPart(null,GEO.cyl,[tp.x,0.08,tp.z],[0,0,0],[0.9+Math.sin(state.time*8)*0.15,0.05,0.9+Math.sin(state.time*8)*0.15],[0.3,0.95,1.0],[0.2,0.6,0.9],0.75);}
-
-    const archCol=isOcean?[0.38,0.65,0.74]:[0.66,0.65,0.60], gGlow=state.bridgeUnlocked?[0.3,0.95,0.85]:[0.35,0.65,0.98];
-    drawPart(null,GEO.box,[-2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],archCol);
-    drawPart(null,GEO.box,[ 2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],archCol);
-    drawPart(null,GEO.box,[ 0.0,4.7,-10.5],[0,0,0],[7.2,1.1,1.4],archCol);
-    drawPart(null,GEO.box,[-2.8,2.3,-9.86],[0,0,0],[0.35,3.2,0.1],[0.5,0.98,1.0],gGlow);
-    drawPart(null,GEO.box,[ 2.8,2.3,-9.86],[0,0,0],[0.35,3.2,0.1],[0.5,0.98,1.0],gGlow);
-    drawPart(null,GEO.octa,[0,5.5,-10.5],[0,state.time*1.8,0],[0.9,0.9,0.9],[0.4,0.95,1.0],gGlow);
-
-    if (!isOcean) {
-      state.pads.forEach(pad=>{const col=state.bridgeUnlocked?[0.4,0.95,0.55]:(pad.active?[1,0.92,0.3]:[0.82,0.78,0.68]);const em=state.bridgeUnlocked?[0.15,0.45,0.2]:(pad.active?[0.6,0.45,0.05]:[0.28,0.22,0.04]);drawPart(null,GEO.cyl,[pad.x,0.12,pad.z],[0,0,0],[2.4,0.24,2.4],col,em);});
-    } else {
-      state.coralLocks.forEach((cl,idx)=>{const cCol=cl.unlocked?[0.35,0.98,0.65]:(idx===0?[0.98,0.35,0.68]:[0.25,0.88,1.0]);drawPart(null,GEO.cyl,[cl.x,cl.y+0.3,cl.z],[0,0,0],[1.5,0.6,1.5],[0.45,0.62,0.72]);drawPart(null,GEO.octa,[cl.x,cl.y+1.45+Math.sin(state.time*3+idx)*0.16,cl.z],[0,state.time*2.2,0],[0.85,1.15,0.85],cCol,[cCol[0]*0.5,cCol[1]*0.5,cCol[2]*0.5]);});
-      if (state.bridgeUnlocked){const jp=state.jellyPlat;drawPart(null,GEO.cyl,[jp.x,0.12,jp.z],[0,0,0],[4.8,0.35,4.8],[0.45,0.92,1.0],[0.25,0.65,0.9],0.88);drawPart(null,GEO.sphere,[jp.x,-0.3,jp.z],[0,0,0],[3.6,0.9,3.6],[0.88,0.42,0.98],[0.4,0.15,0.5],0.68);}
+    // ================= STAGE 1: SKY MEADOW =================
+    if (w === 'sky') {
+      drawPart(null,GEO.cyl,[0,-0.55,0],[0,0,0],[23,1.1,23],[0.30,0.76,0.32]);
+      drawPart(null,GEO.islandCone,[0,-4.6,0],[0,0,0],[11.2,7.2,11.2],[0.46,0.43,0.40]);
+      drawPart(null,GEO.cyl,[-6.5,0.7,3.5],[0,0,0],[6.2,1.4,6.2],[0.34,0.80,0.34]);
+      drawPart(null,GEO.cyl,[0,-0.55,-31],[0,0,0],[21.2,1.1,21.2],[0.32,0.74,0.38]);
+      drawPart(null,GEO.islandCone,[0,-4.5,-31],[0,0,0],[10.4,7.0,10.4],[0.44,0.42,0.44]);
+      // Archway & 3 Stepping Pads
+      drawPart(null,GEO.box,[-2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],[0.66,0.65,0.60]);
+      drawPart(null,GEO.box,[ 2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],[0.66,0.65,0.60]);
+      drawPart(null,GEO.box,[ 0.0,4.7,-10.5],[0,0,0],[7.2,1.1,1.4],[0.68,0.67,0.62]);
+      state.pads.forEach(pad=>{const c=state.stageUnlocked?[0.4,0.95,0.55]:(pad.active?[1,0.92,0.3]:[0.82,0.78,0.68]);drawPart(null,GEO.cyl,[pad.x,0.12,pad.z],[0,0,0],[2.4,0.24,2.4],c,[0.25,0.2,0.04]);});
+      for(let i=0;i<5;i++){const tz=-11.8-i*2.15,t=Math.max(0,Math.min(1,state.bridgeAnim*1.45-i*0.12)),e=1-Math.pow(1-t,3),sx=(i%2===0?-1:1)*(3.5+i*0.7),sy=-2.4+Math.sin(state.time*2.2+i)*0.3;drawPart(null,GEO.box,[sx*(1-e),sy*(1-e)-0.22*e,tz],[0,0,(1-e)*0.5],[4.6,0.44,1.85],[0.76,0.75,0.70],[0.15,0.2,0.25]);}
+      SKY_TREES.forEach(tr=>{drawShadow(tr.x,tr.y,tr.z,1.3*tr.s);drawPart(null,GEO.cyl,[tr.x,tr.y+tr.s,tr.z],[0,0,0],[0.5*tr.s,2*tr.s,0.5*tr.s],[0.48,0.3,0.16]);drawPart(null,GEO.sphere,[tr.x,tr.y+2.6*tr.s,tr.z],[0,0,0],[2.4*tr.s,2*tr.s,2.4*tr.s],[0.22,0.72,0.28]);});
+      CLOUDS.forEach(cl=>drawPart(null,GEO.sphere,[cl.x,cl.y,cl.z],[0,0,0],[cl.s*1.6,cl.s*0.75,cl.s*1.1],[0.98,0.99,1],[0.25,0.28,0.32]));
+    }
+    // ================= STAGE 2: GOLDEN PYRAMID LABYRINTH =================
+    else if (w === 'pyramid') {
+      // Wide Square Desert Courtyard
+      drawPart(null,GEO.box,[0,-0.6,-1.7],[0,0,0],[27.0,1.2,34.5],[0.92,0.76,0.44]);
+      drawPart(null,GEO.box,[0,-2.6,-1.7],[0,0,0],[24.5,2.8,32.0],[0.72,0.52,0.28]);
+      // Oasis Water Pond in South-East corner
+      drawPart(null,GEO.cyl,[9.5,0.03,6.5],[0,0,0],[5.2,0.06,5.2],[0.18,0.76,0.92],[0.1,0.3,0.45]);
+      // Decorative Sandstone Labyrinth Pillars
+      [[-11.5,8],[11.5,8],[-11.5,-2],[11.5,-2],[-11.5,-13],[11.5,-13]].forEach(([px,pz])=>{
+        drawPart(null,GEO.box,[px,2.0,pz],[0,0,0],[1.6,4.0,1.6],[0.86,0.68,0.36]);
+        drawPart(null,GEO.cone,[px,4.6,pz],[0,0,0],[1.8,1.2,1.8],[0.98,0.82,0.22],[0.25,0.18,0.02]);
+      });
+      // 3-Tier Stepped Golden Pyramid!
+      drawPart(null,GEO.box,[0,0.9,-9.5],[0,0,0],[16.4,1.8,14.0],[0.88,0.68,0.32]); // Tier 2 (y=1.8)
+      drawPart(null,GEO.box,[0,2.7,-10.5],[0,0,0],[9.2,1.8,8.2],[0.95,0.78,0.34]);  // Summit Tier 3 (y=3.6)
+      // Wind Jump Boost Pads
+      state.jumpPads.forEach(pad => {
+        const c = pad.active ? [0.3,0.98,0.88] : [0.55,0.48,0.38];
+        const em = pad.active ? [0.25,0.75,0.85] : [0.05,0.05,0.05];
+        drawPart(null,GEO.cyl,[pad.x,pad.y,pad.z],[0,0,0],[2.8,0.22,2.8],c,em);
+        if (pad.active) drawPart(null,GEO.cyl,[pad.x,pad.y+1.1+Math.sin(state.time*6)*0.25,pad.z],[0,state.time*4,0],[1.8,1.8,1.8],[0.6,0.98,1],[0.3,0.7,0.9],0.28);
+      });
+    }
+    // ================= STAGE 3: LAVA GEAR FORTRESS =================
+    else if (w === 'lava') {
+      // Glowing Molten Lava Sea Below!
+      drawPart(null,GEO.box,[0,-2.8,-14],[0,0,0],[95,0.5,95],[0.95,0.28,0.06],[0.65,0.18,0.02]);
+      // South Obsidian Island + Side Stepping Rocks + West/East Valve Islands + North Boss Core
+      drawPart(null,GEO.cyl,[0,-0.5,5.5],[0,0,0],[13.6,1.0,13.6],[0.26,0.24,0.30]);
+      drawPart(null,GEO.box,[-5.5,-0.25,-4.5],[0,0,0],[3.8,0.5,7.2],[0.32,0.28,0.35]);
+      drawPart(null,GEO.box,[ 5.5,-0.25,-4.5],[0,0,0],[3.8,0.5,7.2],[0.32,0.28,0.35]);
+      drawPart(null,GEO.cyl,[-11.5,-0.5,-21.5],[0,0,0],[13.0,1.0,13.0],[0.26,0.24,0.30]);
+      drawPart(null,GEO.cyl,[ 11.5,-0.5,-21.5],[0,0,0],[13.0,1.0,13.0],[0.26,0.24,0.30]);
+      drawPart(null,GEO.cyl,[0,0.05,-28.5],[0,0,0],[12.4,1.1,12.4],[0.34,0.22,0.28],[0.15,0.04,0.02]);
+      // 2 Giant Rotating Stone Gears!
+      state.gears.forEach(g => {
+        Mat4.fromTRS(entityMat, [g.cx, -0.1, g.cz], [0, g.ang, 0], [1,1,1]);
+        drawPart(entityMat,GEO.cyl,[0,0,0],[0,0,0],[g.r*2,0.45,g.r*2],[0.48,0.44,0.42]);
+        drawPart(entityMat,GEO.cyl,[0,0.25,0],[0,0,0],[1.8,0.3,1.8],[0.98,0.52,0.12],[0.6,0.25,0.04]);
+        for(let t=0;t<8;t++){const a=(t/8)*Math.PI*2; drawPart(entityMat,GEO.box,[Math.cos(a)*g.r,0,Math.sin(a)*g.r],[0,-a,0],[1.2,0.42,1.1],[0.55,0.48,0.42]);}
+      });
+      // Unlocked Cooled Obsidian Bridges to North Boss Core
+      if (state.stageUnlocked) {
+        drawPart(null,GEO.box,[-5.5,0.0,-26.5],[0,0.35,0],[9.2,0.45,3.2],[0.25,0.78,0.92],[0.15,0.45,0.65]);
+        drawPart(null,GEO.box,[ 5.5,0.0,-26.5],[0,-0.35,0],[9.2,0.45,3.2],[0.25,0.78,0.92],[0.15,0.45,0.65]);
+      }
+      // Rising glowing lava embers
+      state.ambientMotes.forEach(b=>drawPart(null,GEO.octa,[b.x,b.y,b.z],[state.time*4,0,0],[b.r,b.r,b.r],[1,0.55,0.12],[0.9,0.35,0.05]));
+    }
+    // ================= STAGE 4: CROSS-SHAPED ATLANTIS SUNKEN TEMPLE =================
+    else {
+      drawPart(null,GEO.cyl,[0,-0.55,1.0],[0,0,0],[15.2,1.1,15.2],[0.72,0.82,0.78]);
+      drawPart(null,GEO.box,[0,-0.55,8.6],[0,0,0],[6.8,1.1,5.6],[0.68,0.80,0.78]);
+      // West Pink Coral Wing & East Cyan Coral Wing (Raised y=1.2)
+      drawPart(null,GEO.box,[-10.8,0.6,-1.0],[0,0,0],[9.4,1.2,6.4],[0.88,0.48,0.64]);
+      drawPart(null,GEO.box,[ 10.8,0.6,-1.0],[0,0,0],[9.4,1.2,6.4],[0.24,0.80,0.78]);
+      // North Sanctuary
+      drawPart(null,GEO.cyl,[0,-0.55,-30.5],[0,0,0],[18.0,1.1,18.0],[0.66,0.78,0.82]);
+      // Moving Jellyfish Ferry & Causeway
+      if (state.stageUnlocked) {
+        const jp=state.jellyPlat;
+        drawPart(null,GEO.cyl,[jp.x,0.12,jp.z],[0,0,0],[5.2,0.35,5.2],[0.45,0.92,1.0],[0.25,0.65,0.9],0.88);
+        drawPart(null,GEO.sphere,[jp.x,-0.3,jp.z],[0,0,0],[3.8,0.9,3.8],[0.88,0.42,0.98],[0.4,0.15,0.5],0.68);
+        for(let i=0;i<5;i++){const tz=-8.2-i*2.8;drawPart(null,GEO.box,[0,-0.15,tz],[0,0,0],[4.4,0.35,2.2],[0.35,0.88,0.96],[0.15,0.45,0.65],0.75);}
+      }
+      state.ambientMotes.forEach(b=>drawPart(null,GEO.sphere,[b.x+Math.sin(state.time*2+b.z)*0.4,b.y,b.z],[0,0,0],[b.r,b.r,b.r],[0.55,0.95,1],[0.3,0.7,0.9],0.55));
     }
 
-    for(let i=0;i<5;i++){const tz=-11.8-i*2.15,t=Math.max(0,Math.min(1,state.bridgeAnim*1.45-i*0.12)),ease=1-Math.pow(1-t,3),sx=(i%2===0?-1:1)*(3.5+i*0.7),sy=-2.4-(i%3)*0.8+Math.sin(state.time*2.2+i)*0.35;drawPart(null,GEO.box,[sx*(1-ease),sy*(1-ease)-0.22*ease,tz],[0,0,(1-ease)*(i%2===0?0.55:-0.55)],[4.6,0.44,1.85],isOcean?[0.35,0.88,0.96]:[0.76,0.75,0.70],isOcean?[0.15,0.45,0.65]:[0.15,0.22,0.28],isOcean?0.85:1.0);}
+    // --- COMMON STAGE ELEMENTS (Locks, Sprint Ring, Boss, Altars, Chests, Monsters, Mage) ---
+    state.locks.forEach((lk, i) => {
+      const c = lk.unlocked ? [0.35,0.98,0.65] : (i===0?[0.98,0.38,0.62]:[0.25,0.88,1.0]);
+      drawPart(null,GEO.cyl,[lk.x,lk.y+0.4,lk.z],[0,0,0],[1.6,0.8,1.6],[0.45,0.52,0.58]);
+      drawPart(null,GEO.octa,[lk.x,lk.y+1.6+Math.sin(state.time*3+i)*0.15,lk.z],[0,state.time*2.2,0],[0.9,1.2,0.9],c,[c[0]*0.5,c[1]*0.5,c[2]*0.5]);
+    });
 
-    drawPart(null,GEO.taper,[0,2.5,-37.2],[0,0,0],[3.2,4.0,3.2],isOcean?[0.28,0.58,0.70]:[0.78,0.76,0.70]);
-    drawPart(null,GEO.cyl,[0,4.6,-37.2],[0,0,0],[3.5,0.45,3.5],isOcean?[0.42,0.82,0.92]:[0.65,0.64,0.58]);
-    if(isOcean&&state.boss.active){drawPart(null,GEO.sphere,[0,6.2+Math.sin(state.time*2.5)*0.25,-37.2],[0,state.time*1.2,0],[2.4,2.4,2.4],[0.12,0.55,0.92],[0.15,0.45,0.85]);drawPart(null,GEO.cone,[-1.1,7.6,-37.2],[0,0,0.45],[0.6,1.6,0.6],[0.35,0.95,0.98],[0.2,0.6,0.8]);drawPart(null,GEO.cone,[1.1,7.6,-37.2],[0,0,-0.45],[0.6,1.6,0.6],[0.35,0.95,0.98],[0.2,0.6,0.8]);}
-    else{const cCol=!state.boss.active?[0.35,0.96,1.0]:[0.55,0.22,0.78],cEm=!state.boss.active?[0.35,0.85,0.95]:[0.35,0.10,0.45];drawPart(null,GEO.octa,[0,6.2+Math.sin(state.time*2.5)*0.25,-37.2],[0,state.time*1.4,0],[1.9,2.9,1.9],cCol,cEm);}
+    // Boss Shrine & Visual
+    const bx=state.boss.x, by=state.boss.y, bz=state.boss.z;
+    drawPart(null,GEO.taper,[bx,by+1.6,bz],[0,0,0],[3.2,3.2,3.2],w==='pyramid'?[0.95,0.78,0.22]:(w==='lava'?[0.35,0.18,0.22]:[0.62,0.68,0.72]));
+    const bCol = !state.boss.active ? [0.35,0.96,1.0] : (w==='pyramid'?[1,0.82,0.2]:(w==='lava'?[1,0.32,0.1]:[0.55,0.25,0.85]));
+    drawPart(null,GEO.octa,[bx,by+4.6+Math.sin(state.time*2.5)*0.25,bz],[0,state.time*1.5,0],[2.1,2.8,2.1],bCol,[bCol[0]*0.5,bCol[1]*0.5,bCol[2]*0.5]);
 
-    state.altars.forEach(a=>{drawPart(null,GEO.cyl,[a.x,0.25,a.z],[0,0,0],[2.0,0.5,2.0],[0.55,0.65,0.7]);drawPart(null,GEO.octa,[a.x,1.35+Math.sin(state.time*3)*0.15,a.z],[0,state.time*2,0],[0.7,0.9,0.7],a.done?[0.4,0.9,0.5]:[0.2,0.92,0.75],[0.15,0.55,0.4]);});
-    if(isOcean){OCEAN_CORALS.forEach(co=>{drawShadow(co.x,co.y,co.z,1.1*co.s);drawPart(null,GEO.cyl,[co.x,co.y+0.9*co.s,co.z],[0.12,0,0.15],[0.42*co.s,1.8*co.s,0.42*co.s],co.col,[co.col[0]*0.25,co.col[1]*0.25,co.col[2]*0.25]);drawPart(null,GEO.sphere,[co.x,co.y+1.8*co.s,co.z],[0,0,0],[0.8*co.s,0.8*co.s,0.8*co.s],co.col,[co.col[0]*0.3,co.col[1]*0.3,co.col[2]*0.3]);});OCEAN_PILLARS.forEach(pl=>{drawPart(null,GEO.cyl,[pl.x,pl.h/2,pl.z],[0,0,0],[1.1,pl.h,1.1],[0.46,0.64,0.72]);drawPart(null,GEO.octa,[pl.x,pl.h+0.6,pl.z],[0,state.time*1.5,0],[0.6,0.6,0.6],[0.35,0.95,1.0],[0.25,0.75,0.95]);});state.bubbles.forEach(b=>drawPart(null,GEO.sphere,[b.x+Math.sin(state.time*2+b.z)*0.4,b.y,b.z],[0,0,0],[b.r,b.r,b.r],[0.55,0.95,1.0],[0.3,0.7,0.9],0.55));}
-    else{SKY_TREES.forEach(tr=>{drawShadow(tr.x,tr.y,tr.z,1.3*tr.s);drawPart(null,GEO.cyl,[tr.x,tr.y+tr.s,tr.z],[0,0,0],[0.5*tr.s,2*tr.s,0.5*tr.s],[0.48,0.3,0.16]);drawPart(null,GEO.sphere,[tr.x,tr.y+2.6*tr.s,tr.z],[0,0,0],[2.4*tr.s,2*tr.s,2.4*tr.s],[0.22,0.72,0.28]);});CLOUDS.forEach(cl=>drawPart(null,GEO.sphere,[cl.x,cl.y,cl.z],[0,0,0],[cl.s*1.6,cl.s*0.75,cl.s*1.1],[0.98,0.99,1.0],[0.25,0.28,0.32]));}
+    // 3D Starlight Sprint Ring + Active Stars
+    drawPart(null,GEO.cyl,[state.sprint.ringX,0.14,state.sprint.ringZ],[0,0,0],[2.2,0.18,2.2],[1,0.85,0.2],[0.45,0.35,0.05]);
+    if (state.sprint.active) state.sprint.stars.forEach(s=>{if(!s.got)drawPart(null,GEO.octa,[s.x,s.y+Math.sin(state.time*5+s.x)*0.2,s.z],[0,state.time*4,0],[0.78,0.78,0.78],[1,0.92,0.22],[0.7,0.55,0.1]);});
+    if (state.player.targetPos){const tp=state.player.targetPos;drawPart(null,GEO.cyl,[tp.x,state.player.y+0.08,tp.z],[0,0,0],[0.9,0.05,0.9],[0.3,0.95,1],[0.2,0.6,0.9],0.75);}
 
-    state.chests.forEach(c=>{drawShadow(c.x,c.y,c.z,0.8);Mat4.fromTRS(entityMat,[c.x,c.y,c.z],[0,0.4,0],[1,1,1]);drawPart(entityMat,GEO.box,[0,0.35,0],[0,0,0],[1.15,0.7,0.85],[0.68,0.42,0.16]);drawPart(entityMat,GEO.box,[0,0.75+c.openAnim*0.18,-c.openAnim*0.28],[-c.openAnim*1.35,0,0],[1.2,0.34,0.88],[0.82,0.56,0.2]);if(!c.opened||c.openAnim<0.9)drawPart(entityMat,GEO.octa,[0,0.95+Math.sin(state.time*4)*0.12,0],[0,state.time*2.5,0],[0.36,0.45,0.36],[0.3,0.92,1.0],[0.25,0.75,0.95]);});
+    state.altars.forEach(a=>{drawPart(null,GEO.cyl,[a.x,0.25,a.z],[0,0,0],[2,0.5,2],[0.55,0.65,0.7]);drawPart(null,GEO.octa,[a.x,1.35+Math.sin(state.time*3)*0.15,a.z],[0,state.time*2,0],[0.7,0.9,0.7],a.done?[0.4,0.9,0.5]:[0.2,0.92,0.75],[0.15,0.55,0.4]);});
+    state.chests.forEach(c=>{drawShadow(c.x,c.y,c.z,0.8);Mat4.fromTRS(entityMat,[c.x,c.y,c.z],[0,0.4,0],[1,1,1]);drawPart(entityMat,GEO.box,[0,0.35,0],[0,0,0],[1.15,0.7,0.85],[0.68,0.42,0.16]);drawPart(entityMat,GEO.box,[0,0.75+c.openAnim*0.18,-c.openAnim*0.28],[-c.openAnim*1.35,0,0],[1.2,0.34,0.88],[0.82,0.56,0.2]);if(!c.opened||c.openAnim<0.9)drawPart(entityMat,GEO.octa,[0,0.95+Math.sin(state.time*4)*0.12,0],[0,state.time*2.5,0],[0.36,0.45,0.36],[0.3,0.92,1],[0.25,0.75,0.95]);});
     state.monsters.forEach(drawMonster); drawMage(state.player);
-    drawPart(null,GEO.octa,[state.fairy.x,state.fairy.y,state.fairy.z],[0,state.time*4,0],[0.38,0.38,0.38],[1.0,0.94,0.42],[0.85,0.72,0.15]);
-    state.pickups.forEach(c=>drawPart(null,GEO.cyl,[c.x,c.y+Math.sin(c.phase)*0.2,c.z],[Math.PI/2,c.phase,0],[0.55,0.12,0.55],[1.0,0.86,0.18],[0.45,0.35,0.05]));
-    state.orbs.forEach(o=>drawPart(null,GEO.sphere,[o.x,o.y,o.z],[0,0,0],[o.ult?1.15:0.75,o.ult?1.15:0.75,o.ult?1.15:0.75],o.color,[0.5,0.9,1.0]));
+    drawPart(null,GEO.octa,[state.fairy.x,state.fairy.y,state.fairy.z],[0,state.time*4,0],[0.38,0.38,0.38],[1,0.94,0.42],[0.85,0.72,0.15]);
+    state.pickups.forEach(c=>drawPart(null,GEO.cyl,[c.x,c.y+Math.sin(c.phase)*0.2,c.z],[Math.PI/2,c.phase,0],[0.55,0.12,0.55],[1,0.86,0.18],[0.45,0.35,0.05]));
+    state.orbs.forEach(o=>drawPart(null,GEO.sphere,[o.x,o.y,o.z],[0,0,0],[o.ult?1.15:0.75,o.ult?1.15:0.75,o.ult?1.15:0.75],o.color,[0.5,0.9,1]));
     state.particles.forEach(pt=>{const s=pt.size*(pt.life/pt.maxLife);drawPart(null,GEO.octa,[pt.x,pt.y,pt.z],[state.time*5,state.time*4,0],[s,s,s],pt.color,pt.color);});
-    DISTANT_ISLANDS.forEach(di=>{drawPart(null,GEO.cyl,[di.x,di.y,di.z],[0,0,0],[di.r*2,0.8,di.r*2],isOcean?[0.20,0.52,0.62]:[0.34,0.76,0.38]);drawPart(null,GEO.islandCone,[di.x,di.y-2.6,di.z],[0,0,0],[di.r,4.6,di.r],baseCol);});
 
     updateWorldLabels();
   }
 
-  const labelContainer = document.getElementById('world-labels'), labelPool = new Map();
+  const labelContainer=document.getElementById('world-labels'), labelPool=new Map();
   function syncLabel(id,cls,html,wx,wy,wz,visible){let el=labelPool.get(id);if(!visible){if(el)el.style.display='none';return;}const p=projectToScreen(wx,wy,wz);if(!p.visible){if(el)el.style.display='none';return;}if(!el){el=document.createElement('div');labelContainer.appendChild(el);labelPool.set(id,el);}el.className='world-tag '+cls;el.innerHTML=html;el.style.display='block';el.style.left=p.x+'px';el.style.top=p.y+'px';}
 
   function updateWorldLabels() {
     labelPool.forEach(el => { el.style.display = 'none'; });
     if (state.worldId === 'sky') {
-      syncLabel('gate', 'gate-eq', state.bridgePuzzle ? `🚪 ${state.bridgePuzzle.text}` : '', 0, 4.6, -10.5, !state.bridgeUnlocked);
-      state.pads.forEach((pad, i) => {
-        const pct = Math.min(100, Math.round((pad.hold/0.5)*100));
-        syncLabel('pad_'+i, 'pad-tag'+(pad.active?' active':''), `${pad.val}${pad.active&&!state.bridgeUnlocked?`<span class="pad-progress" style="width:${pct}%"></span>`:''}`, pad.x, 0.9, pad.z, !state.bridgeUnlocked);
-      });
-    } else {
-      const done = state.coralLocks.filter(l=>l.unlocked).length;
-      syncLabel('gate', 'gate-eq', L(`🌊 深海水門封印 (${done}/2 水晶鎖)`,`🌊 Water Gate Seal (${done}/2 Crystals)`), 0, 4.6, -10.5, !state.bridgeUnlocked);
-      state.coralLocks.forEach(cl => syncLabel(cl.id, 'lock-tag', (cl.unlocked?'✅ ':'🔮 ') + (isEN()?cl.en:cl.zh), cl.x, cl.y+2.6, cl.z, !state.bridgeUnlocked));
+      syncLabel('gate','gate-eq',state.bridgePuzzle?`🚪 ${state.bridgePuzzle.text}`:'',0,4.6,-10.5,!state.stageUnlocked);
+      state.pads.forEach((pad,i)=>{const pct=Math.min(100,Math.round((pad.hold/0.5)*100));syncLabel('pad_'+i,'pad-tag'+(pad.active?' active':''),`${pad.val}${pad.active&&!state.stageUnlocked?`<span class="pad-progress" style="width:${pct}%"></span>`:''}`,pad.x,0.9,pad.z,!state.stageUnlocked);});
     }
-    syncLabel('sprint', 'sprint-tag', L('⭐ 3D 追逐星光賽跑','⭐ 3D Starlight Sprint'), state.sprint.ringX, 1.3, state.sprint.ringZ, !state.sprint.active && Math.hypot(state.player.x-state.sprint.ringX, state.player.z-state.sprint.ringZ) < 15);
-    state.monsters.forEach(m => { if (m.alive && Math.hypot(state.player.x-m.x, state.player.z-m.z) < 16) syncLabel('mon_'+m.id, 'monster-eq', m.eq.text, m.x, m.y+2.75, m.z, true); });
-    state.altars.forEach(a => { if (!a.done && Math.hypot(state.player.x-a.x, state.player.z-a.z) < 16) syncLabel('alt_'+a.id, 'altar-tag', isEN()?a.en:a.zh, a.x, 2.5, a.z, true); });
-    syncLabel('boss', 'gate-eq', `👑 ${isEN()?state.boss.en:state.boss.zh} (${state.boss.hp}/3)`, 0, 8.6, -37.2, state.boss.active && state.bridgeUnlocked);
-    state.chests.forEach(c => { if (!c.opened && Math.hypot(state.player.x-c.x, state.player.z-c.z) < 12) syncLabel('chest_'+c.id, 'chest-tag', L('💎 隱藏寶箱','💎 Treasure Chest'), c.x, c.y+1.65, c.z, true); });
+    state.locks.forEach(lk => syncLabel(lk.id,'lock-tag',(lk.unlocked?'✅ ':'🔮 ')+(isEN()?lk.en:lk.zh),lk.x,lk.y+2.6,lk.z,Math.hypot(state.player.x-lk.x,state.player.z-lk.z)<22));
+    state.jumpPads.forEach((jp,i) => syncLabel('jp_'+i,'boost-tag',jp.active?(isEN()?jp.labelEn:jp.labelZh):L('🔒 先解開方尖碑','🔒 Unlock Obelisk'),jp.x,jp.y+1.2,jp.z,Math.hypot(state.player.x-jp.x,state.player.z-jp.z)<18));
+    syncLabel('sprint','sprint-tag',L('⭐ 3D 追逐星光賽跑','⭐ 3D Starlight Sprint'),state.sprint.ringX,1.3,state.sprint.ringZ,!state.sprint.active&&Math.hypot(state.player.x-state.sprint.ringX,state.player.z-state.sprint.ringZ)<16);
+    state.monsters.forEach(m=>{if(m.alive&&Math.hypot(state.player.x-m.x,state.player.z-m.z)<16)syncLabel('mon_'+m.id,'monster-eq',m.eq.text,m.x,m.y+2.7,m.z,true);});
+    state.altars.forEach(a=>{if(!a.done&&Math.hypot(state.player.x-a.x,state.player.z-a.z)<16)syncLabel('alt_'+a.id,'altar-tag',isEN()?a.en:a.zh,a.x,2.5,a.z,true);});
+    syncLabel('boss','gate-eq',`👑 ${isEN()?state.boss.en:state.boss.zh} (${state.boss.hp}/3)`,state.boss.x,state.boss.y+6.2,state.boss.z,state.boss.active&&Math.hypot(state.player.x-state.boss.x,state.player.z-state.boss.z)<28);
+    state.chests.forEach(c=>{if(!c.opened&&Math.hypot(state.player.x-c.x,state.player.z-c.z)<12)syncLabel('chest_'+c.id,'chest-tag',L('💎 寶箱','💎 Chest'),c.x,c.y+1.65,c.z,true);});
   }
 
   let lastT = performance.now();
   initWorld(state.worldId, false);
   showStartModal();
-  function loop(now) { const dt=(now-lastT)/1000; lastT=now; update(dt); render(); requestAnimationFrame(loop); }
+  function loop(now){const dt=(now-lastT)/1000;lastT=now;update(dt);render();requestAnimationFrame(loop);}
   requestAnimationFrame(loop);
 })();
 </script>
