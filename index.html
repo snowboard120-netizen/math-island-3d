@@ -270,6 +270,7 @@
   .badge-card.earned { opacity: 1; border-color: #facc15; background: rgba(250,204,21,0.14); }
   @media (max-width: 640px) {
     #controls-help { display: none; }
+    #dialogue-box { bottom: 132px; padding: 11px 14px; gap: 10px; }
     .grade-picks { grid-template-columns: repeat(3, 1fr); }
     .world-picks, .shop-grid, .badge-grid { grid-template-columns: 1fr; }
     .answer-grid { grid-template-columns: repeat(2, 1fr); }
@@ -412,9 +413,61 @@
   // =========================================================================
   // 2. SOUND FX
   // =========================================================================
+  // Modal synthesis adapted from HKUDS/Game-Anything (harbor-bells, MIT License)
+  const BELL_BRONZE = [[1,.66,1],[2.01,.32,.64],[2.73,.19,.28],[4.13,.13,.16],[6.25,.06,.07]];
+  const BELL_HORN = [[1,.76,1],[1.006,.28,1],[2,.2,.85],[3,.13,.72],[4,.065,.46]];
+  const BELL_SCORES = {
+    dock: [[0,587,.44],[.13,880,.72]],
+    risk: [[0,233,.21],[.24,220,.28],[.52,196,.58]],
+    lost: [[0,147,.91],[.4,110,1.16]],
+    select: [[0,523,.16]]
+  };
+
   class SoundFX {
-    constructor() { this.enabled = true; this.ctx = null; }
+    constructor() { this.enabled = true; this.ctx = null; this.bellVoices = new Set(); }
     init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+    bell(event, pan = 0) {
+      if (!this.enabled || !Object.prototype.hasOwnProperty.call(BELL_SCORES, event)) return;
+      this.init(); if (!this.ctx) return;
+      const t = this.ctx.currentTime + 0.005;
+      if (this.bellVoices.size >= 4) {
+        const oldest = this.bellVoices.values().next().value;
+        oldest.gain.setTargetAtTime(0, t, 0.008);
+        this.bellVoices.delete(oldest);
+      }
+      const voice = this.ctx.createGain();
+      let tailNode = voice;
+      if (typeof this.ctx.createStereoPanner === 'function') {
+        const panner = this.ctx.createStereoPanner();
+        panner.pan.value = Math.max(-1, Math.min(1, pan));
+        voice.connect(panner).connect(this.ctx.destination);
+        tailNode = panner;
+      } else {
+        voice.connect(this.ctx.destination);
+      }
+      this.bellVoices.add(voice);
+      let live = 0;
+      const metal = event === 'dock' || event === 'select';
+      const partials = metal ? BELL_BRONZE : BELL_HORN;
+      for (const [offset, pitch, duration] of BELL_SCORES[event]) {
+        for (const [ratio, level, tail] of partials) {
+          const osc = this.ctx.createOscillator(), amp = this.ctx.createGain();
+          const start = t + offset, peak = start + (metal ? 0.004 : 0.043), end = peak + duration * tail;
+          osc.frequency.setValueAtTime(pitch * ratio * (metal ? 1 : 0.96), start);
+          osc.frequency.linearRampToValueAtTime(pitch * ratio, peak);
+          amp.gain.setValueAtTime(0, start);
+          amp.gain.linearRampToValueAtTime(0.14 * level, peak);
+          amp.gain.exponentialRampToValueAtTime(0.00001, end);
+          osc.connect(amp).connect(voice);
+          live++;
+          osc.onended = () => {
+            osc.disconnect(); amp.disconnect();
+            if (!--live) { this.bellVoices.delete(voice); voice.disconnect(); if (tailNode !== voice) tailNode.disconnect(); }
+          };
+          osc.start(start); osc.stop(end + 0.01);
+        }
+      }
+    }
     tone(freq, dur=0.14, type='sine', vol=0.13, slideTo=null, delay=0) {
       if (!this.enabled) return; this.init(); if (!this.ctx) return;
       const t=this.ctx.currentTime+delay, osc=this.ctx.createOscillator(), g=this.ctx.createGain();
@@ -422,15 +475,16 @@
       g.gain.setValueAtTime(0.0001,t); g.gain.linearRampToValueAtTime(vol,t+0.015); g.gain.exponentialRampToValueAtTime(0.0001,t+dur);
       osc.connect(g); g.connect(this.ctx.destination); osc.start(t); osc.stop(t+dur+0.02);
     }
+    select() { this.bell('select', 0); }
     jump() { this.tone(280,0.15,'triangle',0.14,540); }
     boost() { this.tone(320,0.28,'sine',0.15,960); this.tone(540,0.24,'triangle',0.12,1280,0.06); }
     coin() { this.tone(880,0.08,'sine',0.12); this.tone(1320,0.15,'sine',0.12,null,0.07); }
     cast() { this.tone(420,0.2,'triangle',0.13,980); }
-    hit() { this.tone(190,0.22,'sawtooth',0.12,65); this.tone(540,0.18,'triangle',0.12,880,0.05); }
-    wrong() { this.tone(210,0.15,'sawtooth',0.1,150); this.tone(150,0.2,'sawtooth',0.1,115,0.11); }
+    hit() { this.tone(190,0.22,'sawtooth',0.12,65); this.bell('dock', 0.15); }
+    wrong() { this.bell('risk', -0.2); }
     updraft() { this.tone(300,0.32,'sine',0.12,740); }
-    unlock() { [523,659,784,1046].forEach((f,i)=>this.tone(f,0.24,'triangle',0.13,null,i*0.08)); }
-    victory() { [523,659,784,1046,988,1046,1318].forEach((f,i)=>this.tone(f,0.25,'triangle',0.13,null,i*0.09)); }
+    unlock() { this.bell('dock', 0); [523,659,784,1046].forEach((f,i)=>this.tone(f,0.22,'triangle',0.08,null,i*0.07)); }
+    victory() { this.bell('dock', -0.25); setTimeout(()=>this.bell('dock', 0.25), 180); [523,659,784,1046,988,1046,1318].forEach((f,i)=>this.tone(f,0.24,'triangle',0.1,null,i*0.09)); }
   }
   const sfx = new SoundFX();
 
@@ -555,6 +609,7 @@
     worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean'
     hearts: 3, maxHearts: 3, time: 0, timeScale: 1.0,
     camYaw: 0, camPitch: 0.44, camDist: 12.2, camPos: [0,6,12], hintTimer: 0,
+    shake: 0, shakeSeed: 1337, kickOffset: [0,0],
     player: { x:0,y:0,z:5,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,coyoteTimer:0,jumpBufTimer:0,walkPhase:0,castAnim:0,safeX:0,safeY:0,safeZ:5,targetPos:null },
     fairy: { x:1.2, y:2.0, z:5 },
     stageUnlocked: false, bridgeAnim: 0, bridgePuzzle: null,
@@ -788,7 +843,14 @@
     return -999;
   }
 
-  function spawnParticles(x,y,z,color,count=14,speed=4.5){for(let i=0;i<count;i++){const a=Math.random()*Math.PI*2,spd=(0.35+Math.random()*0.65)*speed;state.particles.push({x,y,z,vx:Math.cos(a)*spd,vy:1.8+Math.random()*speed*0.8,vz:Math.sin(a)*spd,life:0.55+Math.random()*0.4,maxLife:1,size:0.14+Math.random()*0.16,color});}}
+  // Spark burst & camera kick adapted from HKUDS/Game-Anything (hub-spark-burst, hub-camera-kick, MIT License)
+  function addCameraKick(amount = 0.45) { state.shake = Math.min(1.0, Math.max(state.shake, amount)); }
+  function spawnParticles(x,y,z,color,count=14,speed=4.5){
+    for(let i=0;i<count && state.particles.length<400;i++){
+      const a=Math.random()*Math.PI*2, e=Math.random()*0.9+0.3, cosE=Math.cos(e);
+      state.particles.push({x,y,z,vx:Math.cos(a)*speed*cosE,vy:speed*Math.sin(e)+2,vz:Math.sin(a)*speed*cosE,life:1.0,maxLife:1.0,size:0.13+Math.random()*0.15,color});
+    }
+  }
   function spawnWorldPop(wx,wy,wz,text,color='#fde047'){const p=projectToScreen(wx,wy,wz);if(!p.visible)return;const el=document.createElement('div');el.className='float-pop';el.textContent=text;el.style.color=color;el.style.left=p.x+'px';el.style.top=p.y+'px';document.getElementById('world-labels').appendChild(el);setTimeout(()=>el.remove(),1150);}
   function showFairyHint(msg, dur = 4.5) { const el=document.getElementById('fairy-hint'); el.textContent=L('✨ 星光小精靈：','✨ Starlight Fairy: ')+msg; el.classList.add('show'); state.hintTimer=dur; }
 
@@ -892,13 +954,13 @@
         if (speedMsg) spawnWorldPop(state.player.x, state.player.y+2.4, state.player.z, speedMsg, '#fef08a');
         closeCombatUI();
       } else if (enc.type === 'boss') {
-        state.boss.hp--; sfx.hit(); spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, wandCol, isUlt?40:24, 7);
+        state.boss.hp--; sfx.hit(); addCameraKick(isUlt ? 0.75 : 0.45); spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, wandCol, isUlt?40:24, 7);
         if (state.boss.hp > 0) {
           spawnWorldPop(state.boss.x, state.boss.y+4.2, state.boss.z, L(`💥 破除一層護盾！${speedMsg}`,`💥 Shield Broken! ${speedMsg}`), '#7dd3fc');
           state.boss.eq = mathGen.generate('combat',4); closeCombatUI(); setTimeout(()=>startEncounter('boss',null), 650);
         } else {
           state.boss.active = false; saveData.bestiary[state.boss.zh+' / '+state.boss.en]=(saveData.bestiary[state.boss.zh+' / '+state.boss.en]||0)+1;
-          saveData.coins += 75; saveData.gems += 2; sfx.victory();
+          saveData.coins += 75; saveData.gems += 2; sfx.victory(); addCameraKick(0.9);
           spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, [1,0.9,0.2], 45, 8); closeCombatUI();
           awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero'}[state.worldId]);
           setTimeout(showVictoryModal, 900);
@@ -906,7 +968,7 @@
       }
       persistSave(); updateHUD(); updateQuest();
     } else {
-      recordTopicStat(enc.eq.topic, false, elapsed); mathGen.streak=0; sfx.wrong();
+      recordTopicStat(enc.eq.topic, false, elapsed); mathGen.streak=0; sfx.wrong(); addCameraKick(0.35);
       if (enc.type!=='wrongReview' && !saveData.wrongBank.some(w=>w.text===enc.eq.text)) { saveData.wrongBank.unshift({...enc.eq, grade:mathGen.grade}); if(saveData.wrongBank.length>20) saveData.wrongBank.pop(); persistSave(); }
       showFairyHint(enc.eq.hint, 5.5);
       if (state.hearts > 1) { state.hearts--; spawnWorldPop(state.player.x,state.player.y+2.2,state.player.z,L('💥 唔緊要，睇提示再試！','💥 Check the hint & try again!'),'#fca5a5'); }
@@ -1226,7 +1288,15 @@
     }
     if(nearestAction){uiActionPrompt.textContent=nearestAction.label;uiActionPrompt.classList.add('show');}else uiActionPrompt.classList.remove('show');
 
-    for(let i=state.particles.length-1;i>=0;i--){const pt=state.particles[i];pt.life-=dt;if(pt.life<=0){state.particles.splice(i,1);continue;}pt.vy-=9.8*dt;pt.x+=pt.vx*dt;pt.y+=pt.vy*dt;pt.z+=pt.vz*dt;}
+    for(let i=state.particles.length-1;i>=0;i--){
+      const pt=state.particles[i];
+      pt.life-=dt*0.9;
+      if(pt.life<=0){state.particles.splice(i,1);continue;}
+      pt.vy-=14*dt; pt.x+=pt.vx*dt; pt.y+=pt.vy*dt; pt.z+=pt.vz*dt;
+      const gh=getGroundHeight(pt.x,pt.z);
+      const floorY=(gh>-100?gh:0)+0.18;
+      if(pt.y<floorY){pt.y=floorY;pt.vy*=-0.4;pt.vx*=0.7;pt.vz*=0.7;}
+    }
     CLOUDS.forEach(cl=>{cl.x+=cl.spd*dt;if(cl.x>45)cl.x=-45;});
     state.ambientMotes.forEach(b=>{b.y+=b.spd*dt;if(b.y>18)b.y=-4;});
 
@@ -1234,6 +1304,12 @@
     state.camDist+=(tDist-state.camDist)*Math.min(1,5*dt);
     const cx=p.x+Math.sin(state.camYaw)*Math.cos(state.camPitch)*state.camDist, cy=p.y+1.6+Math.sin(state.camPitch)*state.camDist, cz=p.z+Math.cos(state.camYaw)*Math.cos(state.camPitch)*state.camDist;
     state.camPos[0]+=(cx-state.camPos[0])*Math.min(1,8*dt); state.camPos[1]+=(cy-state.camPos[1])*Math.min(1,8*dt); state.camPos[2]+=(cz-state.camPos[2])*Math.min(1,8*dt);
+    if(state.shake>0){
+      const rand=()=>((state.shakeSeed=(Math.imul(1664525,state.shakeSeed)+1013904223)>>>0)/4294967296);
+      state.kickOffset[0]=(rand()-0.5)*state.shake*0.8;
+      state.kickOffset[1]=(rand()-0.5)*state.shake*0.8;
+      state.shake=Math.max(0,state.shake-dt*1.5);
+    } else { state.kickOffset[0]=0; state.kickOffset[1]=0; }
   }
 
   // =========================================================================
@@ -1307,10 +1383,11 @@
 
     const aspect = canvas.width / Math.max(1, canvas.height);
     Mat4.perspective(projMat, Math.PI/3.4, aspect, 0.3, 180);
-    Mat4.lookAt(viewMat, state.camPos, [state.player.x, state.player.y+1.5, state.player.z], [0,1,0]);
+    const eye = [state.camPos[0]+state.kickOffset[0], state.camPos[1]+state.kickOffset[1], state.camPos[2]];
+    Mat4.lookAt(viewMat, eye, [state.player.x, state.player.y+1.5, state.player.z], [0,1,0]);
     Mat4.multiply(vpMat, projMat, viewMat);
     gl.uniformMatrix4fv(LOC.uProj,false,projMat); gl.uniformMatrix4fv(LOC.uView,false,viewMat);
-    gl.uniform3fv(LOC.uCamPos,state.camPos); gl.uniform3fv(LOC.uSunDir,[0.55,0.82,0.42]); gl.uniform3fv(LOC.uFogColor,fog);
+    gl.uniform3fv(LOC.uCamPos,eye); gl.uniform3fv(LOC.uSunDir,[0.55,0.82,0.42]); gl.uniform3fv(LOC.uFogColor,fog);
 
     // ================= STAGE 1: SKY MEADOW =================
     if (w === 'sky') {
@@ -1434,10 +1511,10 @@
       syncLabel('gate','gate-eq',state.bridgePuzzle?`🚪 ${state.bridgePuzzle.text}`:'',0,4.6,-10.5,!state.stageUnlocked);
       state.pads.forEach((pad,i)=>{const pct=Math.min(100,Math.round((pad.hold/0.5)*100));syncLabel('pad_'+i,'pad-tag'+(pad.active?' active':''),`${pad.val}${pad.active&&!state.stageUnlocked?`<span class="pad-progress" style="width:${pct}%"></span>`:''}`,pad.x,0.9,pad.z,!state.stageUnlocked);});
     }
-    state.locks.forEach(lk => syncLabel(lk.id,'lock-tag',(lk.unlocked?'✅ ':'🔮 ')+(isEN()?lk.en:lk.zh),lk.x,lk.y+2.6,lk.z,Math.hypot(state.player.x-lk.x,state.player.z-lk.z)<22));
+    state.locks.forEach(lk => syncLabel(lk.id,'lock-tag',(lk.unlocked?'✅ ':'🔮 ')+(isEN()?lk.en:lk.zh),lk.x,lk.y+4.1,lk.z,Math.hypot(state.player.x-lk.x,state.player.z-lk.z)<22));
     state.jumpPads.forEach((jp,i) => syncLabel('jp_'+i,'boost-tag',jp.active?(isEN()?jp.labelEn:jp.labelZh):L('🔒 先解開方尖碑','🔒 Unlock Obelisk'),jp.x,jp.y+1.2,jp.z,Math.hypot(state.player.x-jp.x,state.player.z-jp.z)<18));
     syncLabel('sprint','sprint-tag',L('⭐ 3D 追逐星光賽跑','⭐ 3D Starlight Sprint'),state.sprint.ringX,1.3,state.sprint.ringZ,!state.sprint.active&&Math.hypot(state.player.x-state.sprint.ringX,state.player.z-state.sprint.ringZ)<16);
-    state.monsters.forEach(m=>{if(m.alive&&Math.hypot(state.player.x-m.x,state.player.z-m.z)<16)syncLabel('mon_'+m.id,'monster-eq',m.eq.text,m.x,m.y+2.7,m.z,true);});
+    state.monsters.forEach(m=>{if(m.alive&&Math.hypot(state.player.x-m.x,state.player.z-m.z)<16)syncLabel('mon_'+m.id,'monster-eq',m.eq.text,m.x,m.y+2.35,m.z,true);});
     state.altars.forEach(a=>{if(!a.done&&Math.hypot(state.player.x-a.x,state.player.z-a.z)<16)syncLabel('alt_'+a.id,'altar-tag',isEN()?a.en:a.zh,a.x,2.5,a.z,true);});
     syncLabel('boss','gate-eq',`👑 ${isEN()?state.boss.en:state.boss.zh} (${state.boss.hp}/3)`,state.boss.x,state.boss.y+6.2,state.boss.z,state.boss.active&&Math.hypot(state.player.x-state.boss.x,state.player.z-state.boss.z)<28);
     state.chests.forEach(c=>{if(!c.opened&&Math.hypot(state.player.x-c.x,state.player.z-c.z)<12)syncLabel('chest_'+c.id,'chest-tag',L('💎 寶箱','💎 Chest'),c.x,c.y+1.65,c.z,true);});
