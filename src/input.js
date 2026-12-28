@@ -1,13 +1,32 @@
   // =========================================================================
   // 11. INPUTS
   // =========================================================================
-  const keys = {}; const joy = { active:false, vx:0, vz:0 };
+  const keys = {}; const joy = { active:false, pointerId:null, vx:0, vz:0 };
   const joyBase=document.getElementById('joystick-base'), joyKnob=document.getElementById('joystick-knob');
-  function updateJoy(e){const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;let dx=e.clientX-cx,dy=e.clientY-cy;const mR=r.width/2-14,d=Math.hypot(dx,dy);if(d>mR){dx=(dx/d)*mR;dy=(dy/d)*mR;}joyKnob.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;joy.vx=dx/mR;joy.vz=dy/mR;state.player.targetPos=null;}
-  joyBase.addEventListener('pointerdown',e=>{e.stopPropagation();joy.active=true;updateJoy(e);});
-  window.addEventListener('pointermove',e=>{if(joy.active)updateJoy(e);});
-  window.addEventListener('pointerup',()=>{if(joy.active){joy.active=false;joy.vx=0;joy.vz=0;joyKnob.style.transform='translate(-50%,-50%)';}});
-  document.getElementById('btn-jump').addEventListener('pointerdown',e=>{e.preventDefault();state.player.jumpBufTimer=0.16;});
+  function updateJoy(e){
+    const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    let dx=e.clientX-cx,dy=e.clientY-cy;
+    const mR=r.width/2-18,d=Math.hypot(dx,dy);
+    if(d>mR){dx=(dx/d)*mR;dy=(dy/d)*mR;}
+    joyKnob.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
+    joy.vx=dx/mR;joy.vz=dy/mR;state.player.targetPos=null;
+  }
+  function resetJoy(e){
+    if(!joy.active||(e&&e.pointerId!==joy.pointerId))return;
+    joy.active=false;joy.pointerId=null;joy.vx=0;joy.vz=0;
+    joyKnob.style.transform='translate(-50%,-50%)';
+  }
+  joyBase.addEventListener('pointerdown',e=>{
+    e.preventDefault();e.stopPropagation();
+    if(joy.active)return;
+    joy.active=true;joy.pointerId=e.pointerId;
+    if(joyBase.setPointerCapture)try{joyBase.setPointerCapture(e.pointerId);}catch(_){}
+    updateJoy(e);
+  });
+  window.addEventListener('pointermove',e=>{if(joy.active&&e.pointerId===joy.pointerId)updateJoy(e);});
+  window.addEventListener('pointerup',resetJoy);
+  window.addEventListener('pointercancel',resetJoy);
+  document.getElementById('btn-jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();state.player.jumpBufTimer=0.16;});
 
   let dashHoldStart=0, dashHolding=false;
   const btnDash=document.getElementById('btn-dash'), dashFill=document.getElementById('dash-hold-fill');
@@ -15,10 +34,10 @@
   const stopDashHold=()=>{if(dashHolding&&(performance.now()-dashHoldStart)<1500)showFairyHint(L('🔒 家長保護鎖：請長按 1.5 秒開啟！','🔒 Parent Lock: Hold for 1.5s to open!'),2.6);dashHolding=false;dashHoldStart=0;dashFill.style.width='0%';};
   btnDash.addEventListener('pointerup',stopDashHold); btnDash.addEventListener('pointerleave',()=>{dashHolding=false;dashHoldStart=0;dashFill.style.width='0%';});
 
-  let ptrDown=false, ptrMoved=false, downX=0, downY=0;
-  canvas.addEventListener('pointerdown',e=>{ptrDown=true;ptrMoved=false;downX=e.clientX;downY=e.clientY;});
-  window.addEventListener('pointermove',e=>{if(!ptrDown)return;if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)ptrMoved=true;if(ptrMoved){state.camYaw-=(e.clientX-downX)*0.0055;state.camPitch=Math.max(0.2,Math.min(0.92,state.camPitch+(e.clientY-downY)*0.004));downX=e.clientX;downY=e.clientY;}});
-  window.addEventListener('pointerup',e=>{if(ptrDown&&!ptrMoved&&e.target===canvas&&state.started&&!state.activeEncounter&&!state.victory&&!uiDlgBox.classList.contains('show')){const rect=canvas.getBoundingClientRect(),ndcX=((e.clientX-rect.left)/rect.width)*2-1,ndcY=1-((e.clientY-rect.top)/rect.height)*2,invVP=invertMat4(vpMat);if(invVP){const pN=unproject(invVP,ndcX,ndcY,-1),pF=unproject(invVP,ndcX,ndcY,1),dy=pF[1]-pN[1];if(Math.abs(dy)>0.001){const planeY=state.player.y;const t=(planeY-pN[1])/dy;if(t>0&&t<120){const wx=pN[0]+(pF[0]-pN[0])*t,wz=pN[2]+(pF[2]-pN[2])*t;state.player.targetPos={x:wx,z:wz};spawnParticles(wx,planeY+0.15,wz,[0.4,0.95,1],5,1.6);}}}}ptrDown=false;});
+  let ptrDown=false, ptrId=null, ptrMoved=false, downX=0, downY=0;
+  canvas.addEventListener('pointerdown',e=>{if(joy.active&&e.pointerId===joy.pointerId)return;ptrDown=true;ptrId=e.pointerId;ptrMoved=false;downX=e.clientX;downY=e.clientY;});
+  window.addEventListener('pointermove',e=>{if(!ptrDown||e.pointerId!==ptrId)return;if(Math.hypot(e.clientX-downX,e.clientY-downY)>6)ptrMoved=true;if(ptrMoved){state.camYaw-=(e.clientX-downX)*0.0055;state.camPitch=Math.max(0.2,Math.min(0.92,state.camPitch+(e.clientY-downY)*0.004));downX=e.clientX;downY=e.clientY;}});
+  window.addEventListener('pointerup',e=>{if(e.pointerId!==ptrId)return;if(ptrDown&&!ptrMoved&&e.target===canvas&&state.started&&!state.activeEncounter&&!state.victory&&!uiDlgBox.classList.contains('show')){const rect=canvas.getBoundingClientRect(),ndcX=((e.clientX-rect.left)/rect.width)*2-1,ndcY=1-((e.clientY-rect.top)/rect.height)*2,invVP=invertMat4(vpMat);if(invVP){const pN=unproject(invVP,ndcX,ndcY,-1),pF=unproject(invVP,ndcX,ndcY,1),dy=pF[1]-pN[1];if(Math.abs(dy)>0.001){const planeY=state.player.y;const t=(planeY-pN[1])/dy;if(t>0&&t<120){const wx=pN[0]+(pF[0]-pN[0])*t,wz=pN[2]+(pF[2]-pN[2])*t;state.player.targetPos={x:wx,z:wz};spawnParticles(wx,planeY+0.15,wz,[0.4,0.95,1],5,1.6);}}}}ptrDown=false;ptrId=null;});
   function unproject(inv,x,y,z){const w=inv[3]*x+inv[7]*y+inv[11]*z+inv[15];return[(inv[0]*x+inv[4]*y+inv[8]*z+inv[12])/w,(inv[1]*x+inv[5]*y+inv[9]*z+inv[13])/w,(inv[2]*x+inv[6]*y+inv[10]*z+inv[14])/w];}
   function invertMat4(m){const inv=new Float32Array(16);inv[0]=m[5]*m[10]*m[15]-m[5]*m[11]*m[14]-m[9]*m[6]*m[15]+m[9]*m[7]*m[14]+m[13]*m[6]*m[11]-m[13]*m[7]*m[10];inv[4]=-m[4]*m[10]*m[15]+m[4]*m[11]*m[14]+m[8]*m[6]*m[15]-m[8]*m[7]*m[14]-m[12]*m[6]*m[11]+m[12]*m[7]*m[10];inv[8]=m[4]*m[9]*m[15]-m[4]*m[11]*m[13]-m[8]*m[5]*m[15]+m[8]*m[7]*m[13]+m[12]*m[5]*m[11]-m[12]*m[7]*m[9];inv[12]=-m[4]*m[9]*m[14]+m[4]*m[10]*m[13]+m[8]*m[5]*m[14]-m[8]*m[6]*m[13]-m[12]*m[5]*m[10]+m[12]*m[6]*m[9];inv[1]=-m[1]*m[10]*m[15]+m[1]*m[11]*m[14]+m[9]*m[2]*m[15]-m[9]*m[3]*m[14]-m[13]*m[2]*m[11]+m[13]*m[3]*m[10];inv[5]=m[0]*m[10]*m[15]-m[0]*m[11]*m[14]-m[8]*m[2]*m[15]+m[8]*m[3]*m[14]+m[12]*m[2]*m[11]-m[12]*m[3]*m[10];inv[9]=-m[0]*m[9]*m[15]+m[0]*m[11]*m[13]+m[8]*m[1]*m[15]-m[8]*m[3]*m[13]-m[12]*m[1]*m[11]+m[12]*m[3]*m[9];inv[13]=m[0]*m[9]*m[14]-m[0]*m[10]*m[13]-m[8]*m[1]*m[14]+m[8]*m[2]*m[13]+m[12]*m[1]*m[10]-m[12]*m[2]*m[9];inv[2]=m[1]*m[6]*m[15]-m[1]*m[7]*m[14]-m[5]*m[2]*m[15]+m[5]*m[3]*m[14]+m[13]*m[2]*m[7]-m[13]*m[3]*m[6];inv[6]=-m[0]*m[6]*m[15]+m[0]*m[7]*m[14]+m[4]*m[2]*m[15]-m[4]*m[3]*m[14]-m[12]*m[2]*m[7]+m[12]*m[3]*m[6];inv[10]=m[0]*m[5]*m[15]-m[0]*m[7]*m[13]-m[4]*m[1]*m[15]+m[4]*m[3]*m[13]+m[12]*m[1]*m[7]-m[12]*m[3]*m[5];inv[14]=-m[0]*m[5]*m[14]+m[0]*m[6]*m[13]+m[4]*m[1]*m[14]-m[4]*m[2]*m[13]-m[12]*m[1]*m[6]+m[12]*m[2]*m[5];inv[3]=-m[1]*m[6]*m[11]+m[1]*m[7]*m[10]+m[5]*m[2]*m[11]-m[5]*m[3]*m[10]-m[9]*m[2]*m[7]+m[9]*m[3]*m[6];inv[7]=m[0]*m[6]*m[11]-m[0]*m[7]*m[10]-m[4]*m[2]*m[11]+m[4]*m[3]*m[10]+m[8]*m[2]*m[7]-m[8]*m[3]*m[6];inv[11]=-m[0]*m[5]*m[11]+m[0]*m[7]*m[9]+m[4]*m[1]*m[11]-m[4]*m[3]*m[9]-m[8]*m[1]*m[7]+m[8]*m[3]*m[5];inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*m[6]-m[8]*m[2]*m[5];let det=m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];if(Math.abs(det)<1e-6)return null;det=1/det;for(let i=0;i<16;i++)inv[i]*=det;return inv;}
 
