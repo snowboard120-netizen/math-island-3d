@@ -28,7 +28,8 @@
     { id:'sky',     icon:'☁️', zh:'第 1 關：晨曦浮空島',   en:'Stage 1: Sky Meadow',      subZh:'符文石台拼合斷橋',       subEn:'Stepping-Pad Bridge' },
     { id:'pyramid', icon:'🏜️', zh:'第 2 關：黃金金字塔',   en:'Stage 2: Golden Pyramid',  subZh:'三層攀爬＋魔法彈跳風陣', subEn:'3-Tier Climb + Jump Pads' },
     { id:'lava',    icon:'🌋', zh:'第 3 關：熔岩齒輪要塞', en:'Stage 3: Lava Fortress',   subZh:'火山環島＋旋轉石齒輪',   subEn:'Volcano Ring + Spinning Gears' },
-    { id:'ocean',   icon:'🌊', zh:'第 4 關：星辰海底神殿', en:'Stage 4: Sunken Temple',   subZh:'十字神殿＋水母渡輪',     subEn:'Cross Plaza + Jellyfish Ferry' }
+    { id:'ocean',   icon:'🌊', zh:'第 4 關：星辰海底神殿', en:'Stage 4: Sunken Temple',   subZh:'十字神殿＋水母渡輪',     subEn:'Cross Plaza + Jellyfish Ferry' },
+    { id:'balance', icon:'⚖️', zh:'第 5 關：星光天平天空城', en:'Stage 5: Balance Citadel', subZh:'3D 天平配重＋星光彩虹橋', subEn:'3D Balance Scale + Star Bridge' }
   ];
 
   const BADGE_CATALOG = [
@@ -36,6 +37,7 @@
     { id:'pyramid_hero', icon:'🏜️', zh:'金字塔探險家', en:'Pyramid Explorer', dZh:'登頂第 2 關並擊敗獅身人面王', dEn:'Conquered Stage 2 Golden Pyramid' },
     { id:'lava_hero', icon:'🌋', zh:'熔岩征服者', en:'Volcano Champion', dZh:'穿越旋轉齒輪並擊敗炎魔齒輪王', dEn:'Cleared Stage 3 Lava Gear Fortress' },
     { id:'ocean_hero', icon:'🌊', zh:'星海海神徽章', en:'Tidal Master', dZh:'解封第 4 關星辰海底神殿', dEn:'Restored Stage 4 Sunken Temple' },
+    { id:'balance_hero', icon:'⚖️', zh:'星平衡守護者', en:'Equilibrium Keeper', dZh:'平衡天平並擊敗平衡星神', dEn:'Balanced the Scale & defeated Equilibrium Astral' },
     { id:'speed_mage', icon:'⚡', zh:'閃電心算師', en:'Lightning Caster', dZh:'單日完成 3 次閃電施法 Bonus', dEn:'Earned 3 Lightning Cast bonuses' },
     { id:'star_runner', icon:'🌟', zh:'3D 星光跑者', en:'3D Star Runner', dZh:'完成 3D 追逐星光賽跑', dEn:'Completed 3D Starlight Sprint' },
     { id:'wrong_slayer', icon:'📖', zh:'錯題剋星', en:'Mistake Master', dZh:'在錯題魔法書克服錯題', dEn:'Cleared a Spellbook review' }

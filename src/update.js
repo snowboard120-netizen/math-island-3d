@@ -61,7 +61,7 @@
         state.jumpPads.forEach(pad => {
           if (pad.active && Math.hypot(p.x-pad.x, p.z-pad.z)<1.6 && Math.abs(p.y-pad.y)<0.9 && p.vy <= 2.0) {
             p.vy = pad.vy; p.vz = pad.vz; p.grounded = false; p.targetPos = null;
-            sfx.boost(); spawnParticles(pad.x, pad.y+0.5, pad.z, [1,0.9,0.2], 18, 5.5);
+            sfx.boost(); addCameraKick(0.18); spawnParticles(pad.x, pad.y+0.5, pad.z, [1,0.9,0.2], 18, 5.5);
             spawnWorldPop(pad.x, pad.y+1.8, pad.z, L('🌪️ 一飛沖天！','🌪️ Wind Boost!'), '#fef08a');
           }
         });
@@ -99,8 +99,14 @@
     if (state.worldId==='sky' && !state.stageUnlocked && state.started) {
       state.pads.forEach(pad => {
         const onPad=Math.hypot(p.x-pad.x,p.z-pad.z)<1.35&&Math.abs(p.y)<0.5; pad.active=onPad;
-        if(onPad&&!pad.triggered){pad.hold+=dt;if(pad.hold>=0.5){pad.triggered=true;if(pad.val===state.bridgePuzzle.ans){state.stageUnlocked=true;saveData.coins+=25;saveData.daily.puzzles++;persistSave();sfx.unlock();spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6);spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Bridge Built! +25 🪙'),'#fef08a');updateHUD();updateQuest();}else{sfx.wrong();showFairyHint(state.bridgePuzzle.hint,5);setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);}}} else if(!onPad) pad.hold=0;
+        if(onPad&&!pad.triggered){pad.hold+=dt;if(pad.hold>=0.5){pad.triggered=true;if(pad.val===state.bridgePuzzle.ans){state.stageUnlocked=true;saveData.coins+=25;saveData.daily.puzzles++;persistSave();sfx.unlock();addCameraKick(0.28);spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6);spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Bridge Built! +25 🪙'),'#fef08a');updateHUD();updateQuest();}else{sfx.wrong();addCameraKick(0.22);showFairyHint(state.bridgePuzzle.hint,5);setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);}}} else if(!onPad) pad.hold=0;
       });
+    }
+    if (state.worldId==='balance') {
+      const b = state.balance;
+      const diff = (b.target - b.current) / Math.max(1, b.target);
+      const targetTilt = Math.max(-0.34, Math.min(0.34, diff * 0.42));
+      b.tilt += (targetTilt - b.tilt) * Math.min(1, 5.5 * dt);
     }
     if (state.stageUnlocked && state.bridgeAnim<1) state.bridgeAnim=Math.min(1,state.bridgeAnim+dt*0.65);
 
@@ -111,7 +117,15 @@
 
     nearestAction = null;
     if (canMove && !state.sprint.active) {
-      for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
+      if (state.worldId==='balance' && !state.balance.solved) {
+        for (const orb of state.balance.orbs) {
+          if (Math.hypot(p.x-orb.x, p.z-orb.z) < 2.2) { nearestAction={type:'weightOrb',target:orb,label:L(`⚖️ 按 F 放上砝碼 +${orb.val}`,`⚖️ Press F: Add +${orb.val}`)}; break; }
+        }
+        if (!nearestAction && state.balance.current>0 && Math.hypot(p.x-state.balance.resetPad.x, p.z-state.balance.resetPad.z)<2.2) {
+          nearestAction={type:'weightReset',target:null,label:L('↻ 按 F 清空右秤盤','↻ Press F: Reset Pan')};
+        }
+      }
+      if(!nearestAction) for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
       if(!nearestAction) for(const m of state.monsters){if(m.alive&&Math.hypot(p.x-m.x,p.z-m.z)<5.2&&Math.abs(p.y-m.y)<1.6){nearestAction={type:'monster',target:m,label:L(`🪄 按 F 鎖定「${m.zh}」！`,`🪄 Press F: ${m.en}`)};break;}}
       if(!nearestAction&&Math.hypot(p.x-state.sprint.ringX,p.z-state.sprint.ringZ)<2.6) nearestAction={type:'sprint',target:null,label:L('⭐ 按 F 開始「3D 追逐星光賽跑」！','⭐ Press F: 3D Starlight Sprint!')};
       if(!nearestAction) for(const a of state.altars){if(!a.done&&Math.hypot(p.x-a.x,p.z-a.z)<2.8){nearestAction={type:'altar',target:a,label:L(`🎮 按 F 遊玩「${a.zh}」！`,`🎮 Press F: ${a.en}`)};break;}}

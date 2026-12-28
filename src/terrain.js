@@ -38,19 +38,26 @@
       if (Math.hypot(x, z + 28.5) < 6.2) return 0.6;
       return -999;
     }
-    // Stage 4: Cross-Shaped Atlantis Sunken Temple!
-    if (Math.hypot(x, z - 1.0) < 7.6) return 0.0; // Central Plaza
-    if (Math.abs(x) < 3.4 && z >= 6.0 && z <= 11.5) return 0.0; // South Entrance
-    // West & East Raised Coral Wings (y = 1.2)
-    if (x >= -15.5 && x <= -6.2 && Math.abs(z + 1.0) < 3.2) return 1.2;
-    if (x >=  6.2 && x <=  15.5 && Math.abs(z + 1.0) < 3.2) return 1.2;
-    // Moving Jellyfish Ferry + Crystal Causeway
-    if (state.stageUnlocked) {
-      if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.8) return 0.25;
-      if (Math.abs(x) < 2.4 && z <= -6.2 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
+    if (w === 'ocean') {
+      // Stage 4: Cross-Shaped Atlantis Sunken Temple!
+      if (Math.hypot(x, z - 1.0) < 7.6) return 0.0; // Central Plaza
+      if (Math.abs(x) < 3.4 && z >= 6.0 && z <= 11.5) return 0.0; // South Entrance
+      // West & East Raised Coral Wings (y = 1.2)
+      if (x >= -15.5 && x <= -6.2 && Math.abs(z + 1.0) < 3.2) return 1.2;
+      if (x >=  6.2 && x <=  15.5 && Math.abs(z + 1.0) < 3.2) return 1.2;
+      // Moving Jellyfish Ferry + Crystal Causeway
+      if (state.stageUnlocked) {
+        if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.8) return 0.25;
+        if (Math.abs(x) < 2.4 && z <= -6.2 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
+      }
+      // North Abyss Sanctuary
+      if (Math.hypot(x, z + 30.5) < 9.0) return Math.hypot(x, z + 34.5) < 3.6 ? 0.65 : 0.0;
+      return -999;
     }
-    // North Abyss Sanctuary
-    if (Math.hypot(x, z + 30.5) < 9.0) return Math.hypot(x, z + 34.5) < 3.6 ? 0.65 : 0.0;
+    // Stage 5: Starlight Balance Citadel!
+    if (Math.hypot(x, z - 1.5) < 10.6) return 0.0; // South Observatory Plaza
+    if (state.stageUnlocked && state.bridgeAnim > 0.75 && Math.abs(x) < 2.6 && z <= -8.6 && z >= -22.0) return 0.0; // Rainbow Star Bridge
+    if (Math.hypot(x, z + 30.5) < 9.6) return Math.hypot(x, z + 34.0) < 3.6 ? 0.65 : 0.0; // North Balance Citadel
     return -999;
   }
 

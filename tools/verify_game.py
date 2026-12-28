@@ -17,7 +17,7 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-STAGES = ["sky", "pyramid", "lava", "ocean"]
+STAGES = ["sky", "pyramid", "lava", "ocean", "balance"]
 
 
 def start_server(root_dir: Path):
@@ -182,7 +182,7 @@ def run_verify(out_dir: Path, root_dir: Path):
             mpage.on("console", lambda m: report["consoleErrors"].append(f"[mobile] {m.text}") if m.type == "error" else None)
             mpage.on("pageerror", lambda e: report["pageErrors"].append(f"[mobile] {e}"))
 
-            for stage in ("sky", "ocean"):
+            for stage in ("sky", "ocean", "balance"):
                 mpage.goto(base_url, wait_until="domcontentloaded")
                 mpage.evaluate(
                     """(stageId) => {
