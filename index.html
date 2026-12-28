@@ -195,17 +195,17 @@
   @keyframes pulseBtn { 0%,100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-50%) scale(1.05); } }
 
   #controls-help {
-    position: absolute; bottom: 12px; left: 12px; z-index: 15;
+    position: absolute; bottom: 122px; left: 16px; z-index: 15;
     background: rgba(15, 23, 42, 0.65); color: #cbd5e1; max-width: 310px;
     border-radius: 12px; padding: 6px 11px; font-size: 11.5px; line-height: 1.45; pointer-events: none;
   }
   #controls-help b { color: #fef08a; }
 
-  #touch-pad { position: absolute; bottom: 16px; right: 16px; z-index: 22; display: flex; align-items: flex-end; gap: 12px; }
+  #touch-pad { position: absolute; bottom: 16px; left: 16px; right: 16px; z-index: 22; display: flex; justify-content: space-between; align-items: flex-end; pointer-events: none; }
   #joystick-base {
     width: 96px; height: 96px; border-radius: 999px;
     background: rgba(15, 23, 42, 0.55); border: 2.5px solid rgba(255,255,255,0.32);
-    position: relative; touch-action: none; cursor: grab;
+    position: relative; touch-action: none; cursor: grab; pointer-events: auto;
   }
   #joystick-knob {
     width: 40px; height: 40px; border-radius: 999px;
@@ -213,9 +213,9 @@
     position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none;
   }
   .jump-btn {
-    width: 62px; height: 62px; border-radius: 999px;
+    width: 68px; height: 68px; border-radius: 999px;
     background: linear-gradient(135deg, #22c55e, #15803d); border: 3px solid #bbf7d0;
-    color: #fff; font-weight: 900; font-size: 13px; cursor: pointer;
+    color: #fff; font-weight: 900; font-size: 14px; cursor: pointer; pointer-events: auto;
   }
 
   /* Modals */

@@ -1,0 +1,42 @@
+name: Verify Build & Playtest
+
+on:
+  push:
+    branches: [math-island-v4, main]
+  pull_request:
+    branches: [math-island-v4, main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Check single-file build matches src/
+        run: node tools/build.mjs --check
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Playwright & Pillow
+        run: |
+          pip install playwright pillow
+          playwright install chromium
+          playwright install-deps chromium
+
+      - name: Run automated playtest & screenshot verification
+        run: python3 tools/verify_game.py --root . --out verify-out
+
+      - name: Upload verification report & screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: verify-out
+          path: verify-out/
+          retention-days: 14
