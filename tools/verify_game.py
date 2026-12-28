@@ -51,6 +51,30 @@ def canvas_non_blank(shot_path: Path) -> dict:
         return {"ok": w > 100 and h > 100 and spread > 30, "width": w, "height": h, "colorSpread": spread}
 
 
+def check_touch_layout(page, check_dialogue: bool = False) -> dict:
+    return page.evaluate(
+        """(checkDialogue) => {
+            const vw = window.innerWidth;
+            const joy = document.getElementById('joystick-base')?.getBoundingClientRect();
+            const jmp = document.getElementById('btn-jump')?.getBoundingClientRect();
+            if (!joy || !jmp) return { ok: false, reason: 'missing touch controls' };
+            const joyLeft = joy.right < vw / 2;
+            const jmpRight = jmp.left > vw / 2;
+            const noOverlap = joy.right < jmp.left;
+            let dlgClear = true;
+            if (checkDialogue) {
+                const dlg = document.getElementById('dialogue-box');
+                if (dlg && getComputedStyle(dlg).display !== 'none') {
+                    const dr = dlg.getBoundingClientRect();
+                    dlgClear = dr.bottom <= joy.top + 1 && dr.bottom <= jmp.top + 1;
+                }
+            }
+            return { ok: joyLeft && jmpRight && noOverlap && dlgClear, joyLeft, jmpRight, noOverlap, dlgClear };
+        }""",
+        check_dialogue,
+    )
+
+
 def run_verify(out_dir: Path, root_dir: Path):
     out_dir.mkdir(parents=True, exist_ok=True)
     httpd, port = start_server(root_dir)
@@ -102,6 +126,7 @@ def run_verify(out_dir: Path, root_dir: Path):
             page.screenshot(path=str(shot))
             report["shots"].append(str(shot.name))
             report["checks"]["desktopSkyCanvas"] = canvas_non_blank(shot)
+            report["checks"]["desktopTouchLayout"] = check_touch_layout(page, check_dialogue=False)
 
             # Language toggle check
             before_lang = page.text_content("#btn-lang")
@@ -176,6 +201,7 @@ def run_verify(out_dir: Path, root_dir: Path):
                 mpage.screenshot(path=str(shot))
                 report["shots"].append(str(shot.name))
                 report["checks"][f"mobile_{stage}_canvas"] = canvas_non_blank(shot)
+                report["checks"][f"mobile_{stage}_layout"] = check_touch_layout(mpage, check_dialogue=True)
 
             mctx.close()
             browser.close()

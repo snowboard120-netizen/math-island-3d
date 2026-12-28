@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>魔法數學島：符文解密 | Math Island 3D</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪄</text></svg>" />
+<style>
+/* __CSS__ */
+</style>
+</head>
+<body>
+<div id="game-wrap">
+  <canvas id="gl"></canvas>
+  <div id="bullet-vignette"></div>
+  <div id="world-labels"></div>
+
+  <!-- Top HUD -->
+  <div id="hud-top">
+    <div class="hud-card">
+      <div class="hearts" id="hud-hearts">❤️❤️❤️</div>
+      <div class="stat-pill">🪙 <span id="hud-coins">0</span></div>
+      <div class="stat-pill">💎 <span id="hud-gems">0</span></div>
+      <div class="combo-pill" id="hud-combo">🔥 0/3</div>
+    </div>
+    <div class="hud-card">
+      <button id="btn-lang" class="icon-btn lang-btn">🌐 EN</button>
+      <select id="map-select" class="map-select"></select>
+      <select id="grade-select" class="hud-select"></select>
+      <select id="topic-select" class="hud-select"></select>
+      <button id="btn-sound" class="icon-btn">🔊</button>
+      <button id="btn-shop" class="icon-btn">🛍️</button>
+      <button id="btn-book" class="icon-btn">📖</button>
+      <button id="btn-dash" class="icon-btn"><span id="dash-hold-fill"></span><span id="dash-btn-label">🔒</span></button>
+      <button id="btn-reset" class="icon-btn">↻</button>
+    </div>
+  </div>
+
+  <div id="quest-box"><strong id="quest-title"></strong><span id="quest-desc"></span></div>
+  <div id="sprint-hud"></div>
+  <div id="fairy-hint"></div>
+
+  <div id="dialogue-box">
+    <div class="dlg-avatar" id="dlg-avatar">🧙</div>
+    <div class="dlg-body"><div class="dlg-name" id="dlg-name"></div><div class="dlg-text" id="dlg-text"></div></div>
+    <button class="dlg-next" id="dlg-next">▶</button>
+  </div>
+
+  <button id="action-prompt"></button>
+
+  <div id="combat-panel">
+    <div class="combat-header">
+      <span class="combat-tag" id="combat-mode-tag"></span>
+      <span id="combat-keys-hint" style="font-size:12px; color:#93c5fd;"></span>
+    </div>
+    <div class="combat-body">
+      <div id="combat-diagram"></div>
+      <div class="combat-eq" id="combat-eq"></div>
+    </div>
+    <div class="combat-sub" id="combat-sub"></div>
+    <div class="timer-row">
+      <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
+      <div class="timer-sec" id="timer-sec">28s</div>
+    </div>
+    <div class="answer-grid" id="answer-grid"></div>
+  </div>
+
+  <div id="controls-help"></div>
+  <div id="touch-pad">
+    <div id="joystick-base"><div id="joystick-knob"></div></div>
+    <button class="jump-btn" id="btn-jump">跳躍</button>
+  </div>
+
+  <div id="modal-overlay"><div class="modal-card" id="modal-content"></div></div>
+</div>
+
+<script>
+(() => {
+  'use strict';
+
+/* __JS__ */
+})();
+</script>
+</body>
+</html>
