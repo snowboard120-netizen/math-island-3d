@@ -30,10 +30,15 @@
       if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌋 第 3 關：熔岩齒輪要塞 (${doneLocks}/2 閥門)`,`🌋 Stage 3: Lava Fortress (${doneLocks}/2 Valves)`); uiQuestDesc.textContent=L('踏上左右「旋轉巨型石齒輪」前往兩島打開冷卻閥門！','Ride the spinning Stone Gears to open West & East Cooling Valves!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🔥 火山核心：炎魔齒輪王 (${state.boss.hp}/3)`,`🔥 Core Boss: Inferno King (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('黑曜石橋已冷卻！前往北端核心挑戰炎魔齒輪王！','Obsidian bridge cooled! Cross to face the Inferno Gear King!'); }
       else { uiQuestTitle.textContent=L('🏆 第 3 關通關！','🏆 Stage 3 Cleared!'); uiQuestDesc.textContent=L('前往第 4 關「🌊 星辰海底神殿」！','Head to Stage 4: Sunken Temple!'); }
-    } else {
+    } else if (w === 'ocean') {
       if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌊 第 4 關：十字星辰神殿 (${doneLocks}/2 珊瑚鎖)`,`🌊 Stage 4: Sunken Temple (${doneLocks}/2 Crystals)`); uiQuestDesc.textContent=L('探索東西兩翼解開雙珊瑚鎖，召喚漂浮水母渡輪！','Unlock West & East Coral Wings to summon the Jellyfish Ferry!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🐉 深海祭壇：潮汐海龍王 (${state.boss.hp}/3)`,`🐉 Boss: Tidal Leviathan (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上發光水母渡輪北上，連破 3 層潮汐護盾！','Ride the glowing Jellyfish Ferry north and defeat the Leviathan!'); }
-      else { uiQuestTitle.textContent=L('🏆 全 4 關制霸！','🏆 All 4 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 4 大世界或挑戰 3D 星光賽跑！','Replay any of the 4 unique worlds anytime!'); }
+      else { uiQuestTitle.textContent=L('🏆 第 4 關通關！','🏆 Stage 4 Cleared!'); uiQuestDesc.textContent=L('前往第 5 關「⚖️ 星光天平天空城」！','Head to Stage 5: Balance Citadel!'); }
+    } else {
+      const b = state.balance;
+      if (!b.solved) { uiQuestTitle.textContent=L(`⚖️ 第 5 關：星光天平 (${b.current} / ${b.target})`,`⚖️ Stage 5: Balance Scale (${b.current} / ${b.target})`); uiQuestDesc.textContent=L('按 F 拾取發光砝碼放上右盤，讓天平完全平衡！','Press F on glowing weight orbs until both pans balance!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`✨ 星辰聖壇：平衡星神 (${state.boss.hp}/3)`,`✨ Boss: Equilibrium Astral (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('星光彩虹橋已升起！過橋挑戰平衡星神！','Rainbow Star Bridge raised! Cross to face Equilibrium Astral!'); }
+      else { uiQuestTitle.textContent=L('🏆 全 5 關制霸！','🏆 All 5 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 5 大世界或挑戰 3D 星光賽跑！','Replay any of the 5 unique worlds anytime!'); }
     }
   }
 
@@ -82,7 +87,7 @@
 
       if (enc.type === 'wrongReview') { saveData.wrongBank.splice(enc.target,1); saveData.gems++; sfx.unlock(); closeCombatUI(); awardBadge('wrong_slayer'); }
       else if (enc.type === 'lock') {
-        const lk = enc.target; lk.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock();
+        const lk = enc.target; lk.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock(); addCameraKick(0.28);
         spawnParticles(lk.x, lk.y+1.2, lk.z, [0.3,0.95,1], 24, 6); closeCombatUI();
         if (state.worldId === 'pyramid' && lk.boostIdx !== undefined) {
           state.jumpPads[lk.boostIdx].active = true;
@@ -106,7 +111,7 @@
           state.boss.active = false; saveData.bestiary[state.boss.zh+' / '+state.boss.en]=(saveData.bestiary[state.boss.zh+' / '+state.boss.en]||0)+1;
           saveData.coins += 75; saveData.gems += 2; sfx.victory(); addCameraKick(0.9);
           spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, [1,0.9,0.2], 45, 8); closeCombatUI();
-          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero'}[state.worldId]);
+          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero', balance:'balance_hero'}[state.worldId]);
           setTimeout(showVictoryModal, 900);
         }
       }

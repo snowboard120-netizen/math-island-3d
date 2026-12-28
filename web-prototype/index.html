@@ -376,7 +376,8 @@
     { id:'sky',     icon:'☁️', zh:'第 1 關：晨曦浮空島',   en:'Stage 1: Sky Meadow',      subZh:'符文石台拼合斷橋',       subEn:'Stepping-Pad Bridge' },
     { id:'pyramid', icon:'🏜️', zh:'第 2 關：黃金金字塔',   en:'Stage 2: Golden Pyramid',  subZh:'三層攀爬＋魔法彈跳風陣', subEn:'3-Tier Climb + Jump Pads' },
     { id:'lava',    icon:'🌋', zh:'第 3 關：熔岩齒輪要塞', en:'Stage 3: Lava Fortress',   subZh:'火山環島＋旋轉石齒輪',   subEn:'Volcano Ring + Spinning Gears' },
-    { id:'ocean',   icon:'🌊', zh:'第 4 關：星辰海底神殿', en:'Stage 4: Sunken Temple',   subZh:'十字神殿＋水母渡輪',     subEn:'Cross Plaza + Jellyfish Ferry' }
+    { id:'ocean',   icon:'🌊', zh:'第 4 關：星辰海底神殿', en:'Stage 4: Sunken Temple',   subZh:'十字神殿＋水母渡輪',     subEn:'Cross Plaza + Jellyfish Ferry' },
+    { id:'balance', icon:'⚖️', zh:'第 5 關：星光天平天空城', en:'Stage 5: Balance Citadel', subZh:'3D 天平配重＋星光彩虹橋', subEn:'3D Balance Scale + Star Bridge' }
   ];
 
   const BADGE_CATALOG = [
@@ -384,6 +385,7 @@
     { id:'pyramid_hero', icon:'🏜️', zh:'金字塔探險家', en:'Pyramid Explorer', dZh:'登頂第 2 關並擊敗獅身人面王', dEn:'Conquered Stage 2 Golden Pyramid' },
     { id:'lava_hero', icon:'🌋', zh:'熔岩征服者', en:'Volcano Champion', dZh:'穿越旋轉齒輪並擊敗炎魔齒輪王', dEn:'Cleared Stage 3 Lava Gear Fortress' },
     { id:'ocean_hero', icon:'🌊', zh:'星海海神徽章', en:'Tidal Master', dZh:'解封第 4 關星辰海底神殿', dEn:'Restored Stage 4 Sunken Temple' },
+    { id:'balance_hero', icon:'⚖️', zh:'星平衡守護者', en:'Equilibrium Keeper', dZh:'平衡天平並擊敗平衡星神', dEn:'Balanced the Scale & defeated Equilibrium Astral' },
     { id:'speed_mage', icon:'⚡', zh:'閃電心算師', en:'Lightning Caster', dZh:'單日完成 3 次閃電施法 Bonus', dEn:'Earned 3 Lightning Cast bonuses' },
     { id:'star_runner', icon:'🌟', zh:'3D 星光跑者', en:'3D Star Runner', dZh:'完成 3D 追逐星光賽跑', dEn:'Completed 3D Starlight Sprint' },
     { id:'wrong_slayer', icon:'📖', zh:'錯題剋星', en:'Mistake Master', dZh:'在錯題魔法書克服錯題', dEn:'Cleared a Spellbook review' }
@@ -606,7 +608,7 @@
   // =========================================================================
   const state = {
     started: false, victory: false,
-    worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean'
+    worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean' | 'balance'
     hearts: 3, maxHearts: 3, time: 0, timeScale: 1.0,
     camYaw: 0, camPitch: 0.44, camDist: 12.2, camPos: [0,6,12], hintTimer: 0,
     shake: 0, shakeSeed: 1337, kickOffset: [0,0],
@@ -629,6 +631,8 @@
     ],
     // Stage 4: Moving Jellyfish Ferry
     jellyPlat: { x:0, y:0, z:-15.5, prevX:0, prevZ:-15.5 },
+    // Stage 5: 3D Balance Scale Puzzle
+    balance: { target: 15, current: 0, tilt: 0, solved: false, placed: [], orbs: [], resetPad: { x:0, z:-2.0 } },
 
     sprint: { active:false, timer:0, collected:0, total:8, stars:[], ringX:0, ringZ:8.2 },
     boss: { active:true, zh:'', en:'', x:0, y:0, z:-37, hp:3, maxHp:3, eq:null, introShown:false },
@@ -661,6 +665,7 @@
     document.getElementById('controls-help').innerHTML = L('<b>點擊地面</b> 移動　<b>WASD</b> 跑步　<b>空白鍵</b> 跳躍　<b>F</b> 互動　<b>拖曳</b> 轉視角','<b>Click Ground</b> Walk　<b>WASD</b> Move　<b>Space</b> Jump　<b>F</b> Interact　<b>Drag</b> Camera');
 
     if (!state.stageUnlocked && state.worldId === 'sky') setupBridgePuzzle();
+    if (!state.stageUnlocked && state.worldId === 'balance') setupBalancePuzzle();
     state.locks.forEach(l => { if(!l.unlocked) l.eq = mathGen.generate('combat',4); });
     state.monsters.forEach(m => { if(m.alive) m.eq = mathGen.generate('combat',4); });
     state.boss.eq = mathGen.generate('combat',4);
@@ -746,7 +751,7 @@
         { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'看！左右兩邊有「旋轉巨型石齒輪」！跳上齒輪前往東西兩島打開冷卻閥門，就能直通炎魔核心！', en:'Ride the spinning Stone Gears to both side islands, open the Cooling Valves, and face the Inferno King!' }
       ]);
     }
-    else {
+    else if (worldId === 'ocean') {
       // STAGE 4: STARLIGHT SUNKEN TEMPLE (Cross-Shaped Atlantis Plaza + Twin Coral Locks + Moving Jellyfish Ferry!)
       Object.assign(state.player, { x:0,y:0,z:6,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6,targetPos:null });
       state.sprint.ringX = 0; state.sprint.ringZ = 9.2;
@@ -767,12 +772,59 @@
         { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'先探索東西兩側的珊瑚長翼解開雙水晶鎖，就能召喚「漂浮水母渡輪」渡海挑戰海龍王！', en:'Unlock both West & East Coral Wings to summon the Jellyfish Ferry across the trench!' }
       ]);
     }
+    else {
+      // STAGE 5: STARLIGHT BALANCE CITADEL (Giant 3D Tilt Scale + Weight Orb Pedestals + Rainbow Star Bridge!)
+      Object.assign(state.player, { x:0,y:0,z:6.5,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6.5,targetPos:null });
+      setupBalancePuzzle();
+      state.sprint.ringX = 0; state.sprint.ringZ = 9.8;
+      state.boss = { active:true, zh:'平衡星神', en:'Equilibrium Astral', x:0, y:0.65, z:-34.0, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'b1', zh:'星象石像', en:'Star Golem', kind:'golem', x:-6.8, y:0, z:-28.0, homeX:-6.8, homeZ:-28.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'b2', zh:'稜鏡蝙蝠', en:'Prism Bat', kind:'imp', x:6.8, y:0, z:-28.0, homeX:6.8, homeZ:-28.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:2.1 }
+      ];
+      state.chests = [{id:'bc1',x:-8.6,y:0,z:4.8,opened:false,openAnim:0},{id:'bc2',x:8.6,y:0,z:-32.0,opened:false,openAnim:0}];
+      state.altars = [{id:'mem',x:8.0,z:4.8,zh:'⚖️ 星秤記憶試煉',en:'⚖️ Astral Memory Trial',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'⚖️', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'歡迎來到全新第 5 關「星光天平天空城」！前方有一座巨大的 3D 魔法天平！', en:'Welcome to Stage 5: Balance Citadel! A giant 3D magic balance scale awaits!' },
+        { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'按 F 收集發光砝碼放上右邊秤盤，讓左右重量完全相等，就能升起「星光彩虹橋」挑戰平衡星神！', en:'Press F on the glowing weight orbs to balance both pans and raise the Rainbow Star Bridge!' }
+      ]);
+    }
     applyLanguageUI();
   }
 
   function setupBridgePuzzle() {
     state.bridgePuzzle = mathGen.generate('puzzle', 3);
     state.pads.forEach((p, i) => { p.val = state.bridgePuzzle.choices[i]; p.active = false; p.hold = 0; p.triggered = false; });
+  }
+
+  function setupBalancePuzzle() {
+    const sets = {
+      2: [2, 3, 5],
+      3: [2, 5, 7],
+      4: [3, 6, 8],
+      5: [4, 7, 11],
+      6: [5, 9, 13]
+    };
+    const weights = sets[mathGen.grade] || sets[3];
+    // Pick a guaranteed-solvable target sum from 2 to 4 orbs
+    const nA = randInt(1, 2), nB = randInt(1, 2), nC = randInt(0, 1);
+    const target = nA * weights[0] + nB * weights[1] + nC * weights[2];
+    const colors = [[1.0,0.45,0.65], [0.35,0.92,1.0], [1.0,0.85,0.22]];
+    state.balance = {
+      target,
+      current: 0,
+      tilt: 0.28,
+      solved: false,
+      placed: [],
+      resetPad: { x: 0, z: 1.4 },
+      orbs: weights.map((val, i) => ({
+        id: 'worb_' + i,
+        val,
+        x: [-5.2, 0.0, 5.2][i],
+        z: [-3.2, -4.6, -3.2][i],
+        color: colors[i]
+      }))
+    };
   }
 
   function startStarlightSprint() {
@@ -827,19 +879,26 @@
       if (Math.hypot(x, z + 28.5) < 6.2) return 0.6;
       return -999;
     }
-    // Stage 4: Cross-Shaped Atlantis Sunken Temple!
-    if (Math.hypot(x, z - 1.0) < 7.6) return 0.0; // Central Plaza
-    if (Math.abs(x) < 3.4 && z >= 6.0 && z <= 11.5) return 0.0; // South Entrance
-    // West & East Raised Coral Wings (y = 1.2)
-    if (x >= -15.5 && x <= -6.2 && Math.abs(z + 1.0) < 3.2) return 1.2;
-    if (x >=  6.2 && x <=  15.5 && Math.abs(z + 1.0) < 3.2) return 1.2;
-    // Moving Jellyfish Ferry + Crystal Causeway
-    if (state.stageUnlocked) {
-      if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.8) return 0.25;
-      if (Math.abs(x) < 2.4 && z <= -6.2 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
+    if (w === 'ocean') {
+      // Stage 4: Cross-Shaped Atlantis Sunken Temple!
+      if (Math.hypot(x, z - 1.0) < 7.6) return 0.0; // Central Plaza
+      if (Math.abs(x) < 3.4 && z >= 6.0 && z <= 11.5) return 0.0; // South Entrance
+      // West & East Raised Coral Wings (y = 1.2)
+      if (x >= -15.5 && x <= -6.2 && Math.abs(z + 1.0) < 3.2) return 1.2;
+      if (x >=  6.2 && x <=  15.5 && Math.abs(z + 1.0) < 3.2) return 1.2;
+      // Moving Jellyfish Ferry + Crystal Causeway
+      if (state.stageUnlocked) {
+        if (Math.hypot(x - state.jellyPlat.x, z - state.jellyPlat.z) < 2.8) return 0.25;
+        if (Math.abs(x) < 2.4 && z <= -6.2 && z >= -22.2 && state.bridgeAnim > 0.75) return 0.0;
+      }
+      // North Abyss Sanctuary
+      if (Math.hypot(x, z + 30.5) < 9.0) return Math.hypot(x, z + 34.5) < 3.6 ? 0.65 : 0.0;
+      return -999;
     }
-    // North Abyss Sanctuary
-    if (Math.hypot(x, z + 30.5) < 9.0) return Math.hypot(x, z + 34.5) < 3.6 ? 0.65 : 0.0;
+    // Stage 5: Starlight Balance Citadel!
+    if (Math.hypot(x, z - 1.5) < 10.6) return 0.0; // South Observatory Plaza
+    if (state.stageUnlocked && state.bridgeAnim > 0.75 && Math.abs(x) < 2.6 && z <= -8.6 && z >= -22.0) return 0.0; // Rainbow Star Bridge
+    if (Math.hypot(x, z + 30.5) < 9.6) return Math.hypot(x, z + 34.0) < 3.6 ? 0.65 : 0.0; // North Balance Citadel
     return -999;
   }
 
@@ -886,10 +945,15 @@
       if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌋 第 3 關：熔岩齒輪要塞 (${doneLocks}/2 閥門)`,`🌋 Stage 3: Lava Fortress (${doneLocks}/2 Valves)`); uiQuestDesc.textContent=L('踏上左右「旋轉巨型石齒輪」前往兩島打開冷卻閥門！','Ride the spinning Stone Gears to open West & East Cooling Valves!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🔥 火山核心：炎魔齒輪王 (${state.boss.hp}/3)`,`🔥 Core Boss: Inferno King (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('黑曜石橋已冷卻！前往北端核心挑戰炎魔齒輪王！','Obsidian bridge cooled! Cross to face the Inferno Gear King!'); }
       else { uiQuestTitle.textContent=L('🏆 第 3 關通關！','🏆 Stage 3 Cleared!'); uiQuestDesc.textContent=L('前往第 4 關「🌊 星辰海底神殿」！','Head to Stage 4: Sunken Temple!'); }
-    } else {
+    } else if (w === 'ocean') {
       if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌊 第 4 關：十字星辰神殿 (${doneLocks}/2 珊瑚鎖)`,`🌊 Stage 4: Sunken Temple (${doneLocks}/2 Crystals)`); uiQuestDesc.textContent=L('探索東西兩翼解開雙珊瑚鎖，召喚漂浮水母渡輪！','Unlock West & East Coral Wings to summon the Jellyfish Ferry!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🐉 深海祭壇：潮汐海龍王 (${state.boss.hp}/3)`,`🐉 Boss: Tidal Leviathan (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上發光水母渡輪北上，連破 3 層潮汐護盾！','Ride the glowing Jellyfish Ferry north and defeat the Leviathan!'); }
-      else { uiQuestTitle.textContent=L('🏆 全 4 關制霸！','🏆 All 4 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 4 大世界或挑戰 3D 星光賽跑！','Replay any of the 4 unique worlds anytime!'); }
+      else { uiQuestTitle.textContent=L('🏆 第 4 關通關！','🏆 Stage 4 Cleared!'); uiQuestDesc.textContent=L('前往第 5 關「⚖️ 星光天平天空城」！','Head to Stage 5: Balance Citadel!'); }
+    } else {
+      const b = state.balance;
+      if (!b.solved) { uiQuestTitle.textContent=L(`⚖️ 第 5 關：星光天平 (${b.current} / ${b.target})`,`⚖️ Stage 5: Balance Scale (${b.current} / ${b.target})`); uiQuestDesc.textContent=L('按 F 拾取發光砝碼放上右盤，讓天平完全平衡！','Press F on glowing weight orbs until both pans balance!'); }
+      else if (state.boss.active) { uiQuestTitle.textContent=L(`✨ 星辰聖壇：平衡星神 (${state.boss.hp}/3)`,`✨ Boss: Equilibrium Astral (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('星光彩虹橋已升起！過橋挑戰平衡星神！','Rainbow Star Bridge raised! Cross to face Equilibrium Astral!'); }
+      else { uiQuestTitle.textContent=L('🏆 全 5 關制霸！','🏆 All 5 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 5 大世界或挑戰 3D 星光賽跑！','Replay any of the 5 unique worlds anytime!'); }
     }
   }
 
@@ -938,7 +1002,7 @@
 
       if (enc.type === 'wrongReview') { saveData.wrongBank.splice(enc.target,1); saveData.gems++; sfx.unlock(); closeCombatUI(); awardBadge('wrong_slayer'); }
       else if (enc.type === 'lock') {
-        const lk = enc.target; lk.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock();
+        const lk = enc.target; lk.unlocked = true; saveData.coins += 20; saveData.daily.puzzles++; sfx.unlock(); addCameraKick(0.28);
         spawnParticles(lk.x, lk.y+1.2, lk.z, [0.3,0.95,1], 24, 6); closeCombatUI();
         if (state.worldId === 'pyramid' && lk.boostIdx !== undefined) {
           state.jumpPads[lk.boostIdx].active = true;
@@ -962,7 +1026,7 @@
           state.boss.active = false; saveData.bestiary[state.boss.zh+' / '+state.boss.en]=(saveData.bestiary[state.boss.zh+' / '+state.boss.en]||0)+1;
           saveData.coins += 75; saveData.gems += 2; sfx.victory(); addCameraKick(0.9);
           spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, [1,0.9,0.2], 45, 8); closeCombatUI();
-          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero'}[state.worldId]);
+          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero', balance:'balance_hero'}[state.worldId]);
           setTimeout(showVictoryModal, 900);
         }
       }
@@ -1164,6 +1228,39 @@
     else if (nearestAction.type==='boss') startEncounter('boss', null);
     else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
     else if (nearestAction.type==='altar') { if(nearestAction.target.id==='mem') startMemoryMiniGame(nearestAction.target); else startCatcherMiniGame(nearestAction.target); }
+    else if (nearestAction.type==='weightOrb') {
+      const orb = nearestAction.target, b = state.balance;
+      if (!b.solved) {
+        b.current += orb.val;
+        b.placed.push({ val: orb.val, color: orb.color });
+        sfx.tone(420 + Math.min(600, b.current * 18), 0.16, 'triangle', 0.14);
+        spawnParticles(orb.x, 1.0, orb.z, orb.color, 12, 4.2);
+        spawnWorldPop(orb.x, 2.2, orb.z, `+${orb.val}`, '#fde047');
+        if (b.current === b.target) {
+          b.solved = true; state.stageUnlocked = true; saveData.coins += 30; saveData.daily.puzzles++;
+          persistSave(); sfx.unlock(); addCameraKick(0.45);
+          spawnParticles(0, 3.0, -9.8, [1,0.9,0.25], 36, 7.0);
+          spawnWorldPop(0, 4.6, -9.8, L('⚖️ 天平平衡！星光彩虹橋升起 +30 🪙', '⚖️ Balanced! Star Bridge Raised +30 🪙'), '#fef08a');
+          showFairyHint(L('太棒了！過彩虹橋挑戰「平衡星神」吧！', 'Balanced! Cross the Rainbow Star Bridge to face Equilibrium Astral!'), 5.0);
+          updateHUD(); updateQuest();
+        } else if (b.current > b.target) {
+          sfx.wrong(); addCameraKick(0.28);
+          showFairyHint(L(`太重啦 (${b.current} > ${b.target})！去中央「↻ 重置」再試一次！`, `Too heavy (${b.current} > ${b.target})! Use the center Reset pad!`), 4.5);
+          updateQuest();
+        } else {
+          updateQuest();
+        }
+      }
+    }
+    else if (nearestAction.type==='weightReset') {
+      const b = state.balance;
+      if (!b.solved && b.current > 0) {
+        b.current = 0; b.placed = []; sfx.tone(310, 0.14, 'sine', 0.11, 220);
+        spawnParticles(b.resetPad.x, 0.6, b.resetPad.z, [0.5,0.9,1], 14, 3.8);
+        spawnWorldPop(b.resetPad.x, 1.8, b.resetPad.z, L('↻ 已清空秤盤', '↻ Pan Cleared'), '#7dd3fc');
+        updateQuest();
+      }
+    }
   }
 
   // =========================================================================
@@ -1229,7 +1326,7 @@
         state.jumpPads.forEach(pad => {
           if (pad.active && Math.hypot(p.x-pad.x, p.z-pad.z)<1.6 && Math.abs(p.y-pad.y)<0.9 && p.vy <= 2.0) {
             p.vy = pad.vy; p.vz = pad.vz; p.grounded = false; p.targetPos = null;
-            sfx.boost(); spawnParticles(pad.x, pad.y+0.5, pad.z, [1,0.9,0.2], 18, 5.5);
+            sfx.boost(); addCameraKick(0.18); spawnParticles(pad.x, pad.y+0.5, pad.z, [1,0.9,0.2], 18, 5.5);
             spawnWorldPop(pad.x, pad.y+1.8, pad.z, L('🌪️ 一飛沖天！','🌪️ Wind Boost!'), '#fef08a');
           }
         });
@@ -1267,8 +1364,14 @@
     if (state.worldId==='sky' && !state.stageUnlocked && state.started) {
       state.pads.forEach(pad => {
         const onPad=Math.hypot(p.x-pad.x,p.z-pad.z)<1.35&&Math.abs(p.y)<0.5; pad.active=onPad;
-        if(onPad&&!pad.triggered){pad.hold+=dt;if(pad.hold>=0.5){pad.triggered=true;if(pad.val===state.bridgePuzzle.ans){state.stageUnlocked=true;saveData.coins+=25;saveData.daily.puzzles++;persistSave();sfx.unlock();spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6);spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Bridge Built! +25 🪙'),'#fef08a');updateHUD();updateQuest();}else{sfx.wrong();showFairyHint(state.bridgePuzzle.hint,5);setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);}}} else if(!onPad) pad.hold=0;
+        if(onPad&&!pad.triggered){pad.hold+=dt;if(pad.hold>=0.5){pad.triggered=true;if(pad.val===state.bridgePuzzle.ans){state.stageUnlocked=true;saveData.coins+=25;saveData.daily.puzzles++;persistSave();sfx.unlock();addCameraKick(0.28);spawnParticles(pad.x,0.5,pad.z,[1,0.88,0.2],24,6);spawnWorldPop(0,2.8,-10.5,L('🌉 魔法橋拼合！ +25 🪙','🌉 Bridge Built! +25 🪙'),'#fef08a');updateHUD();updateQuest();}else{sfx.wrong();addCameraKick(0.22);showFairyHint(state.bridgePuzzle.hint,5);setTimeout(()=>{pad.triggered=false;pad.hold=0;},1400);}}} else if(!onPad) pad.hold=0;
       });
+    }
+    if (state.worldId==='balance') {
+      const b = state.balance;
+      const diff = (b.target - b.current) / Math.max(1, b.target);
+      const targetTilt = Math.max(-0.34, Math.min(0.34, diff * 0.42));
+      b.tilt += (targetTilt - b.tilt) * Math.min(1, 5.5 * dt);
     }
     if (state.stageUnlocked && state.bridgeAnim<1) state.bridgeAnim=Math.min(1,state.bridgeAnim+dt*0.65);
 
@@ -1279,7 +1382,15 @@
 
     nearestAction = null;
     if (canMove && !state.sprint.active) {
-      for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
+      if (state.worldId==='balance' && !state.balance.solved) {
+        for (const orb of state.balance.orbs) {
+          if (Math.hypot(p.x-orb.x, p.z-orb.z) < 2.2) { nearestAction={type:'weightOrb',target:orb,label:L(`⚖️ 按 F 放上砝碼 +${orb.val}`,`⚖️ Press F: Add +${orb.val}`)}; break; }
+        }
+        if (!nearestAction && state.balance.current>0 && Math.hypot(p.x-state.balance.resetPad.x, p.z-state.balance.resetPad.z)<2.2) {
+          nearestAction={type:'weightReset',target:null,label:L('↻ 按 F 清空右秤盤','↻ Press F: Reset Pan')};
+        }
+      }
+      if(!nearestAction) for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
       if(!nearestAction) for(const m of state.monsters){if(m.alive&&Math.hypot(p.x-m.x,p.z-m.z)<5.2&&Math.abs(p.y-m.y)<1.6){nearestAction={type:'monster',target:m,label:L(`🪄 按 F 鎖定「${m.zh}」！`,`🪄 Press F: ${m.en}`)};break;}}
       if(!nearestAction&&Math.hypot(p.x-state.sprint.ringX,p.z-state.sprint.ringZ)<2.6) nearestAction={type:'sprint',target:null,label:L('⭐ 按 F 開始「3D 追逐星光賽跑」！','⭐ Press F: 3D Starlight Sprint!')};
       if(!nearestAction) for(const a of state.altars){if(!a.done&&Math.hypot(p.x-a.x,p.z-a.z)<2.8){nearestAction={type:'altar',target:a,label:L(`🎮 按 F 遊玩「${a.zh}」！`,`🎮 Press F: ${a.en}`)};break;}}
@@ -1377,8 +1488,8 @@
     resize(); const w = state.worldId;
     gl.enable(gl.DEPTH_TEST); gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
 
-    const bg = w==='sky' ? [0.36,0.74,0.98] : (w==='pyramid' ? [0.95,0.68,0.36] : (w==='lava' ? [0.18,0.06,0.10] : [0.06,0.25,0.44]));
-    const fog = w==='sky' ? [0.55,0.84,0.99] : (w==='pyramid' ? [0.96,0.74,0.44] : (w==='lava' ? [0.24,0.08,0.10] : [0.06,0.28,0.48]));
+    const bg = w==='sky' ? [0.36,0.74,0.98] : (w==='pyramid' ? [0.95,0.68,0.36] : (w==='lava' ? [0.18,0.06,0.10] : (w==='ocean' ? [0.06,0.25,0.44] : [0.13,0.11,0.30])));
+    const fog = w==='sky' ? [0.55,0.84,0.99] : (w==='pyramid' ? [0.96,0.74,0.44] : (w==='lava' ? [0.24,0.08,0.10] : (w==='ocean' ? [0.06,0.28,0.48] : [0.17,0.14,0.38])));
     gl.clearColor(bg[0], bg[1], bg[2], 1.0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
 
     const aspect = canvas.width / Math.max(1, canvas.height);
@@ -1396,10 +1507,12 @@
       drawPart(null,GEO.cyl,[-6.5,0.7,3.5],[0,0,0],[6.2,1.4,6.2],[0.34,0.80,0.34]);
       drawPart(null,GEO.cyl,[0,-0.55,-31],[0,0,0],[21.2,1.1,21.2],[0.32,0.74,0.38]);
       drawPart(null,GEO.islandCone,[0,-4.5,-31],[0,0,0],[10.4,7.0,10.4],[0.44,0.42,0.44]);
-      // Archway & 3 Stepping Pads
+      // Archway & 3 Stepping Pads + Glowing Rune Beacon
       drawPart(null,GEO.box,[-2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],[0.66,0.65,0.60]);
       drawPart(null,GEO.box,[ 2.8,2.3,-10.5],[0,0,0],[1.2,4.6,1.2],[0.66,0.65,0.60]);
       drawPart(null,GEO.box,[ 0.0,4.7,-10.5],[0,0,0],[7.2,1.1,1.4],[0.68,0.67,0.62]);
+      const archCol = state.stageUnlocked ? [0.30,0.98,0.58] : [1.0,0.84,0.28];
+      drawPart(null,GEO.octa,[0,6.1+Math.sin(state.time*3)*0.18,-10.5],[0,state.time*2.2,0],[0.72,0.95,0.72],archCol,[archCol[0]*0.55,archCol[1]*0.55,archCol[2]*0.55]);
       state.pads.forEach(pad=>{const c=state.stageUnlocked?[0.4,0.95,0.55]:(pad.active?[1,0.92,0.3]:[0.82,0.78,0.68]);drawPart(null,GEO.cyl,[pad.x,0.12,pad.z],[0,0,0],[2.4,0.24,2.4],c,[0.25,0.2,0.04]);});
       for(let i=0;i<5;i++){const tz=-11.8-i*2.15,t=Math.max(0,Math.min(1,state.bridgeAnim*1.45-i*0.12)),e=1-Math.pow(1-t,3),sx=(i%2===0?-1:1)*(3.5+i*0.7),sy=-2.4+Math.sin(state.time*2.2+i)*0.3;drawPart(null,GEO.box,[sx*(1-e),sy*(1-e)-0.22*e,tz],[0,0,(1-e)*0.5],[4.6,0.44,1.85],[0.76,0.75,0.70],[0.15,0.2,0.25]);}
       SKY_TREES.forEach(tr=>{drawShadow(tr.x,tr.y,tr.z,1.3*tr.s);drawPart(null,GEO.cyl,[tr.x,tr.y+tr.s,tr.z],[0,0,0],[0.5*tr.s,2*tr.s,0.5*tr.s],[0.48,0.3,0.16]);drawPart(null,GEO.sphere,[tr.x,tr.y+2.6*tr.s,tr.z],[0,0,0],[2.4*tr.s,2*tr.s,2.4*tr.s],[0.22,0.72,0.28]);});
@@ -1420,12 +1533,16 @@
       // 3-Tier Stepped Golden Pyramid!
       drawPart(null,GEO.box,[0,0.9,-9.5],[0,0,0],[16.4,1.8,14.0],[0.88,0.68,0.32]); // Tier 2 (y=1.8)
       drawPart(null,GEO.box,[0,2.7,-10.5],[0,0,0],[9.2,1.8,8.2],[0.95,0.78,0.34]);  // Summit Tier 3 (y=3.6)
-      // Wind Jump Boost Pads
+      // Wind Jump Boost Pads + Pulsing Guide Rings
       state.jumpPads.forEach(pad => {
         const c = pad.active ? [0.3,0.98,0.88] : [0.55,0.48,0.38];
         const em = pad.active ? [0.25,0.75,0.85] : [0.05,0.05,0.05];
         drawPart(null,GEO.cyl,[pad.x,pad.y,pad.z],[0,0,0],[2.8,0.22,2.8],c,em);
-        if (pad.active) drawPart(null,GEO.cyl,[pad.x,pad.y+1.1+Math.sin(state.time*6)*0.25,pad.z],[0,state.time*4,0],[1.8,1.8,1.8],[0.6,0.98,1],[0.3,0.7,0.9],0.28);
+        if (pad.active) {
+          const pulse = 1 + Math.sin(state.time*5)*0.16;
+          drawPart(null,GEO.cyl,[pad.x,pad.y+0.12,pad.z],[0,0,0],[3.2*pulse,0.06,3.2*pulse],[0.45,1,0.92],[0.25,0.75,0.8],0.35);
+          drawPart(null,GEO.cyl,[pad.x,pad.y+1.1+Math.sin(state.time*6)*0.25,pad.z],[0,state.time*4,0],[1.8,1.8,1.8],[0.6,0.98,1],[0.3,0.7,0.9],0.28);
+        }
       });
     }
     // ================= STAGE 3: LAVA GEAR FORTRESS =================
@@ -1439,11 +1556,12 @@
       drawPart(null,GEO.cyl,[-11.5,-0.5,-21.5],[0,0,0],[13.0,1.0,13.0],[0.26,0.24,0.30]);
       drawPart(null,GEO.cyl,[ 11.5,-0.5,-21.5],[0,0,0],[13.0,1.0,13.0],[0.26,0.24,0.30]);
       drawPart(null,GEO.cyl,[0,0.05,-28.5],[0,0,0],[12.4,1.1,12.4],[0.34,0.22,0.28],[0.15,0.04,0.02]);
-      // 2 Giant Rotating Stone Gears!
+      // 2 Giant Rotating Stone Gears + Pulsing Magma Hub!
       state.gears.forEach(g => {
+        const pScale = 1 + Math.sin(state.time*4 + g.cx)*0.08;
         Mat4.fromTRS(entityMat, [g.cx, -0.1, g.cz], [0, g.ang, 0], [1,1,1]);
         drawPart(entityMat,GEO.cyl,[0,0,0],[0,0,0],[g.r*2,0.45,g.r*2],[0.48,0.44,0.42]);
-        drawPart(entityMat,GEO.cyl,[0,0.25,0],[0,0,0],[1.8,0.3,1.8],[0.98,0.52,0.12],[0.6,0.25,0.04]);
+        drawPart(entityMat,GEO.cyl,[0,0.25,0],[0,0,0],[1.8*pScale,0.32,1.8*pScale],[0.98,0.56,0.12],[0.7,0.3,0.04]);
         for(let t=0;t<8;t++){const a=(t/8)*Math.PI*2; drawPart(entityMat,GEO.box,[Math.cos(a)*g.r,0,Math.sin(a)*g.r],[0,-a,0],[1.2,0.42,1.1],[0.55,0.48,0.42]);}
       });
       // Unlocked Cooled Obsidian Bridges to North Boss Core
@@ -1455,12 +1573,15 @@
       state.ambientMotes.forEach(b=>drawPart(null,GEO.octa,[b.x,b.y,b.z],[state.time*4,0,0],[b.r,b.r,b.r],[1,0.55,0.12],[0.9,0.35,0.05]));
     }
     // ================= STAGE 4: CROSS-SHAPED ATLANTIS SUNKEN TEMPLE =================
-    else {
+    else if (w === 'ocean') {
       drawPart(null,GEO.cyl,[0,-0.55,1.0],[0,0,0],[15.2,1.1,15.2],[0.72,0.82,0.78]);
       drawPart(null,GEO.box,[0,-0.55,8.6],[0,0,0],[6.8,1.1,5.6],[0.68,0.80,0.78]);
-      // West Pink Coral Wing & East Cyan Coral Wing (Raised y=1.2)
+      // West Pink Coral Wing & East Cyan Coral Wing (Raised y=1.2) + Guiding Glow Rings
       drawPart(null,GEO.box,[-10.8,0.6,-1.0],[0,0,0],[9.4,1.2,6.4],[0.88,0.48,0.64]);
       drawPart(null,GEO.box,[ 10.8,0.6,-1.0],[0,0,0],[9.4,1.2,6.4],[0.24,0.80,0.78]);
+      const ringPulse = 1 + Math.sin(state.time*3.2)*0.12;
+      drawPart(null,GEO.cyl,[-12.0,1.24,-1.0],[0,0,0],[2.8*ringPulse,0.06,2.8*ringPulse],[1.0,0.55,0.75],[0.6,0.2,0.4],0.42);
+      drawPart(null,GEO.cyl,[ 12.0,1.24,-1.0],[0,0,0],[2.8*ringPulse,0.06,2.8*ringPulse],[0.35,0.95,1.0],[0.15,0.55,0.65],0.42);
       // North Sanctuary
       drawPart(null,GEO.cyl,[0,-0.55,-30.5],[0,0,0],[18.0,1.1,18.0],[0.66,0.78,0.82]);
       // Moving Jellyfish Ferry & Causeway
@@ -1472,6 +1593,60 @@
       }
       state.ambientMotes.forEach(b=>drawPart(null,GEO.sphere,[b.x+Math.sin(state.time*2+b.z)*0.4,b.y,b.z],[0,0,0],[b.r,b.r,b.r],[0.55,0.95,1],[0.3,0.7,0.9],0.55));
     }
+    // ================= STAGE 5: STARLIGHT BALANCE CITADEL =================
+    else {
+      const b = state.balance;
+      // South Observatory Plaza & North Citadel
+      drawPart(null,GEO.cyl,[0,-0.55,1.5],[0,0,0],[21.2,1.1,21.2],[0.32,0.30,0.56]);
+      drawPart(null,GEO.islandCone,[0,-4.6,1.5],[0,0,0],[10.4,7.0,10.4],[0.20,0.18,0.38]);
+      drawPart(null,GEO.cyl,[0,-0.55,-30.5],[0,0,0],[19.2,1.1,19.2],[0.36,0.30,0.58]);
+      drawPart(null,GEO.islandCone,[0,-4.5,-30.5],[0,0,0],[9.6,6.8,9.6],[0.22,0.18,0.40]);
+      // Giant Observatory Golden Pillars
+      [[-8.2,-1.5],[8.2,-1.5],[-7.5,-26.0],[7.5,-26.0]].forEach(([px,pz])=>{
+        drawPart(null,GEO.cyl,[px,2.2,pz],[0,0,0],[0.9,4.4,0.9],[0.58,0.52,0.72]);
+        drawPart(null,GEO.octa,[px,5.0+Math.sin(state.time*2.6+px)*0.2,pz],[0,state.time*1.8,0],[0.65,0.85,0.65],[0.98,0.86,0.32],[0.55,0.42,0.08]);
+      });
+
+      // GIANT 3D BALANCE SCALE at (0, 0, -9.8)
+      drawPart(null,GEO.cyl,[0,0.3,-9.8],[0,0,0],[2.8,0.6,2.8],[0.55,0.48,0.70]);
+      drawPart(null,GEO.taper,[0,2.2,-9.8],[0,0,0],[1.4,3.4,1.4],[0.88,0.72,0.28],[0.22,0.16,0.03]);
+      Mat4.fromTRS(entityMat,[0,3.85,-9.8],[0,0,b.tilt],[1,1,1]);
+      drawPart(entityMat,GEO.box,[0,0,0],[0,0,0],[10.4,0.42,0.62],[0.95,0.80,0.28],[0.3,0.22,0.04]);
+      drawPart(entityMat,GEO.sphere,[0,0,0],[0,0,0],[0.95,0.95,0.95],b.solved?[0.35,0.98,0.65]:[1,0.9,0.3],[0.3,0.4,0.1]);
+      // Left Target Pan (Golden) & Stacked Crystal
+      const lx = -Math.cos(b.tilt)*4.8, ly = 3.85 - Math.sin(b.tilt)*4.8;
+      drawPart(null,GEO.cyl,[lx,ly-1.15,-9.8],[0,0,0],[0.14,2.2,0.14],[0.95,0.84,0.42]);
+      drawPart(null,GEO.cyl,[lx,ly-2.1,-9.8],[0,0,0],[2.8,0.22,2.8],[0.96,0.78,0.22],[0.28,0.2,0.04]);
+      drawPart(null,GEO.octa,[lx,ly-1.3,-9.8],[0,state.time*2,0],[1.05,1.25,1.05],[1,0.88,0.28],[0.55,0.4,0.05]);
+      // Right Player Pan (Cyan) & Dynamically Stacked Weight Orbs
+      const rx = Math.cos(b.tilt)*4.8, ry = 3.85 + Math.sin(b.tilt)*4.8;
+      drawPart(null,GEO.cyl,[rx,ry-1.15,-9.8],[0,0,0],[0.14,2.2,0.14],[0.55,0.92,1.0]);
+      drawPart(null,GEO.cyl,[rx,ry-2.1,-9.8],[0,0,0],[2.8,0.22,2.8],b.solved?[0.35,0.98,0.65]:[0.25,0.88,1.0],[0.12,0.35,0.5]);
+      b.placed.slice(0, 6).forEach((pl, idx) => {
+        const ox = rx + (idx % 2 === 0 ? -0.45 : 0.45) * (b.placed.length > 1 ? 1 : 0);
+        const oy = ry - 1.65 + Math.floor(idx / 2) * 0.65;
+        drawPart(null,GEO.sphere,[ox,oy,-9.8],[0,0,0],[0.62,0.62,0.62],pl.color,[pl.color[0]*0.4,pl.color[1]*0.4,pl.color[2]*0.4]);
+      });
+
+      // 3 Glowing Weight Pedestals + Center Reset Pedestal
+      b.orbs.forEach(orb => {
+        drawPart(null,GEO.cyl,[orb.x,0.25,orb.z],[0,0,0],[2.0,0.5,2.0],[0.42,0.40,0.66]);
+        drawPart(null,GEO.sphere,[orb.x,1.15+Math.sin(state.time*3.2+orb.x)*0.15,orb.z],[0,0,0],[0.95,0.95,0.95],orb.color,[orb.color[0]*0.5,orb.color[1]*0.5,orb.color[2]*0.5]);
+      });
+      if (!b.solved) {
+        drawPart(null,GEO.cyl,[b.resetPad.x,0.12,b.resetPad.z],[0,0,0],[2.0,0.24,2.0],b.current>0?[0.98,0.42,0.48]:[0.45,0.48,0.62],[0.25,0.08,0.1]);
+      }
+
+      // Rainbow Star Bridge to North Citadel when balanced!
+      const rbColors = [[1,0.45,0.65],[1,0.72,0.25],[1,0.95,0.3],[0.35,0.96,0.65],[0.35,0.85,1],[0.72,0.5,1]];
+      for(let i=0;i<6;i++){
+        const tz=-10.2-i*2.15, t=Math.max(0,Math.min(1,state.bridgeAnim*1.45-i*0.1)), e=1-Math.pow(1-t,3);
+        const col=rbColors[i];
+        drawPart(null,GEO.box,[0,-2.6*(1-e)-0.22*e,tz],[0,0,0],[4.6,0.42,1.9],col,[col[0]*0.45,col[1]*0.45,col[2]*0.45],0.92);
+      }
+      // Twinkling night sky stars
+      state.ambientMotes.forEach(s=>drawPart(null,GEO.octa,[s.x,s.y,s.z],[state.time*2.5,state.time*1.8,0],[s.r*0.8,s.r*0.8,s.r*0.8],[1,0.96,0.68],[0.8,0.72,0.3]));
+    }
 
     // --- COMMON STAGE ELEMENTS (Locks, Sprint Ring, Boss, Altars, Chests, Monsters, Mage) ---
     state.locks.forEach((lk, i) => {
@@ -1482,8 +1657,8 @@
 
     // Boss Shrine & Visual
     const bx=state.boss.x, by=state.boss.y, bz=state.boss.z;
-    drawPart(null,GEO.taper,[bx,by+1.6,bz],[0,0,0],[3.2,3.2,3.2],w==='pyramid'?[0.95,0.78,0.22]:(w==='lava'?[0.35,0.18,0.22]:[0.62,0.68,0.72]));
-    const bCol = !state.boss.active ? [0.35,0.96,1.0] : (w==='pyramid'?[1,0.82,0.2]:(w==='lava'?[1,0.32,0.1]:[0.55,0.25,0.85]));
+    drawPart(null,GEO.taper,[bx,by+1.6,bz],[0,0,0],[3.2,3.2,3.2],w==='pyramid'?[0.95,0.78,0.22]:(w==='lava'?[0.35,0.18,0.22]:(w==='balance'?[0.88,0.72,0.28]:[0.62,0.68,0.72])));
+    const bCol = !state.boss.active ? [0.35,0.96,1.0] : (w==='pyramid'?[1,0.82,0.2]:(w==='lava'?[1,0.32,0.1]:(w==='balance'?[0.92,0.68,1.0]:[0.55,0.25,0.85])));
     drawPart(null,GEO.octa,[bx,by+4.6+Math.sin(state.time*2.5)*0.25,bz],[0,state.time*1.5,0],[2.1,2.8,2.1],bCol,[bCol[0]*0.5,bCol[1]*0.5,bCol[2]*0.5]);
 
     // 3D Starlight Sprint Ring + Active Stars
@@ -1510,6 +1685,12 @@
     if (state.worldId === 'sky') {
       syncLabel('gate','gate-eq',state.bridgePuzzle?`🚪 ${state.bridgePuzzle.text}`:'',0,4.6,-10.5,!state.stageUnlocked);
       state.pads.forEach((pad,i)=>{const pct=Math.min(100,Math.round((pad.hold/0.5)*100));syncLabel('pad_'+i,'pad-tag'+(pad.active?' active':''),`${pad.val}${pad.active&&!state.stageUnlocked?`<span class="pad-progress" style="width:${pct}%"></span>`:''}`,pad.x,0.9,pad.z,!state.stageUnlocked);});
+    }
+    if (state.worldId === 'balance') {
+      const b = state.balance;
+      syncLabel('bal_sum','gate-eq',b.solved?L('⚖️ 已平衡！彩虹橋升起','⚖️ Balanced!'):`⚖️ ${L('左','L')} ${b.target} ｜ ${L('右','R')} ${b.current}`,0,5.2,-9.8,true);
+      b.orbs.forEach(orb => syncLabel(orb.id,'pad-tag',`+${orb.val}`,orb.x,2.35,orb.z,!b.solved));
+      syncLabel('bal_reset','boost-tag',L('↻ 清空','↻ Reset'),b.resetPad.x,1.0,b.resetPad.z,!b.solved && b.current>0);
     }
     state.locks.forEach(lk => syncLabel(lk.id,'lock-tag',(lk.unlocked?'✅ ':'🔮 ')+(isEN()?lk.en:lk.zh),lk.x,lk.y+4.1,lk.z,Math.hypot(state.player.x-lk.x,state.player.z-lk.z)<22));
     state.jumpPads.forEach((jp,i) => syncLabel('jp_'+i,'boost-tag',jp.active?(isEN()?jp.labelEn:jp.labelZh):L('🔒 先解開方尖碑','🔒 Unlock Obelisk'),jp.x,jp.y+1.2,jp.z,Math.hypot(state.player.x-jp.x,state.player.z-jp.z)<18));

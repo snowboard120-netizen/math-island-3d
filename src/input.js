@@ -51,5 +51,38 @@
     else if (nearestAction.type==='boss') startEncounter('boss', null);
     else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
     else if (nearestAction.type==='altar') { if(nearestAction.target.id==='mem') startMemoryMiniGame(nearestAction.target); else startCatcherMiniGame(nearestAction.target); }
+    else if (nearestAction.type==='weightOrb') {
+      const orb = nearestAction.target, b = state.balance;
+      if (!b.solved) {
+        b.current += orb.val;
+        b.placed.push({ val: orb.val, color: orb.color });
+        sfx.tone(420 + Math.min(600, b.current * 18), 0.16, 'triangle', 0.14);
+        spawnParticles(orb.x, 1.0, orb.z, orb.color, 12, 4.2);
+        spawnWorldPop(orb.x, 2.2, orb.z, `+${orb.val}`, '#fde047');
+        if (b.current === b.target) {
+          b.solved = true; state.stageUnlocked = true; saveData.coins += 30; saveData.daily.puzzles++;
+          persistSave(); sfx.unlock(); addCameraKick(0.45);
+          spawnParticles(0, 3.0, -9.8, [1,0.9,0.25], 36, 7.0);
+          spawnWorldPop(0, 4.6, -9.8, L('⚖️ 天平平衡！星光彩虹橋升起 +30 🪙', '⚖️ Balanced! Star Bridge Raised +30 🪙'), '#fef08a');
+          showFairyHint(L('太棒了！過彩虹橋挑戰「平衡星神」吧！', 'Balanced! Cross the Rainbow Star Bridge to face Equilibrium Astral!'), 5.0);
+          updateHUD(); updateQuest();
+        } else if (b.current > b.target) {
+          sfx.wrong(); addCameraKick(0.28);
+          showFairyHint(L(`太重啦 (${b.current} > ${b.target})！去中央「↻ 重置」再試一次！`, `Too heavy (${b.current} > ${b.target})! Use the center Reset pad!`), 4.5);
+          updateQuest();
+        } else {
+          updateQuest();
+        }
+      }
+    }
+    else if (nearestAction.type==='weightReset') {
+      const b = state.balance;
+      if (!b.solved && b.current > 0) {
+        b.current = 0; b.placed = []; sfx.tone(310, 0.14, 'sine', 0.11, 220);
+        spawnParticles(b.resetPad.x, 0.6, b.resetPad.z, [0.5,0.9,1], 14, 3.8);
+        spawnWorldPop(b.resetPad.x, 1.8, b.resetPad.z, L('↻ 已清空秤盤', '↻ Pan Cleared'), '#7dd3fc');
+        updateQuest();
+      }
+    }
   }
 

@@ -3,7 +3,7 @@
   // =========================================================================
   const state = {
     started: false, victory: false,
-    worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean'
+    worldId: saveData.worldId || 'sky', // 'sky' | 'pyramid' | 'lava' | 'ocean' | 'balance'
     hearts: 3, maxHearts: 3, time: 0, timeScale: 1.0,
     camYaw: 0, camPitch: 0.44, camDist: 12.2, camPos: [0,6,12], hintTimer: 0,
     shake: 0, shakeSeed: 1337, kickOffset: [0,0],
@@ -26,6 +26,8 @@
     ],
     // Stage 4: Moving Jellyfish Ferry
     jellyPlat: { x:0, y:0, z:-15.5, prevX:0, prevZ:-15.5 },
+    // Stage 5: 3D Balance Scale Puzzle
+    balance: { target: 15, current: 0, tilt: 0, solved: false, placed: [], orbs: [], resetPad: { x:0, z:-2.0 } },
 
     sprint: { active:false, timer:0, collected:0, total:8, stars:[], ringX:0, ringZ:8.2 },
     boss: { active:true, zh:'', en:'', x:0, y:0, z:-37, hp:3, maxHp:3, eq:null, introShown:false },
@@ -58,6 +60,7 @@
     document.getElementById('controls-help').innerHTML = L('<b>點擊地面</b> 移動　<b>WASD</b> 跑步　<b>空白鍵</b> 跳躍　<b>F</b> 互動　<b>拖曳</b> 轉視角','<b>Click Ground</b> Walk　<b>WASD</b> Move　<b>Space</b> Jump　<b>F</b> Interact　<b>Drag</b> Camera');
 
     if (!state.stageUnlocked && state.worldId === 'sky') setupBridgePuzzle();
+    if (!state.stageUnlocked && state.worldId === 'balance') setupBalancePuzzle();
     state.locks.forEach(l => { if(!l.unlocked) l.eq = mathGen.generate('combat',4); });
     state.monsters.forEach(m => { if(m.alive) m.eq = mathGen.generate('combat',4); });
     state.boss.eq = mathGen.generate('combat',4);
@@ -143,7 +146,7 @@
         { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'看！左右兩邊有「旋轉巨型石齒輪」！跳上齒輪前往東西兩島打開冷卻閥門，就能直通炎魔核心！', en:'Ride the spinning Stone Gears to both side islands, open the Cooling Valves, and face the Inferno King!' }
       ]);
     }
-    else {
+    else if (worldId === 'ocean') {
       // STAGE 4: STARLIGHT SUNKEN TEMPLE (Cross-Shaped Atlantis Plaza + Twin Coral Locks + Moving Jellyfish Ferry!)
       Object.assign(state.player, { x:0,y:0,z:6,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6,targetPos:null });
       state.sprint.ringX = 0; state.sprint.ringZ = 9.2;
@@ -164,12 +167,59 @@
         { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'先探索東西兩側的珊瑚長翼解開雙水晶鎖，就能召喚「漂浮水母渡輪」渡海挑戰海龍王！', en:'Unlock both West & East Coral Wings to summon the Jellyfish Ferry across the trench!' }
       ]);
     }
+    else {
+      // STAGE 5: STARLIGHT BALANCE CITADEL (Giant 3D Tilt Scale + Weight Orb Pedestals + Rainbow Star Bridge!)
+      Object.assign(state.player, { x:0,y:0,z:6.5,vx:0,vy:0,vz:0,yaw:Math.PI,grounded:true,safeX:0,safeY:0,safeZ:6.5,targetPos:null });
+      setupBalancePuzzle();
+      state.sprint.ringX = 0; state.sprint.ringZ = 9.8;
+      state.boss = { active:true, zh:'平衡星神', en:'Equilibrium Astral', x:0, y:0.65, z:-34.0, hp:3, maxHp:3, eq:mathGen.generate('combat',4), introShown:false };
+      state.monsters = [
+        { id:'b1', zh:'星象石像', en:'Star Golem', kind:'golem', x:-6.8, y:0, z:-28.0, homeX:-6.8, homeZ:-28.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:0 },
+        { id:'b2', zh:'稜鏡蝙蝠', en:'Prism Bat', kind:'imp', x:6.8, y:0, z:-28.0, homeX:6.8, homeZ:-28.0, alive:true, defeatedAnim:0, knockVx:0, knockVz:0, eq:mathGen.generate('combat',4), bobPhase:2.1 }
+      ];
+      state.chests = [{id:'bc1',x:-8.6,y:0,z:4.8,opened:false,openAnim:0},{id:'bc2',x:8.6,y:0,z:-32.0,opened:false,openAnim:0}];
+      state.altars = [{id:'mem',x:8.0,z:4.8,zh:'⚖️ 星秤記憶試煉',en:'⚖️ Astral Memory Trial',done:false}];
+      if (showStory) playDialogue([
+        { avatar:'⚖️', nameZh:'星光小精靈', nameEn:'Starlight Fairy', zh:'歡迎來到全新第 5 關「星光天平天空城」！前方有一座巨大的 3D 魔法天平！', en:'Welcome to Stage 5: Balance Citadel! A giant 3D magic balance scale awaits!' },
+        { avatar:'🧙', nameZh:'見習魔法使', nameEn:'Apprentice Mage', zh:'按 F 收集發光砝碼放上右邊秤盤，讓左右重量完全相等，就能升起「星光彩虹橋」挑戰平衡星神！', en:'Press F on the glowing weight orbs to balance both pans and raise the Rainbow Star Bridge!' }
+      ]);
+    }
     applyLanguageUI();
   }
 
   function setupBridgePuzzle() {
     state.bridgePuzzle = mathGen.generate('puzzle', 3);
     state.pads.forEach((p, i) => { p.val = state.bridgePuzzle.choices[i]; p.active = false; p.hold = 0; p.triggered = false; });
+  }
+
+  function setupBalancePuzzle() {
+    const sets = {
+      2: [2, 3, 5],
+      3: [2, 5, 7],
+      4: [3, 6, 8],
+      5: [4, 7, 11],
+      6: [5, 9, 13]
+    };
+    const weights = sets[mathGen.grade] || sets[3];
+    // Pick a guaranteed-solvable target sum from 2 to 4 orbs
+    const nA = randInt(1, 2), nB = randInt(1, 2), nC = randInt(0, 1);
+    const target = nA * weights[0] + nB * weights[1] + nC * weights[2];
+    const colors = [[1.0,0.45,0.65], [0.35,0.92,1.0], [1.0,0.85,0.22]];
+    state.balance = {
+      target,
+      current: 0,
+      tilt: 0.28,
+      solved: false,
+      placed: [],
+      resetPad: { x: 0, z: 1.4 },
+      orbs: weights.map((val, i) => ({
+        id: 'worb_' + i,
+        val,
+        x: [-5.2, 0.0, 5.2][i],
+        z: [-3.2, -4.6, -3.2][i],
+        color: colors[i]
+      }))
+    };
   }
 
   function startStarlightSprint() {
