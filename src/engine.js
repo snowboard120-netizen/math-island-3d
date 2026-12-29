@@ -16,13 +16,78 @@
   const canvas = document.getElementById('gl'), gl = canvas.getContext('webgl', { antialias: true, alpha: false });
   if (!gl) { alert('WebGL is not supported.'); return; }
   const VS = `attribute vec3 aPos; attribute vec3 aNorm; uniform mat4 uProj, uView, uModel; varying vec3 vNorm, vWP; void main(){ vec4 wp=uModel*vec4(aPos,1.0); vWP=wp.xyz; vNorm=normalize(mat3(uModel)*aNorm); gl_Position=uProj*uView*wp; }`;
-  const FS = `precision mediump float; varying vec3 vNorm, vWP; uniform vec3 uColor, uEmissive, uCamPos, uSunDir, uFogColor; uniform float uAlpha; void main(){ vec3 N=normalize(vNorm),L=normalize(uSunDir),V=normalize(uCamPos-vWP); float ndl=dot(N,L),toon=ndl>0.45?1.02:(ndl>0.05?0.76:0.44); vec3 hemi=mix(vec3(0.28,0.36,0.52),vec3(0.96,0.99,1.0),N.y*0.5+0.5); float rim=pow(1.0-max(dot(N,V),0.0),3.0)*0.30; vec3 col=uColor*(toon*0.82+hemi*0.25)+vec3(0.95,0.96,0.88)*rim+uEmissive; float fog=clamp((length(uCamPos-vWP)-54.0)/85.0,0.0,0.78); gl_FragColor=vec4(mix(col,uFogColor,fog),uAlpha); }`;
+  const FS = `precision mediump float; varying vec3 vNorm, vWP; uniform vec3 uColor, uEmissive, uCamPos, uSunDir, uFogColor, uHemiLow, uHemiHigh, uRimColor; uniform float uAlpha, uRimStrength, uFogStart, uFogEnd, uTime; void main(){ vec3 N=normalize(vNorm),L=normalize(uSunDir),V=normalize(uCamPos-vWP); float ndl=dot(N,L),toon=ndl>0.45?1.02:(ndl>0.05?0.76:0.44); vec3 hemi=mix(uHemiLow,uHemiHigh,N.y*0.5+0.5); float rim=pow(1.0-max(dot(N,V),0.0),3.0)*uRimStrength; vec3 col=uColor*(toon*0.82+hemi*0.26)+uRimColor*rim+uEmissive; float fog=clamp((length(uCamPos-vWP)-uFogStart)/max(1.0,uFogEnd-uFogStart),0.0,0.80); gl_FragColor=vec4(mix(col,uFogColor,fog),uAlpha); }`;
   function sh(t,s){const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o;}
   const prog = gl.createProgram(); gl.attachShader(prog,sh(gl.VERTEX_SHADER,VS)); gl.attachShader(prog,sh(gl.FRAGMENT_SHADER,FS)); gl.linkProgram(prog); gl.useProgram(prog);
-  const LOC = { aPos:gl.getAttribLocation(prog,'aPos'),aNorm:gl.getAttribLocation(prog,'aNorm'),uProj:gl.getUniformLocation(prog,'uProj'),uView:gl.getUniformLocation(prog,'uView'),uModel:gl.getUniformLocation(prog,'uModel'),uColor:gl.getUniformLocation(prog,'uColor'),uEmissive:gl.getUniformLocation(prog,'uEmissive'),uAlpha:gl.getUniformLocation(prog,'uAlpha'),uCamPos:gl.getUniformLocation(prog,'uCamPos'),uSunDir:gl.getUniformLocation(prog,'uSunDir'),uFogColor:gl.getUniformLocation(prog,'uFogColor') };
+  const LOC = {
+    aPos:gl.getAttribLocation(prog,'aPos'),
+    aNorm:gl.getAttribLocation(prog,'aNorm'),
+    uProj:gl.getUniformLocation(prog,'uProj'),
+    uView:gl.getUniformLocation(prog,'uView'),
+    uModel:gl.getUniformLocation(prog,'uModel'),
+    uColor:gl.getUniformLocation(prog,'uColor'),
+    uEmissive:gl.getUniformLocation(prog,'uEmissive'),
+    uAlpha:gl.getUniformLocation(prog,'uAlpha'),
+    uCamPos:gl.getUniformLocation(prog,'uCamPos'),
+    uSunDir:gl.getUniformLocation(prog,'uSunDir'),
+    uFogColor:gl.getUniformLocation(prog,'uFogColor'),
+    uHemiLow:gl.getUniformLocation(prog,'uHemiLow'),
+    uHemiHigh:gl.getUniformLocation(prog,'uHemiHigh'),
+    uRimColor:gl.getUniformLocation(prog,'uRimColor'),
+    uRimStrength:gl.getUniformLocation(prog,'uRimStrength'),
+    uFogStart:gl.getUniformLocation(prog,'uFogStart'),
+    uFogEnd:gl.getUniformLocation(prog,'uFogEnd'),
+    uTime:gl.getUniformLocation(prog,'uTime')
+  };
+  // Safe default lighting uniforms
+  gl.uniform3fv(LOC.uHemiLow, [0.28,0.36,0.52]);
+  gl.uniform3fv(LOC.uHemiHigh, [0.96,0.99,1.0]);
+  gl.uniform3fv(LOC.uRimColor, [0.95,0.96,0.88]);
+  gl.uniform1f(LOC.uRimStrength, 0.30);
+  gl.uniform1f(LOC.uFogStart, 54.0);
+  gl.uniform1f(LOC.uFogEnd, 139.0);
+  gl.uniform1f(LOC.uTime, 0.0);
+
+  // Lightweight gradient sky backdrop with optional animated aurora waves
+  const SKY_VS = `attribute vec2 aSkyPos; varying vec2 vUV; void main(){ vUV = aSkyPos * 0.5 + 0.5; gl_Position = vec4(aSkyPos, 0.9999, 1.0); }`;
+  const SKY_FS = `precision mediump float; varying vec2 vUV; uniform vec3 uZenith, uHorizon, uSkyFog; uniform float uTime, uAurora, uYaw; void main(){ float y = clamp(vUV.y, 0.0, 1.0); vec3 col = y < 0.42 ? mix(uSkyFog, uHorizon, smoothstep(0.0, 0.42, y)) : mix(uHorizon, uZenith, smoothstep(0.38, 1.0, y)); if (uAurora > 0.01) { float x = vUV.x + uYaw * 0.16; float w1 = sin(x * 7.0 + uTime * 0.45) * 0.08 + cos(x * 13.0 - uTime * 0.28) * 0.04; float band = exp(-pow((y - 0.72 - w1) * 7.5, 2.0)); float band2 = exp(-pow((y - 0.62 + w1 * 0.8) * 9.0, 2.0)); vec3 aCol = mix(vec3(0.18, 0.98, 0.78), vec3(0.56, 0.42, 1.0), 0.5 + 0.5 * sin(x * 5.0 + uTime * 0.32)); col += aCol * (band * 0.38 + band2 * 0.22) * uAurora; } float sunGlow = smoothstep(0.62, 0.96, y) * 0.08; col += vec3(sunGlow); gl_FragColor = vec4(col, 1.0); }`;
+  const skyProg = gl.createProgram(); gl.attachShader(skyProg,sh(gl.VERTEX_SHADER,SKY_VS)); gl.attachShader(skyProg,sh(gl.FRAGMENT_SHADER,SKY_FS)); gl.linkProgram(skyProg);
+  const SKY_LOC = {
+    aPos: gl.getAttribLocation(skyProg,'aSkyPos'),
+    uZenith: gl.getUniformLocation(skyProg,'uZenith'),
+    uHorizon: gl.getUniformLocation(skyProg,'uHorizon'),
+    uSkyFog: gl.getUniformLocation(skyProg,'uSkyFog'),
+    uTime: gl.getUniformLocation(skyProg,'uTime'),
+    uAurora: gl.getUniformLocation(skyProg,'uAurora'),
+    uYaw: gl.getUniformLocation(skyProg,'uYaw')
+  };
+  const skyBuf = gl.createBuffer();
+  gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf);
+  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
+
   function up(g){const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,g.norm,gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,g.idx,gl.STATIC_DRAW);return{vb,nb,ib,count:g.idx.length};}
   const GEO = { box:up(makeBox()), sphere:up(makeSphere(0.5)), cyl:up(makeCylinder(0.5,0.5,1)), cone:up(makeCylinder(0.001,0.5,1)), taper:up(makeCylinder(0.42,0.55,1,12)), islandCone:up(makeCylinder(1.0,0.12,1,14)), octa:up(makeOcta(0.5)) };
   const tmpMat = Mat4.create(), childMat = Mat4.create();
-  function drawMesh(geo,m,col,em=[0,0,0],alpha=1){gl.bindBuffer(gl.ARRAY_BUFFER,geo.vb);gl.enableVertexAttribArray(LOC.aPos);gl.vertexAttribPointer(LOC.aPos,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,geo.nb);gl.enableVertexAttribArray(LOC.aNorm);gl.vertexAttribPointer(LOC.aNorm,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.ib);gl.uniformMatrix4fv(LOC.uModel,false,m);gl.uniform3fv(LOC.uColor,col);gl.uniform3fv(LOC.uEmissive,em);gl.uniform1f(LOC.uAlpha,alpha);gl.drawElements(gl.TRIANGLES,geo.count,gl.UNSIGNED_SHORT,0);}
+  let lastGeo = null;
+  function drawSkyBackdrop(zenith, horizon, fogCol, time=0, aurora=0, yaw=0) {
+    gl.useProgram(skyProg);
+    gl.disable(gl.DEPTH_TEST);
+    gl.depthMask(false);
+    gl.bindBuffer(gl.ARRAY_BUFFER, skyBuf);
+    gl.enableVertexAttribArray(SKY_LOC.aPos);
+    gl.vertexAttribPointer(SKY_LOC.aPos, 2, gl.FLOAT, false, 0, 0);
+    gl.uniform3fv(SKY_LOC.uZenith, zenith);
+    gl.uniform3fv(SKY_LOC.uHorizon, horizon);
+    gl.uniform3fv(SKY_LOC.uSkyFog, fogCol);
+    gl.uniform1f(SKY_LOC.uTime, time);
+    gl.uniform1f(SKY_LOC.uAurora, aurora);
+    gl.uniform1f(SKY_LOC.uYaw, yaw);
+    gl.drawArrays(gl.TRIANGLES, 0, 3);
+    gl.depthMask(true);
+    gl.enable(gl.DEPTH_TEST);
+    gl.useProgram(prog);
+    lastGeo = null;
+  }
+  function drawMesh(geo,m,col,em=[0,0,0],alpha=1){if(geo!==lastGeo){gl.bindBuffer(gl.ARRAY_BUFFER,geo.vb);gl.enableVertexAttribArray(LOC.aPos);gl.vertexAttribPointer(LOC.aPos,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,geo.nb);gl.enableVertexAttribArray(LOC.aNorm);gl.vertexAttribPointer(LOC.aNorm,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.ib);lastGeo=geo;}gl.uniformMatrix4fv(LOC.uModel,false,m);gl.uniform3fv(LOC.uColor,col);gl.uniform3fv(LOC.uEmissive,em);gl.uniform1f(LOC.uAlpha,alpha);gl.drawElements(gl.TRIANGLES,geo.count,gl.UNSIGNED_SHORT,0);}
   function drawPart(pMat,geo,pos,rot,sc,col,em=[0,0,0],alpha=1){Mat4.fromTRS(tmpMat,pos,rot,sc);if(pMat){Mat4.multiply(childMat,pMat,tmpMat);drawMesh(geo,childMat,col,em,alpha);}else drawMesh(geo,tmpMat,col,em,alpha);}
 

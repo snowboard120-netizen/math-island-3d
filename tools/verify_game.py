@@ -17,7 +17,18 @@ from pathlib import Path
 from PIL import Image
 from playwright.sync_api import sync_playwright
 
-STAGES = ["sky", "pyramid", "lava", "ocean", "balance"]
+STAGES = [
+    "sky",
+    "pyramid",
+    "lava",
+    "ocean",
+    "balance",
+    "clockwork",
+    "frost",
+    "harbor",
+    "skyline",
+    "citadel",
+]
 
 
 def start_server(root_dir: Path):
@@ -114,9 +125,43 @@ def run_verify(out_dir: Path, root_dir: Path):
             report["shots"].append(str(shot.name))
             report["checks"]["desktopTitleCanvas"] = canvas_non_blank(shot)
 
-            # Start game & exercise controls
+            # Verify dynamic stage options match STAGES (10 stages)
+            dom_stages = page.evaluate(
+                "() => Array.from(document.querySelectorAll('#map-select option')).map(o => o.value)"
+            )
+            report["checks"]["stageCount10"] = {
+                "ok": len(dom_stages) == 10 and set(dom_stages) == set(STAGES),
+                "stages": dom_stages,
+            }
+
+            # Verify nickname input + Random button flow on start modal
+            name_before = page.input_value("#nickname-input")
+            page.click("#btn-rand-name")
+            wait_frames(page, 3)
+            name_rand = page.input_value("#nickname-input")
+            page.fill("#nickname-input", "星光勇者")
+            wait_frames(page, 2)
+            report["checks"]["nicknameRandomFlow"] = {
+                "ok": bool(name_rand.strip()) and name_rand != name_before,
+                "before": name_before,
+                "rand": name_rand,
+            }
+
+            # Start game & verify NO opening auto-dialogue or startup controls-help hint
             page.click("#btn-start")
             wait_frames(page, 10)
+            startup_hints = page.evaluate(
+                """() => {
+                    const dlg = document.getElementById('dialogue-box');
+                    const help = document.getElementById('controls-help');
+                    const dlgOpen = dlg ? dlg.classList.contains('show') || getComputedStyle(dlg).display !== 'none' : false;
+                    const helpShown = help ? getComputedStyle(help).display !== 'none' && (help.textContent || '').trim().length > 0 : false;
+                    const hudName = (document.getElementById('hud-player')?.textContent || '').trim();
+                    return { ok: !dlgOpen && !helpShown && hudName.includes('星光勇者'), dlgOpen, helpShown, hudName };
+                }"""
+            )
+            report["checks"]["noStartupHintAndNickname"] = startup_hints
+
             page.keyboard.down("KeyW")
             wait_frames(page, 12)
             page.keyboard.up("KeyW")
@@ -137,6 +182,15 @@ def run_verify(out_dir: Path, root_dir: Path):
             page.click("#btn-lang")  # restore zh
             wait_frames(page, 4)
 
+            # Home button reopens start modal with persisted nickname
+            page.click("#btn-home")
+            wait_frames(page, 4)
+            report["checks"]["homeReopensStartModal"] = {
+                "ok": page.is_visible("#nickname-input") and page.input_value("#nickname-input") == "星光勇者",
+            }
+            page.click("#btn-start")
+            wait_frames(page, 4)
+
             # Shop modal check
             page.click("#btn-shop")
             wait_frames(page, 4)
@@ -154,8 +208,8 @@ def run_verify(out_dir: Path, root_dir: Path):
             page.click("#btn-close-modal")
             wait_frames(page, 4)
 
-            # Capture all 4 stages on desktop
-            for stage in STAGES:
+            # Capture all 10 stages on desktop
+            for stage in (dom_stages if len(dom_stages) == 10 else STAGES):
                 page.evaluate(
                     """(stageId) => {
                         const raw = localStorage.getItem('math_island_3d_v6_save');
@@ -176,14 +230,21 @@ def run_verify(out_dir: Path, root_dir: Path):
 
             ctx.close()
 
-            # Mobile pass (390x844)
+            # Mobile pass (390x844) across classic & new Stages 6-10
             mctx = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
             mpage = mctx.new_page()
             mpage.on("console", lambda m: report["consoleErrors"].append(f"[mobile] {m.text}") if m.type == "error" else None)
             mpage.on("pageerror", lambda e: report["pageErrors"].append(f"[mobile] {e}"))
 
-            for stage in ("sky", "ocean", "balance"):
-                mpage.goto(base_url, wait_until="domcontentloaded")
+            # Capture mobile title modal first
+            mpage.goto(base_url, wait_until="domcontentloaded")
+            wait_frames(mpage, 8)
+            mshot_title = out_dir / "mobile-title.png"
+            mpage.screenshot(path=str(mshot_title))
+            report["shots"].append(str(mshot_title.name))
+            report["checks"]["mobileTitleCanvas"] = canvas_non_blank(mshot_title)
+
+            for stage in ("sky", "ocean", "balance", "clockwork", "frost", "citadel"):
                 mpage.evaluate(
                     """(stageId) => {
                         const raw = localStorage.getItem('math_island_3d_v6_save');

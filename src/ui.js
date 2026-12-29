@@ -1,7 +1,8 @@
   // =========================================================================
   // 9. HUD, QUESTS & ENCOUNTERS
   // =========================================================================
-  const uiHearts=document.getElementById('hud-hearts'), uiCoins=document.getElementById('hud-coins'),
+  const uiPlayer=document.getElementById('hud-player'), uiBtnHome=document.getElementById('btn-home'),
+        uiHearts=document.getElementById('hud-hearts'), uiCoins=document.getElementById('hud-coins'),
         uiGems=document.getElementById('hud-gems'), uiCombo=document.getElementById('hud-combo'),
         uiQuestTitle=document.getElementById('quest-title'), uiQuestDesc=document.getElementById('quest-desc'),
         uiCombatPanel=document.getElementById('combat-panel'), uiCombatEq=document.getElementById('combat-eq'),
@@ -10,35 +11,66 @@
         uiTimerSec=document.getElementById('timer-sec'), uiAnswerGrid=document.getElementById('answer-grid'),
         uiVignette=document.getElementById('bullet-vignette'), uiActionPrompt=document.getElementById('action-prompt');
 
+  function safePlayerName() {
+    return typeof getPlayerName === 'function' ? getPlayerName() : ((saveData.nickname && saveData.nickname.trim()) || L('小魔法師', 'Young Mage'));
+  }
+
   function updateHUD() {
+    const pName = safePlayerName();
+    if (uiPlayer) {
+      uiPlayer.textContent = `🧙 ${pName}`;
+      uiPlayer.title = L('修改暱稱 / 主選單', 'Edit Nickname / Menu');
+    }
+    if (uiBtnHome) uiBtnHome.title = L('主選單', 'Main Menu');
     uiHearts.textContent = '❤️'.repeat(state.hearts) + '🤍'.repeat(Math.max(0, state.maxHearts - state.hearts));
     uiCoins.textContent = saveData.coins; uiGems.textContent = saveData.gems;
     uiCombo.textContent = L(`🔥 連擊 ${mathGen.streak}/3${mathGen.streak>=3?' 🌟大招！':''}`, `🔥 Combo ${mathGen.streak}/3${mathGen.streak>=3?' 🌟ULT!':''}`);
   }
 
+  if (uiPlayer) uiPlayer.onclick = () => { sfx.select(); showStartModal(); };
+  if (uiBtnHome) uiBtnHome.onclick = () => { sfx.select(); showStartModal(); };
+
   function updateQuest() {
-    const w = state.worldId, doneLocks = state.locks.filter(l=>l.unlocked).length;
+    const w = state.worldId, doneLocks = state.locks.filter(l=>l.unlocked).length, totalLocks = state.locks.length || 2;
+    const wIdx = Math.max(0, WORLDS.findIndex(x => x.id === w));
+    const wMeta = WORLDS[wIdx] || WORLDS[0];
+    const nextMeta = WORLDS[(wIdx + 1) % WORLDS.length];
     if (w === 'sky') {
       if (!state.stageUnlocked) { uiQuestTitle.textContent=L('☁️ 第 1 關：晨曦浮空島','☁️ Stage 1: Sky Meadow'); uiQuestDesc.textContent=L('站上石門前正確數字石台 0.5 秒拼合斷橋！','Stand on the matching number pad (0.5s) to build the bridge!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`☁️ 第 1 關 Boss：暗影大法師 (${state.boss.hp}/3)`,`☁️ Stage 1 Boss: Archmage (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('過橋擊退暗影怪並破除水晶塔 3 層護盾！','Cross the bridge and break 3 shields at the north tower!'); }
       else { uiQuestTitle.textContent=L('🏆 第 1 關通關！','🏆 Stage 1 Cleared!'); uiQuestDesc.textContent=L('前往第 2 關「🏜️ 黃金金字塔」！','Head to Stage 2: Golden Pyramid!'); }
     } else if (w === 'pyramid') {
-      if (doneLocks < 2) { uiQuestTitle.textContent=L(`🏜️ 第 2 關：攀登黃金金字塔 (${doneLocks}/2 方尖碑)`,`🏜️ Stage 2: Golden Pyramid (${doneLocks}/2 Obelisks)`); uiQuestDesc.textContent=L('解開方尖碑啟動「🌪️ 魔法彈跳風陣」，一躍登上金字塔頂端！','Unlock Obelisks to power up Wind Jump Pads and leap to the summit!'); }
+      if (doneLocks < totalLocks) { uiQuestTitle.textContent=L(`🏜️ 第 2 關：攀登黃金金字塔 (${doneLocks}/${totalLocks} 方尖碑)`,`🏜️ Stage 2: Golden Pyramid (${doneLocks}/${totalLocks} Obelisks)`); uiQuestDesc.textContent=L('解開方尖碑啟動「🌪️ 魔法彈跳風陣」，一躍登上金字塔頂端！','Unlock Obelisks to power up Wind Jump Pads and leap to the summit!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🦁 金字塔頂端：獅身人面王 (${state.boss.hp}/3)`,`🦁 Summit Boss: Sphinx (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上 2 層彈跳風陣登頂挑戰獅身人面算術王！','Ride the Tier 2 Boost Pad to the top and challenge the Sphinx!'); }
       else { uiQuestTitle.textContent=L('🏆 第 2 關通關！','🏆 Stage 2 Cleared!'); uiQuestDesc.textContent=L('前往第 3 關「🌋 熔岩齒輪要塞」！','Head to Stage 3: Lava Fortress!'); }
     } else if (w === 'lava') {
-      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌋 第 3 關：熔岩齒輪要塞 (${doneLocks}/2 閥門)`,`🌋 Stage 3: Lava Fortress (${doneLocks}/2 Valves)`); uiQuestDesc.textContent=L('踏上左右「旋轉巨型石齒輪」前往兩島打開冷卻閥門！','Ride the spinning Stone Gears to open West & East Cooling Valves!'); }
+      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌋 第 3 關：熔岩齒輪要塞 (${doneLocks}/${totalLocks} 閥門)`,`🌋 Stage 3: Lava Fortress (${doneLocks}/${totalLocks} Valves)`); uiQuestDesc.textContent=L('踏上左右「旋轉巨型石齒輪」前往兩島打開冷卻閥門！','Ride the spinning Stone Gears to open West & East Cooling Valves!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🔥 火山核心：炎魔齒輪王 (${state.boss.hp}/3)`,`🔥 Core Boss: Inferno King (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('黑曜石橋已冷卻！前往北端核心挑戰炎魔齒輪王！','Obsidian bridge cooled! Cross to face the Inferno Gear King!'); }
       else { uiQuestTitle.textContent=L('🏆 第 3 關通關！','🏆 Stage 3 Cleared!'); uiQuestDesc.textContent=L('前往第 4 關「🌊 星辰海底神殿」！','Head to Stage 4: Sunken Temple!'); }
     } else if (w === 'ocean') {
-      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌊 第 4 關：十字星辰神殿 (${doneLocks}/2 珊瑚鎖)`,`🌊 Stage 4: Sunken Temple (${doneLocks}/2 Crystals)`); uiQuestDesc.textContent=L('探索東西兩翼解開雙珊瑚鎖，召喚漂浮水母渡輪！','Unlock West & East Coral Wings to summon the Jellyfish Ferry!'); }
+      if (!state.stageUnlocked) { uiQuestTitle.textContent=L(`🌊 第 4 關：十字星辰神殿 (${doneLocks}/${totalLocks} 珊瑚鎖)`,`🌊 Stage 4: Sunken Temple (${doneLocks}/${totalLocks} Crystals)`); uiQuestDesc.textContent=L('探索東西兩翼解開雙珊瑚鎖，召喚漂浮水母渡輪！','Unlock West & East Coral Wings to summon the Jellyfish Ferry!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`🐉 深海祭壇：潮汐海龍王 (${state.boss.hp}/3)`,`🐉 Boss: Tidal Leviathan (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('搭上發光水母渡輪北上，連破 3 層潮汐護盾！','Ride the glowing Jellyfish Ferry north and defeat the Leviathan!'); }
       else { uiQuestTitle.textContent=L('🏆 第 4 關通關！','🏆 Stage 4 Cleared!'); uiQuestDesc.textContent=L('前往第 5 關「⚖️ 星光天平天空城」！','Head to Stage 5: Balance Citadel!'); }
-    } else {
+    } else if (w === 'balance') {
       const b = state.balance;
       if (!b.solved) { uiQuestTitle.textContent=L(`⚖️ 第 5 關：星光天平 (${b.current} / ${b.target})`,`⚖️ Stage 5: Balance Scale (${b.current} / ${b.target})`); uiQuestDesc.textContent=L('按 F 拾取發光砝碼放上右盤，讓天平完全平衡！','Press F on glowing weight orbs until both pans balance!'); }
       else if (state.boss.active) { uiQuestTitle.textContent=L(`✨ 星辰聖壇：平衡星神 (${state.boss.hp}/3)`,`✨ Boss: Equilibrium Astral (${state.boss.hp}/3)`); uiQuestDesc.textContent=L('星光彩虹橋已升起！過橋挑戰平衡星神！','Rainbow Star Bridge raised! Cross to face Equilibrium Astral!'); }
-      else { uiQuestTitle.textContent=L('🏆 全 5 關制霸！','🏆 All 5 Stages Mastered!'); uiQuestDesc.textContent=L('隨時切換 5 大世界或挑戰 3D 星光賽跑！','Replay any of the 5 unique worlds anytime!'); }
+      else { uiQuestTitle.textContent=L(`🏆 第 5 關通關！`,`🏆 Stage 5 Cleared!`); uiQuestDesc.textContent=L(`前往「${nextMeta.icon} ${nextMeta.zh}」！`,`Head to ${nextMeta.icon} ${nextMeta.en}!`); }
+    } else {
+      if (!state.stageUnlocked && state.locks.length > 0) {
+        uiQuestTitle.textContent = `${wMeta.icon} ${isEN()?wMeta.en:wMeta.zh} (${doneLocks}/${totalLocks})`;
+        uiQuestDesc.textContent = L(`解開 ${totalLocks} 個魔法機關，啟動通往 Boss 嘅道路！`, `Unlock all ${totalLocks} seals to open the path to the Boss!`);
+      } else if (state.boss.active) {
+        uiQuestTitle.textContent = `${wMeta.icon} Boss: ${isEN()?state.boss.en:state.boss.zh} (${state.boss.hp}/3)`;
+        uiQuestDesc.textContent = L('前往聖壇連破 3 層護盾！', 'Head to the sanctum and break all 3 shields!');
+      } else {
+        uiQuestTitle.textContent = wIdx === WORLDS.length - 1
+          ? L(`🏆 全 ${WORLDS.length} 關制霸！`, `🏆 All ${WORLDS.length} Stages Mastered!`)
+          : L(`🏆 ${wMeta.zh} 通關！`, `🏆 ${wMeta.en} Cleared!`);
+        uiQuestDesc.textContent = wIdx === WORLDS.length - 1
+          ? L(`隨時切換 ${WORLDS.length} 大世界繼續冒險！`, `Replay any of the ${WORLDS.length} unique worlds anytime!`)
+          : L(`前往下一關「${nextMeta.icon} ${nextMeta.zh}」！`, `Head to ${nextMeta.icon} ${nextMeta.en}!`);
+      }
     }
   }
 
@@ -46,6 +78,7 @@
     if (state.activeEncounter || state.victory) return;
     const eq = customEq || (type==='monster' ? target.eq : (type==='lock' ? target.eq : state.boss.eq));
     const maxTime = mathGen.getBulletTimeSeconds();
+    const pName = safePlayerName();
     state.activeEncounter = { type, target, eq, timer:maxTime, maxTime, startAt:performance.now() };
     state.timeScale = 0.22; uiVignette.classList.add('active');
 
@@ -56,7 +89,13 @@
 
     uiCombatEq.textContent = eq.text;
     if (eq.diagram) { uiCombatDiag.innerHTML = eq.diagram; uiCombatDiag.style.display = 'block'; } else uiCombatDiag.style.display = 'none';
-    uiCombatSub.textContent = mathGen.streak >= 3 ? L('🌟 星辰流星雨已就緒！雙倍金幣暴擊！','🌟 Starlight Ultimate Ready! Double Bonus!') : L(`限時 ${maxTime} 秒：越快答對金幣 Bonus 越多！`,`${maxTime}s Limit — Answer fast for Bonus Coins!`);
+    if (type==='boss') {
+      uiCombatSub.textContent = mathGen.streak >= 3
+        ? L(`🌟 ${pName}，星辰流星雨就緒！雙倍金幣暴擊！`, `🌟 ${pName}, Starlight Ult ready! Double Bonus!`)
+        : L(`👑 ${pName}，迎戰 ${state.boss.zh}！限時 ${maxTime} 秒！`, `👑 ${pName}, challenge ${state.boss.en}! ${maxTime}s limit!`);
+    } else {
+      uiCombatSub.textContent = mathGen.streak >= 3 ? L('🌟 星辰流星雨已就緒！雙倍金幣暴擊！','🌟 Starlight Ultimate Ready! Double Bonus!') : L(`限時 ${maxTime} 秒：越快答對金幣 Bonus 越多！`,`${maxTime}s Limit — Answer fast for Bonus Coins!`);
+    }
     uiTimerFill.style.width = '100%'; uiTimerSec.textContent = maxTime + 's';
     uiAnswerGrid.innerHTML = '';
     eq.choices.forEach((val, idx) => {
@@ -111,7 +150,8 @@
           state.boss.active = false; saveData.bestiary[state.boss.zh+' / '+state.boss.en]=(saveData.bestiary[state.boss.zh+' / '+state.boss.en]||0)+1;
           saveData.coins += 75; saveData.gems += 2; sfx.victory(); addCameraKick(0.9);
           spawnParticles(state.boss.x, state.boss.y+3, state.boss.z, [1,0.9,0.2], 45, 8); closeCombatUI();
-          awardBadge({sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero', balance:'balance_hero'}[state.worldId]);
+          const badgeMap = {sky:'sky_hero', pyramid:'pyramid_hero', lava:'lava_hero', ocean:'ocean_hero', balance:'balance_hero', clockwork:'clockwork_hero', frost:'frost_hero', harbor:'harbor_hero', skyline:'skyline_hero', citadel:'citadel_hero'};
+          if (badgeMap[state.worldId]) awardBadge(badgeMap[state.worldId]);
           setTimeout(showVictoryModal, 900);
         }
       }
@@ -127,19 +167,25 @@
   }
 
   // =========================================================================
-  // 10. MODALS (4-World Picker, Victory Progression, Shop, Spellbook, Parent Report, Mini-Games)
+  // 10. MODALS (10-World Picker, Victory Progression, Shop, Spellbook, Parent Report, Mini-Games)
   // =========================================================================
   const modalOverlay=document.getElementById('modal-overlay'), modalContent=document.getElementById('modal-content');
   function closeModal() { modalOverlay.classList.add('hidden'); }
 
   function showStartModal() {
+    const curName = (typeof saveData.nickname === 'string' && saveData.nickname.trim()) ? saveData.nickname.trim() : safePlayerName();
     modalContent.innerHTML = `
       <div class="lang-switch-bar">
         <button class="lang-pill ${!isEN()?'active':''}" id="m-lang-zh">繁體中文</button>
         <button class="lang-pill ${isEN()?'active':''}" id="m-lang-en">English</button>
       </div>
       <h1>${L('✨ 魔法數學島：符文解密','✨ Math Island 3D: Rune Quest')}</h1>
-      <p>${L('4 座截然不同的 3D 冒險世界（浮空島、金字塔彈跳、熔岩旋轉齒輪、十字海底神殿），搭配 P2–P6 數學題庫！','4 completely unique 3D worlds (Sky Island, Pyramid Climb, Lava Gears, Sunken Temple) with P2–P6 math!')}</p>
+      <p>${L(`${WORLDS.length} 座截然不同的 3D 冒險世界，搭配 P2–P6 數學題庫！`,`${WORLDS.length} completely unique 3D worlds with P2–P6 math!`)}</p>
+      <div class="nickname-bar">
+        <span style="font-size:15px;">🧙</span>
+        <input id="nickname-input" type="text" maxlength="12" value="${curName.replace(/"/g, '&quot;')}" placeholder="${L('輸入你的小魔法師暱稱','Enter your wizard nickname')}" autocomplete="off" />
+        <button type="button" id="btn-rand-name">${L('🎲 隨機','🎲 Random')}</button>
+      </div>
       <div class="world-picks">
         ${WORLDS.map(w => `<div class="world-pick ${state.worldId===w.id?'selected':''}" data-w="${w.id}"><b>${w.icon} ${isEN()?w.en:w.zh}</b><span>${isEN()?w.subEn:w.subZh}</span></div>`).join('')}
       </div>
@@ -152,26 +198,57 @@
       <button class="start-btn" id="btn-start">${L('🪄 開始 3D 冒險！','🪄 Start 3D Adventure!')}</button>
     `;
     modalOverlay.classList.remove('hidden');
+    const nickInput = document.getElementById('nickname-input');
+    const btnRand = document.getElementById('btn-rand-name');
+    if (nickInput) {
+      nickInput.addEventListener('input', () => {
+        if (typeof setPlayerNickname === 'function') setPlayerNickname(nickInput.value);
+        else { saveData.nickname = nickInput.value.trim().slice(0, 12); persistSave(); }
+        updateHUD();
+      });
+    }
+    if (btnRand) {
+      btnRand.onclick = () => {
+        const nextName = typeof rollRandomNickname === 'function' ? rollRandomNickname() : L('星光旅人','Starlight Mage');
+        if (typeof setPlayerNickname === 'function') setPlayerNickname(nextName);
+        else { saveData.nickname = nextName; persistSave(); }
+        if (nickInput) nickInput.value = nextName;
+        updateHUD();
+        if (typeof sfx.dice === 'function') sfx.dice(); else sfx.select();
+      };
+    }
     document.getElementById('m-lang-zh').onclick = () => { saveData.lang='zh'; persistSave(); applyLanguageUI(); showStartModal(); };
     document.getElementById('m-lang-en').onclick = () => { saveData.lang='en'; persistSave(); applyLanguageUI(); showStartModal(); };
     modalContent.querySelectorAll('.world-pick').forEach(el => { el.onclick = () => { modalContent.querySelectorAll('.world-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); state.worldId=el.dataset.w; initWorld(state.worldId,false); }; });
     modalContent.querySelectorAll('.grade-pick').forEach(el => { el.onclick = () => { modalContent.querySelectorAll('.grade-pick').forEach(x=>x.classList.remove('selected')); el.classList.add('selected'); mathGen.grade=parseInt(el.dataset.g,10); saveData.grade=mathGen.grade; persistSave(); applyLanguageUI(); }; });
-    document.getElementById('btn-start').onclick = () => { sfx.init(); state.started=true; closeModal(); initWorld(state.worldId,true); };
+    document.getElementById('btn-start').onclick = () => {
+      sfx.init();
+      let chosen = nickInput ? nickInput.value.trim() : '';
+      if (!chosen && typeof rollRandomNickname === 'function') chosen = rollRandomNickname();
+      if (typeof setPlayerNickname === 'function') setPlayerNickname(chosen);
+      else if (chosen) { saveData.nickname = chosen.slice(0, 12); persistSave(); }
+      state.started = true;
+      closeModal();
+      updateHUD();
+      initWorld(state.worldId, false);
+    };
   }
 
   function showVictoryModal() {
     state.victory = true;
     const idx = WORLDS.findIndex(w => w.id === state.worldId);
     const nextW = WORLDS[(idx + 1) % WORLDS.length];
+    const pName = safePlayerName();
+    const isLast = idx === WORLDS.length - 1;
     modalContent.innerHTML = `
-      <h1>🏆 ${L(`${WORLDS[idx].zh} 通關！`,`${WORLDS[idx].en} Cleared!`)}</h1>
-      <p>${L(`已收集 <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b> 枚成就徽章！`,`Badges: <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b>!`)}<br/>🪙 <b>${saveData.coins}</b>　｜　💎 <b>${saveData.gems}</b></p>
+      <h1>🏆 ${isLast ? L(`全 ${WORLDS.length} 關制霸！`, `All ${WORLDS.length} Stages Mastered!`) : L(`${WORLDS[idx].zh} 通關！`,`${WORLDS[idx].en} Cleared!`)}</h1>
+      <p>${L(`恭喜你，<b>${pName}</b>！已收集 <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b> 枚成就徽章！`,`Bravo, <b>${pName}</b>! Badges: <b>${saveData.badges.length} / ${BADGE_CATALOG.length}</b>!`)}<br/>🪙 <b>${saveData.coins}</b>　｜　💎 <b>${saveData.gems}</b></p>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
         <button class="start-btn" id="btn-next-stage">${nextW.icon} ${L(`下一關：${nextW.zh}`,`Next: ${nextW.en}`)}</button>
         <button class="start-btn" style="background:linear-gradient(135deg,#38bdf8,#0284c7);color:#fff;box-shadow:0 4px 0 #075985;" id="btn-replay-stage">${L('↻ 重玩本關','↻ Replay Stage')}</button>
       </div>`;
     modalOverlay.classList.remove('hidden');
-    document.getElementById('btn-next-stage').onclick = () => { closeModal(); initWorld(nextW.id, true); };
+    document.getElementById('btn-next-stage').onclick = () => { closeModal(); initWorld(nextW.id, false); };
     document.getElementById('btn-replay-stage').onclick = () => { closeModal(); initWorld(state.worldId, false); };
   }
 

@@ -64,11 +64,32 @@
   uiActionPrompt.onclick = () => triggerNearestInteract();
   function triggerNearestInteract() {
     if (!nearestAction||state.activeEncounter||!state.started||uiDlgBox.classList.contains('show')) return;
-    if (nearestAction.type==='monster') startEncounter('monster', nearestAction.target);
-    else if (nearestAction.type==='lock') startEncounter('lock', nearestAction.target);
-    else if (nearestAction.type==='sprint') startStarlightSprint();
-    else if (nearestAction.type==='boss') startEncounter('boss', null);
-    else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
+    if (nearestAction.type==='npc') {
+      const npc = nearestAction.target;
+      npc.talked = true;
+      npc.waveTimer = 1.6;
+      if (typeof sfx.crystal === 'function') sfx.crystal();
+      else sfx.select();
+      spawnParticles(npc.x, (npc.y||0)+1.8, npc.z, [1,0.92,0.45], 12, 3.6);
+      awardBadge('social_butterfly');
+      if (npc.lines && npc.lines.length) playDialogue(npc.lines);
+      else playDialogue([{ avatar: npc.avatar||'😊', nameZh: npc.nameZh||'島上夥伴', nameEn: npc.nameEn||'Island Friend', zh:`你好，${getPlayerName()}！祝你闖關順利！`, en:`Hi ${getPlayerName()}! Wishing you a great adventure!` }]);
+    }
+    else if (nearestAction.type==='monster') startEncounter('monster', nearestAction.target);
+    else if (nearestAction.type==='lock') {
+      if (state.worldId==='clockwork' && typeof sfx.gear === 'function') sfx.gear();
+      else if (typeof sfx.crystal === 'function') sfx.crystal();
+      startEncounter('lock', nearestAction.target);
+    }
+    else if (nearestAction.type==='sprint') {
+      if (typeof sfx.portal === 'function') sfx.portal();
+      startStarlightSprint();
+    }
+    else if (nearestAction.type==='boss') {
+      if (typeof sfx.portal === 'function') sfx.portal();
+      startEncounter('boss', null);
+    }
+    else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); if(typeof sfx.crystal==='function')sfx.crystal(); else sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
     else if (nearestAction.type==='altar') { if(nearestAction.target.id==='mem') startMemoryMiniGame(nearestAction.target); else startCatcherMiniGame(nearestAction.target); }
     else if (nearestAction.type==='weightOrb') {
       const orb = nearestAction.target, b = state.balance;

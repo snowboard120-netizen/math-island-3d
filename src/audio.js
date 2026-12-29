@@ -73,6 +73,36 @@
     updraft() { this.tone(300,0.32,'sine',0.12,740); }
     unlock() { this.bell('dock', 0); [523,659,784,1046].forEach((f,i)=>this.tone(f,0.22,'triangle',0.08,null,i*0.07)); }
     victory() { this.bell('dock', -0.25); setTimeout(()=>this.bell('dock', 0.25), 180); [523,659,784,1046,988,1046,1318].forEach((f,i)=>this.tone(f,0.24,'triangle',0.1,null,i*0.09)); }
+    talk(pitchBase = 600) {
+      const jitter = 0.94 + Math.random() * 0.14;
+      const p = pitchBase * jitter;
+      this.tone(p, 0.065, 'sine', 0.075, p * 1.12);
+    }
+    dice() {
+      [420, 560, 490, 680, 880].forEach((f, i) => {
+        this.tone(f, 0.055, i === 4 ? 'triangle' : 'square', i === 4 ? 0.1 : 0.045, i === 4 ? 1120 : null, i * 0.045);
+      });
+    }
+    crystal() {
+      this.tone(1046, 0.26, 'sine', 0.09, 1318, 0);
+      this.tone(1568, 0.34, 'sine', 0.07, 1760, 0.06);
+      this.tone(2093, 0.42, 'triangle', 0.045, null, 0.12);
+    }
+    gear() {
+      this.tone(140, 0.09, 'sawtooth', 0.09, 88, 0);
+      this.tone(260, 0.06, 'square', 0.04, 180, 0.055);
+    }
+    portal() {
+      this.tone(240, 0.45, 'sine', 0.1, 960, 0);
+      this.tone(360, 0.42, 'triangle', 0.08, 1240, 0.08);
+      this.tone(520, 0.38, 'sine', 0.06, 1560, 0.16);
+    }
+    bossIntro() {
+      this.bell('lost', -0.25);
+      setTimeout(() => this.bell('risk', 0.25), 140);
+      this.tone(110, 0.55, 'sawtooth', 0.09, 98, 0);
+      this.tone(165, 0.5, 'triangle', 0.07, 147, 0.12);
+    }
   }
   const sfx = new SoundFX();
 
