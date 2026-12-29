@@ -115,6 +115,26 @@
     for(let i=state.pickups.length-1;i>=0;i--){const c=state.pickups[i];c.phase+=dt*4;const d=Math.hypot(p.x-c.x,p.z-c.z);if(d<3.4){c.x+=(p.x-c.x)*Math.min(1,8*dt);c.z+=(p.z-c.z)*Math.min(1,8*dt);}if(d<0.95){saveData.coins+=10;persistSave();sfx.coin();spawnWorldPop(c.x,c.y+1,c.z,'+10 🪙','#fde047');state.pickups.splice(i,1);updateHUD();}}
     state.chests.forEach(c=>{if(c.opened&&c.openAnim<1)c.openAnim=Math.min(1,c.openAnim+dt*3.5);});
 
+    // Animate 3D NPCs (blink timer, gentle wave when player near, smooth facing yaw)
+    if (state.npcs && state.npcs.length) {
+      state.npcs.forEach((npc, idx) => {
+        if (npc.blinkTimer === undefined) npc.blinkTimer = 1.2 + (idx * 0.9) % 2.4;
+        if (npc.homeYaw === undefined) npc.homeYaw = npc.yaw !== undefined ? npc.yaw : 0;
+        if (npc.yaw === undefined) npc.yaw = npc.homeYaw;
+        if (npc.waveTimer === undefined) npc.waveTimer = 0;
+        npc.blinkTimer -= dt;
+        if (npc.blinkTimer <= -0.16) npc.blinkTimer = 2.8 + Math.random() * 1.8;
+        if (npc.waveTimer > 0) npc.waveTimer = Math.max(0, npc.waveTimer - dt);
+        const nd = Math.hypot(p.x - npc.x, p.z - npc.z);
+        if (nd < 6.0 && npc.waveTimer < 0.2) npc.waveTimer = 0.25;
+        const targetYaw = nd < 7.5 ? Math.atan2(p.x - npc.x, p.z - npc.z) : npc.homeYaw;
+        let dyaw = targetYaw - npc.yaw;
+        while (dyaw > Math.PI) dyaw -= Math.PI * 2;
+        while (dyaw < -Math.PI) dyaw += Math.PI * 2;
+        npc.yaw += dyaw * Math.min(1, 5.0 * dt);
+      });
+    }
+
     nearestAction = null;
     if (canMove && !state.sprint.active) {
       if (state.worldId==='balance' && !state.balance.solved) {
@@ -123,6 +143,14 @@
         }
         if (!nearestAction && state.balance.current>0 && Math.hypot(p.x-state.balance.resetPad.x, p.z-state.balance.resetPad.z)<2.2) {
           nearestAction={type:'weightReset',target:null,label:L('↻ 按 F 清空右秤盤','↻ Press F: Reset Pan')};
+        }
+      }
+      if(!nearestAction && state.npcs) {
+        for (const npc of state.npcs) {
+          if (Math.hypot(p.x-npc.x, p.z-npc.z) < 3.6 && Math.abs(p.y-(npc.y||0)) < 1.8) {
+            nearestAction={type:'npc',target:npc,label:L('💬 按 F 與 '+(npc.nameZh||'旅人')+' 對話','💬 Press F to talk to '+(npc.nameEn||'Guide'))};
+            break;
+          }
         }
       }
       if(!nearestAction) for (const lk of state.locks) { if(!lk.unlocked && Math.hypot(p.x-lk.x,p.z-lk.z)<2.8 && Math.abs(p.y-lk.y)<1.4){ nearestAction={type:'lock',target:lk,label:L(`🔮 按 F 解開「${lk.zh}」！`,`🔮 Press F: ${lk.en}`)}; break; } }
@@ -144,7 +172,20 @@
       if(pt.y<floorY){pt.y=floorY;pt.vy*=-0.4;pt.vx*=0.7;pt.vz*=0.7;}
     }
     CLOUDS.forEach(cl=>{cl.x+=cl.spd*dt;if(cl.x>45)cl.x=-45;});
-    state.ambientMotes.forEach(b=>{b.y+=b.spd*dt;if(b.y>18)b.y=-4;});
+    state.ambientMotes.forEach((b,idx)=>{
+      const fall = (state.worldId==='frost' || state.worldId==='sky' || state.worldId==='skyline');
+      if (fall) {
+        b.y -= b.spd * 0.55 * dt;
+        b.x += Math.sin(state.time * 1.1 + idx) * 0.45 * dt;
+        if (b.y < -2.5) b.y = 18;
+      } else {
+        b.y += b.spd * 0.72 * dt;
+        b.x += Math.cos(state.time * 0.9 + idx) * 0.25 * dt;
+        if (b.y > 18) b.y = -4;
+      }
+      if (b.x > 30) b.x = -30;
+      if (b.x < -30) b.x = 30;
+    });
 
     const tDist=state.activeEncounter?8.4:12.4;
     state.camDist+=(tDist-state.camDist)*Math.min(1,5*dt);
