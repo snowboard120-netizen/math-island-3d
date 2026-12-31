@@ -12,6 +12,59 @@
   function makeSphere(r=0.5,seg=14,rings=10){const p=[],n=[],idx=[];for(let y=0;y<=rings;y++){const phi=y/rings*Math.PI;for(let x=0;x<=seg;x++){const th=x/seg*Math.PI*2,nx=Math.sin(phi)*Math.cos(th),ny=Math.cos(phi),nz=Math.sin(phi)*Math.sin(th);p.push(nx*r,ny*r,nz*r);n.push(nx,ny,nz);}}for(let y=0;y<rings;y++)for(let x=0;x<seg;x++){const a=y*(seg+1)+x,b=a+seg+1;idx.push(a,a+1,b,a+1,b+1,b);}return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};}
   function makeCylinder(rt=0.5,rb=0.5,h=1,seg=16){const p=[],n=[],idx=[],hh=h/2,sl=(rb-rt)/h;for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2,ca=Math.cos(a),sa=Math.sin(a),nl=Math.hypot(1,sl);p.push(ca*rt,hh,sa*rt,ca*rb,-hh,sa*rb);n.push(ca/nl,sl/nl,sa/nl,ca/nl,sl/nl,sa/nl);}for(let i=0;i<seg;i++){const o=i*2;idx.push(o,o+1,o+2,o+1,o+3,o+2);}if(rt>0.001){const tc=p.length/3;p.push(0,hh,0);n.push(0,1,0);for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2;p.push(Math.cos(a)*rt,hh,Math.sin(a)*rt);n.push(0,1,0);}for(let i=0;i<seg;i++)idx.push(tc,tc+i+2,tc+i+1);}if(rb>0.001){const bc=p.length/3;p.push(0,-hh,0);n.push(0,-1,0);for(let i=0;i<=seg;i++){const a=i/seg*Math.PI*2;p.push(Math.cos(a)*rb,-hh,Math.sin(a)*rb);n.push(0,-1,0);}for(let i=0;i<seg;i++)idx.push(bc,bc+i+1,bc+i+2);}return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};}
   function makeOcta(r=0.5){const v=[[0,r,0],[r,0,0],[0,0,r],[-r,0,0],[0,0,-r],[0,-r,0]],f=[[0,2,1],[0,3,2],[0,4,3],[0,1,4],[5,1,2],[5,2,3],[5,3,4],[5,4,1]],p=[],n=[],idx=[];f.forEach((t,ti)=>{const a=v[t[0]],b=v[t[1]],c=v[t[2]],ux=b[0]-a[0],uy=b[1]-a[1],uz=b[2]-a[2],vx=c[0]-a[0],vy=c[1]-a[1],vz=c[2]-a[2];let nx=uy*vz-uz*vy,ny=uz*vx-ux*vz,nz=ux*vy-uy*vx,l=Math.hypot(nx,ny,nz)||1;nx/=l;ny/=l;nz/=l;[a,b,c].forEach(pt=>{p.push(...pt);n.push(nx,ny,nz);});idx.push(ti*3,ti*3+1,ti*3+2);});return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};}
+  function makeRing(innerR=0.40,outerR=0.50,height=0.08,segs=36){
+    const p=[],n=[],idx=[],hh=height*0.5;
+    const pushQuad=(a,b,c,d,nx,ny,nz)=>{const o=p.length/3;p.push(...a,...b,...c,...d);for(let k=0;k<4;k++)n.push(nx,ny,nz);idx.push(o,o+1,o+2,o,o+2,o+3);};
+    for(let i=0;i<segs;i++){
+      const a0=(i/segs)*Math.PI*2,a1=((i+1)/segs)*Math.PI*2;
+      const c0=Math.cos(a0),s0=Math.sin(a0),c1=Math.cos(a1),s1=Math.sin(a1);
+      const cm=Math.cos((a0+a1)*0.5),sm=Math.sin((a0+a1)*0.5);
+      // Top cap (CCW looking down +Y)
+      pushQuad([c0*innerR,hh,s0*innerR],[c0*outerR,hh,s0*outerR],[c1*outerR,hh,s1*outerR],[c1*innerR,hh,s1*innerR],0,1,0);
+      // Bottom cap (CCW looking up -Y)
+      pushQuad([c0*outerR,-hh,s0*outerR],[c0*innerR,-hh,s0*innerR],[c1*innerR,-hh,s1*innerR],[c1*outerR,-hh,s1*outerR],0,-1,0);
+      // Outer rim (normal outward)
+      pushQuad([c0*outerR,-hh,s0*outerR],[c1*outerR,-hh,s1*outerR],[c1*outerR,hh,s1*outerR],[c0*outerR,hh,s0*outerR],cm,0,sm);
+      // Inner rim (normal inward)
+      pushQuad([c1*innerR,-hh,s1*innerR],[c0*innerR,-hh,s0*innerR],[c0*innerR,hh,s0*innerR],[c1*innerR,hh,s1*innerR],-cm,0,-sm);
+    }
+    return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};
+  }
+  function makeGear(r=0.50,height=0.14,teeth=12){
+    const p=[],n=[],idx=[],hh=height*0.5,ir=r*0.78,holeR=r*0.24,step=Math.PI*2/teeth;
+    const pushTri=(a,b,c,nx,ny,nz)=>{const o=p.length/3;p.push(...a,...b,...c);for(let k=0;k<3;k++)n.push(nx,ny,nz);idx.push(o,o+1,o+2);};
+    const pushQuad=(a,b,c,d,nx,ny,nz)=>{const o=p.length/3;p.push(...a,...b,...c,...d);for(let k=0;k<4;k++)n.push(nx,ny,nz);idx.push(o,o+1,o+2,o,o+2,o+3);};
+    const wall=(x0,z0,x1,z1)=>{const dx=x1-x0,dz=z1-z0,l=Math.hypot(dx,dz)||1,nx=dz/l,nz=-dx/l;pushQuad([x0,-hh,z0],[x1,-hh,z1],[x1,hh,z1],[x0,hh,z0],nx,0,nz);};
+    for(let i=0;i<teeth;i++){
+      const a0=i*step,a1=a0+step*0.22,a2=a0+step*0.30,a3=a0+step*0.70,a4=a0+step*0.78,a5=a0+step;
+      const pts=[
+        [Math.cos(a0)*ir,Math.sin(a0)*ir],
+        [Math.cos(a1)*ir,Math.sin(a1)*ir],
+        [Math.cos(a2)*r, Math.sin(a2)*r],
+        [Math.cos(a3)*r, Math.sin(a3)*r],
+        [Math.cos(a4)*ir,Math.sin(a4)*ir],
+        [Math.cos(a5)*ir,Math.sin(a5)*ir]
+      ];
+      // Outer toothed perimeter walls
+      for(let k=0;k<5;k++) wall(pts[k][0],pts[k][1],pts[k+1][0],pts[k+1][1]);
+      // Top & bottom annulus from inner axle hole to gear root
+      const h0=[Math.cos(a0)*holeR,Math.sin(a0)*holeR],h5=[Math.cos(a5)*holeR,Math.sin(a5)*holeR];
+      pushQuad([h0[0],hh,h0[1]],[pts[0][0],hh,pts[0][1]],[pts[5][0],hh,pts[5][1]],[h5[0],hh,h5[1]],0,1,0);
+      pushQuad([pts[0][0],-hh,pts[0][1]],[h0[0],-hh,h0[1]],[h5[0],-hh,h5[1]],[pts[5][0],-hh,pts[5][1]],0,-1,0);
+      // Inner axle hole wall (normal inward toward axis)
+      const cm=Math.cos((a0+a5)*0.5),sm=Math.sin((a0+a5)*0.5);
+      pushQuad([h5[0],-hh,h5[1]],[h0[0],-hh,h0[1]],[h0[0],hh,h0[1]],[h5[0],hh,h5[1]],-cm,0,-sm);
+      // Top & bottom tooth face caps
+      pushQuad([pts[1][0],hh,pts[1][1]],[pts[2][0],hh,pts[2][1]],[pts[3][0],hh,pts[3][1]],[pts[4][0],hh,pts[4][1]],0,1,0);
+      pushQuad([pts[2][0],-hh,pts[2][1]],[pts[1][0],-hh,pts[1][1]],[pts[4][0],-hh,pts[4][1]],[pts[3][0],-hh,pts[3][1]],0,-1,0);
+      // Fill tiny bevel gaps around tooth base
+      pushTri([pts[0][0],hh,pts[0][1]],[pts[1][0],hh,pts[1][1]],[pts[4][0],hh,pts[4][1]],0,1,0);
+      pushTri([pts[0][0],hh,pts[0][1]],[pts[4][0],hh,pts[4][1]],[pts[5][0],hh,pts[5][1]],0,1,0);
+      pushTri([pts[1][0],-hh,pts[1][1]],[pts[0][0],-hh,pts[0][1]],[pts[4][0],-hh,pts[4][1]],0,-1,0);
+      pushTri([pts[4][0],-hh,pts[4][1]],[pts[0][0],-hh,pts[0][1]],[pts[5][0],-hh,pts[5][1]],0,-1,0);
+    }
+    return{pos:new Float32Array(p),norm:new Float32Array(n),idx:new Uint16Array(idx)};
+  }
 
   const canvas = document.getElementById('gl'), gl = canvas.getContext('webgl', { antialias: true, alpha: false });
   if (!gl) { alert('WebGL is not supported.'); return; }
@@ -66,7 +119,11 @@
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 3,-1, -1,3]), gl.STATIC_DRAW);
 
   function up(g){const vb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,vb);gl.bufferData(gl.ARRAY_BUFFER,g.pos,gl.STATIC_DRAW);const nb=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,nb);gl.bufferData(gl.ARRAY_BUFFER,g.norm,gl.STATIC_DRAW);const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,g.idx,gl.STATIC_DRAW);return{vb,nb,ib,count:g.idx.length};}
-  const GEO = { box:up(makeBox()), sphere:up(makeSphere(0.5)), cyl:up(makeCylinder(0.5,0.5,1)), cone:up(makeCylinder(0.001,0.5,1)), taper:up(makeCylinder(0.42,0.55,1,12)), islandCone:up(makeCylinder(1.0,0.12,1,14)), octa:up(makeOcta(0.5)) };
+  const GEO = { box:up(makeBox()), sphere:up(makeSphere(0.5)), cyl:up(makeCylinder(0.5,0.5,1)), cone:up(makeCylinder(0.001,0.5,1)), taper:up(makeCylinder(0.42,0.55,1,12)), islandCone:up(makeCylinder(1.0,0.12,1,14)), octa:up(makeOcta(0.5)), ring:up(makeRing(0.42,0.50,0.10,36)), gear:up(makeGear(0.50,0.14,12)) };
+  Object.keys(GEO).forEach((k) => { GEO[k].kind = k; });
+  window.__THREE_DEPTH_WRITE = true;
+  const _origDepthMask = gl.depthMask.bind(gl);
+  gl.depthMask = (v) => { window.__THREE_DEPTH_WRITE = Boolean(v); return _origDepthMask(v); };
   const tmpMat = Mat4.create(), childMat = Mat4.create();
   let lastGeo = null;
   function drawSkyBackdrop(zenith, horizon, fogCol, time=0, aurora=0, yaw=0) {
@@ -88,6 +145,6 @@
     gl.useProgram(prog);
     lastGeo = null;
   }
-  function drawMesh(geo,m,col,em=[0,0,0],alpha=1){if(geo!==lastGeo){gl.bindBuffer(gl.ARRAY_BUFFER,geo.vb);gl.enableVertexAttribArray(LOC.aPos);gl.vertexAttribPointer(LOC.aPos,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,geo.nb);gl.enableVertexAttribArray(LOC.aNorm);gl.vertexAttribPointer(LOC.aNorm,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.ib);lastGeo=geo;}gl.uniformMatrix4fv(LOC.uModel,false,m);gl.uniform3fv(LOC.uColor,col);gl.uniform3fv(LOC.uEmissive,em);gl.uniform1f(LOC.uAlpha,alpha);gl.drawElements(gl.TRIANGLES,geo.count,gl.UNSIGNED_SHORT,0);}
+  function drawMesh(geo,m,col,em=[0,0,0],alpha=1){if(window.__THREE_ACTIVE&&window.__THREE_ENGINE){window.__THREE_ENGINE.pushDraw(geo.kind||'box',m,col,em,alpha,window.__THREE_DEPTH_WRITE);return;}if(geo!==lastGeo){gl.bindBuffer(gl.ARRAY_BUFFER,geo.vb);gl.enableVertexAttribArray(LOC.aPos);gl.vertexAttribPointer(LOC.aPos,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ARRAY_BUFFER,geo.nb);gl.enableVertexAttribArray(LOC.aNorm);gl.vertexAttribPointer(LOC.aNorm,3,gl.FLOAT,false,0,0);gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,geo.ib);lastGeo=geo;}gl.uniformMatrix4fv(LOC.uModel,false,m);gl.uniform3fv(LOC.uColor,col);gl.uniform3fv(LOC.uEmissive,em);gl.uniform1f(LOC.uAlpha,alpha);gl.drawElements(gl.TRIANGLES,geo.count,gl.UNSIGNED_SHORT,0);}
   function drawPart(pMat,geo,pos,rot,sc,col,em=[0,0,0],alpha=1){Mat4.fromTRS(tmpMat,pos,rot,sc);if(pMat){Mat4.multiply(childMat,pMat,tmpMat);drawMesh(geo,childMat,col,em,alpha);}else drawMesh(geo,tmpMat,col,em,alpha);}
 

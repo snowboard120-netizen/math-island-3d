@@ -8,6 +8,7 @@
   const lcm = (a, b) => Math.abs(a * b) / gcd(a, b);
   const fmtFrac = (n, d) => { const g = gcd(n, d); const nn = n / g, dd = d / g; return dd === 1 ? String(nn) : `${nn}/${dd}`; };
   const isPrime = (n) => { if (n < 2) return false; for (let i = 2; i * i <= n; i++) if (n % i === 0) return false; return true; };
+  const isNumericAnswer = (ans) => /^-?\d+(\.\d+)?$/.test(String(ans).trim());
 
   const GRADE_TOPICS = {
     2: [
@@ -17,42 +18,62 @@
       { id:'ops',      zh:'運算符號混合',   en:'Mixed Operators' },
       { id:'time2',    zh:'時鐘與經過時間', en:'Time & Clocks' },
       { id:'money2',   zh:'港元與找贖',     en:'HKD Money & Change' },
-      { id:'compare2', zh:'比大小與位值',   en:'Compare & Place Value' }
+      { id:'compare2', zh:'比大小與位值',   en:'Compare & Place Value' },
+      { id:'pattern2', zh:'數列與圖形規律', en:'Number Patterns' },
+      { id:'length2',  zh:'厘米與米',       en:'cm & m' },
+      { id:'weight2',  zh:'克與公斤',       en:'g & kg' },
+      { id:'shape2',   zh:'圖形邊與角',     en:'Sides & Corners' }
     ],
     3: [
-      { id:'all',     zh:'全部小三課題', en:'All P3 Topics' },
-      { id:'addsub3', zh:'三位數加減',   en:'3-Digit Add/Sub' },
-      { id:'muldiv3', zh:'乘除法與餘數', en:'Mul/Div/Remainder' },
-      { id:'frac3',   zh:'同分母分數',   en:'Like Fractions' },
-      { id:'perim3',  zh:'長方形周界',   en:'Perimeter' },
-      { id:'angle3',  zh:'角的認識',     en:'Angles' },
-      { id:'unit3',   zh:'單位換算',     en:'Units & Elapsed Time' }
+      { id:'all',       zh:'全部小三課題',   en:'All P3 Topics' },
+      { id:'addsub3',   zh:'三位數加減',     en:'3-Digit Add/Sub' },
+      { id:'muldiv3',   zh:'乘除法與餘數',   en:'Mul/Div/Remainder' },
+      { id:'frac3',     zh:'同分母分數',     en:'Like Fractions' },
+      { id:'perim3',    zh:'長方形周界',     en:'Perimeter' },
+      { id:'angle3',    zh:'角的認識',       en:'Angles' },
+      { id:'unit3',     zh:'單位換算',       en:'Units & Elapsed Time' },
+      { id:'pattern3',  zh:'等差與倍數規律', en:'Patterns' },
+      { id:'money3',    zh:'購物計算與找贖', en:'Shopping & Change' },
+      { id:'capacity3', zh:'升與毫升',       en:'L & mL' },
+      { id:'fraccmp3',  zh:'分數比大小與等值', en:'Fraction Compare' }
     ],
     4: [
-      { id:'all',     zh:'全部小四課題',     en:'All P4 Topics' },
-      { id:'mixed4',  zh:'四則混合運算',     en:'Mixed Ops' },
-      { id:'factor4', zh:'公因數與公倍數',   en:'HCF & LCM' },
-      { id:'area4',   zh:'長方形面積',       en:'Rectangle Area' },
-      { id:'dec4',    zh:'小數加減',         en:'Decimals Add/Sub' },
-      { id:'chart4',  zh:'棒形圖閱讀',       en:'Bar Charts' },
-      { id:'mult4',   zh:'質數與倍數',       en:'Primes & Multiples' }
+      { id:'all',      zh:'全部小四課題',     en:'All P4 Topics' },
+      { id:'mixed4',   zh:'四則混合運算',     en:'Mixed Ops' },
+      { id:'factor4',  zh:'公因數與公倍數',   en:'HCF & LCM' },
+      { id:'area4',    zh:'長方形面積',       en:'Rectangle Area' },
+      { id:'dec4',     zh:'小數加減',         en:'Decimals Add/Sub' },
+      { id:'chart4',   zh:'棒形圖閱讀',       en:'Bar Charts' },
+      { id:'mult4',    zh:'質數與倍數',       en:'Primes & Multiples' },
+      { id:'angle4',   zh:'角度計算',         en:'Angle Sums' },
+      { id:'time4',    zh:'24小時制與行程',   en:'24h Time' },
+      { id:'pattern4', zh:'平方數與規律',     en:'Squares & Patterns' },
+      { id:'perim4',   zh:'正方形與複合周界', en:'Square & Perimeter' }
     ],
     5: [
-      { id:'all',   zh:'全部小五課題', en:'All P5 Topics' },
-      { id:'frac5', zh:'異分母分數',   en:'Unlike Fractions' },
-      { id:'dec5',  zh:'小數乘除',     en:'Decimal Mul/Div' },
-      { id:'area5', zh:'多邊形面積',   en:'Polygon Area' },
-      { id:'vol5',  zh:'立體體積',     en:'Volume (Cuboid)' },
-      { id:'alg5',  zh:'簡易方程',     en:'Simple Equations' }
+      { id:'all',      zh:'全部小五課題', en:'All P5 Topics' },
+      { id:'frac5',    zh:'異分母分數',   en:'Unlike Fractions' },
+      { id:'dec5',     zh:'小數乘除',     en:'Decimal Mul/Div' },
+      { id:'area5',    zh:'多邊形面積',   en:'Polygon Area' },
+      { id:'vol5',     zh:'立體體積',     en:'Volume (Cuboid)' },
+      { id:'alg5',     zh:'簡易方程',     en:'Simple Equations' },
+      { id:'percent5', zh:'百分數與小數', en:'Percent ↔ Decimal' },
+      { id:'ratio5',   zh:'簡易比與縮放', en:'Simple Ratios' },
+      { id:'avg5',     zh:'平均數基礎',   en:'Averages' },
+      { id:'time5',    zh:'時間加減',     en:'Time Intervals' }
     ],
     6: [
-      { id:'all',    zh:'全部小六課題', en:'All P6 Topics' },
-      { id:'pct6',   zh:'百分數與折扣', en:'Percentages' },
-      { id:'avg6',   zh:'平均數',       en:'Averages' },
-      { id:'speed6', zh:'速率行程',     en:'Speed / Dist / Time' },
-      { id:'ratio6', zh:'比與比例分配', en:'Ratios' },
-      { id:'angle6', zh:'角度計算',     en:'Angle Equations' },
-      { id:'alg6',   zh:'兩步方程',     en:'2-Step Equations' }
+      { id:'all',      zh:'全部小六課題', en:'All P6 Topics' },
+      { id:'pct6',     zh:'百分數與折扣', en:'Percentages' },
+      { id:'avg6',     zh:'平均數',       en:'Averages' },
+      { id:'speed6',   zh:'速率行程',     en:'Speed / Dist / Time' },
+      { id:'ratio6',   zh:'比與比例分配', en:'Ratios' },
+      { id:'angle6',   zh:'角度計算',     en:'Angle Equations' },
+      { id:'alg6',     zh:'兩步方程',     en:'2-Step Equations' },
+      { id:'circle6',  zh:'圓周與圓面積', en:'Circle π≈3.14' },
+      { id:'pct_chg6', zh:'百分率增減',   en:'Percent Change' },
+      { id:'prob6',    zh:'簡易機率',     en:'Simple Probability' },
+      { id:'net6',     zh:'柱體表面積',   en:'Surface Area' }
     ]
   };
 
@@ -99,6 +120,10 @@
 
   function svgTriangle(b, h) {
     return `<svg width="148" height="76" viewBox="0 0 148 76"><polygon points="16,58 96,58 60,12" fill="#a855f7" fill-opacity="0.32" stroke="#fde047" stroke-width="2.5"/><line x1="60" y1="12" x2="60" y2="58" stroke="#7dd3fc" stroke-width="2" stroke-dasharray="3,3"/><text x="56" y="71" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">${L(`底 ${b}cm`, `Base ${b}cm`)}</text><text x="68" y="38" fill="#7dd3fc" font-size="11" font-weight="bold">${L(`高 ${h}cm`, `H ${h}cm`)}</text></svg>`;
+  }
+
+  function svgAngleTriangle(a, b) {
+    return `<svg width="156" height="86" viewBox="0 0 156 86"><polygon points="22,68 134,68 82,14" fill="#38bdf8" fill-opacity="0.22" stroke="#fde047" stroke-width="2.5" stroke-linejoin="round"/><path d="M 42 68 A 20 20 0 0 0 36 53" fill="#f472b6" fill-opacity="0.38" stroke="#f9a8d4" stroke-width="1.5"/><path d="M 116 68 A 18 18 0 0 1 121 55" fill="#34d399" fill-opacity="0.38" stroke="#6ee7b7" stroke-width="1.5"/><path d="M 70 26 A 16 16 0 0 0 94 26" fill="#c084fc" fill-opacity="0.42" stroke="#d8b4fe" stroke-width="1.5"/><text x="48" y="61" fill="#fbcfe8" font-size="11" font-weight="bold">${a}°</text><text x="108" y="61" fill="#a7f3d0" font-size="11" font-weight="bold" text-anchor="end">${b}°</text><text x="82" y="38" fill="#fef08a" font-size="12" font-weight="bold" text-anchor="middle">?°</text><text x="78" y="81" fill="#cbd5e1" font-size="9.5" text-anchor="middle">${L('三角形內角和 = 180°', 'Angle sum = 180°')}</text></svg>`;
   }
 
   function svgParallelogram(b, h) {
@@ -185,17 +210,89 @@
     return `<svg width="${w}" height="84" viewBox="0 0 ${w} 84"><line x1="16" y1="${baseY}" x2="${w - 6}" y2="${baseY}" stroke="#94a3b8" stroke-width="1.5"/>${bars}</svg>`;
   }
 
+  function svgPolygon(sides) {
+    const cx = 54, cy = 40, r = 28;
+    const pts = [];
+    for (let i = 0; i < sides; i++) {
+      const a = -Math.PI / 2 + (i * 2 * Math.PI) / sides;
+      pts.push(`${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`);
+    }
+    return `<svg width="108" height="80" viewBox="0 0 108 80"><polygon points="${pts.join(' ')}" fill="#a855f7" fill-opacity="0.32" stroke="#fde047" stroke-width="2.5" stroke-linejoin="round"/></svg>`;
+  }
+
+  function svgCircle(label, isDiameter = false) {
+    const cx = 56, cy = 42, r = 30;
+    const line = isDiameter
+      ? `<line x1="${cx - r}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#7dd3fc" stroke-width="2.2"/><text x="${cx}" y="${cy - 6}" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">d = ${label}</text>`
+      : `<line x1="${cx}" y1="${cy}" x2="${cx + r}" y2="${cy}" stroke="#7dd3fc" stroke-width="2.2"/><text x="${cx + r / 2}" y="${cy - 6}" fill="#fef08a" font-size="11" font-weight="bold" text-anchor="middle">r = ${label}</text>`;
+    return `<svg width="128" height="84" viewBox="0 0 128 84"><circle cx="${cx}" cy="${cy}" r="${r}" fill="#38bdf8" fill-opacity="0.22" stroke="#fde047" stroke-width="2.5"/><circle cx="${cx}" cy="${cy}" r="2.6" fill="#fef08a"/>${line}</svg>`;
+  }
+
+  /**
+   * Returns combat countdown duration in seconds.
+   * Convention: 0 means NO countdown (Zen Mode active).
+   */
+  function getTimerDuration(grade) {
+    if (typeof saveData !== 'undefined' && saveData && saveData.zenMode) return 0;
+    const g = Math.max(2, Math.min(6, Math.round(Number(grade) || 3)));
+    let sec = Math.max(16, 30 - (g - 2) * 2);
+    if (typeof saveData !== 'undefined' && saveData && saveData.equippedPet === 'turtle') {
+      sec += 4;
+    }
+    return sec;
+  }
+
+  /**
+   * Gently mixes in a weak topic (attempts >= 2 and accuracy < 0.65) for review.
+   * Returns a topic id string or null if normal deck selection should be used.
+   */
+  function pickAdaptiveTopic(grade, stats) {
+    const list = (GRADE_TOPICS[grade] || GRADE_TOPICS[3]).filter(t => t.id !== 'all').map(t => t.id);
+    if (!stats || typeof stats !== 'object') return null;
+    const weak = [];
+    for (const id of list) {
+      const s = stats[id];
+      if (!s || typeof s !== 'object') continue;
+      const right = Number(s.right != null ? s.right : s.correct) || 0;
+      const wrong = Number(s.wrong != null ? s.wrong : s.incorrect) || 0;
+      const total = Number(s.total != null ? s.total : (right + wrong)) || 0;
+      if (total >= 2 && (right / total) < 0.65) {
+        weak.push({ id, acc: right / total });
+      }
+    }
+    if (weak.length === 0) return null;
+    weak.sort((a, b) => a.acc - b.acc);
+    return weak[Math.random() < 0.65 ? 0 : randInt(0, weak.length - 1)].id;
+  }
+
   class MathGenerator {
     constructor() {
       this.grade = saveData.grade || 3;
       this.topic = 'all';
       this.streak = 0;
       this.recentKeys = [];
+      this.stageTopicHistory = [];
+      this.currentStageTopics = new Set();
+      this.currentWorldId = null;
       this.topicDeck = [];
       this.deckGrade = this.grade;
+      this.questionCount = 0;
     }
 
-    getBulletTimeSeconds() { return Math.max(16, 30 - (this.grade - 2) * 2); }
+    /** Returns countdown seconds, or 0 when Zen Mode disables the timer. */
+    getBulletTimeSeconds() { return getTimerDuration(this.grade); }
+
+    onStageChanged(worldId) {
+      if (worldId === this.currentWorldId) return;
+      if (this.currentStageTopics && this.currentStageTopics.size > 0) {
+        this.stageTopicHistory.push(new Set(this.currentStageTopics));
+        if (this.stageTopicHistory.length > 3) {
+          this.stageTopicHistory.shift();
+        }
+      }
+      this.currentStageTopics = new Set();
+      this.currentWorldId = worldId;
+    }
 
     _nextTopicFromDeck(g) {
       const list = (GRADE_TOPICS[g] || GRADE_TOPICS[3]).filter(t => t.id !== 'all').map(t => t.id);
@@ -203,12 +300,56 @@
         this.deckGrade = g;
         this.topicDeck = shuffle(list);
       }
-      return this.topicDeck.pop();
+
+      const historySet = new Set();
+      for (const stageSet of this.stageTopicHistory) {
+        if (stageSet) for (const t of stageSet) historySet.add(t);
+      }
+
+      // Priority 1: topics not used in last 3 stages AND not yet used in current stage
+      let candidates = this.topicDeck.filter(t => !historySet.has(t) && !this.currentStageTopics.has(t));
+      if (candidates.length === 0) {
+        candidates = list.filter(t => !historySet.has(t) && !this.currentStageTopics.has(t));
+      }
+
+      // Priority 2: topics not yet used in current stage (prefer oldest stage history first)
+      if (candidates.length === 0) {
+        const freshInStage = list.filter(t => !this.currentStageTopics.has(t));
+        if (freshInStage.length > 0) {
+          // Score each topic by how recently it appeared (-1 = not in history, 0 = oldest, ..., 2 = most recent)
+          let minRecency = Infinity;
+          const scored = freshInStage.map(t => {
+            let lastIdx = -1;
+            for (let i = this.stageTopicHistory.length - 1; i >= 0; i--) {
+              if (this.stageTopicHistory[i] && this.stageTopicHistory[i].has(t)) {
+                lastIdx = i;
+                break;
+              }
+            }
+            if (lastIdx < minRecency) minRecency = lastIdx;
+            return { t, lastIdx };
+          });
+          candidates = scored.filter(x => x.lastIdx === minRecency).map(x => x.t);
+        }
+      }
+
+      let chosen;
+      if (candidates.length > 0) {
+        chosen = pick(candidates);
+        const idx = this.topicDeck.indexOf(chosen);
+        if (idx >= 0) this.topicDeck.splice(idx, 1);
+      } else {
+        if (this.topicDeck.length === 0) this.topicDeck = shuffle(list);
+        chosen = this.topicDeck.pop();
+      }
+
+      this.currentStageTopics.add(chosen);
+      return chosen;
     }
 
     _pushRecent(key) {
       this.recentKeys.push(key);
-      if (this.recentKeys.length > 24) this.recentKeys.shift();
+      if (this.recentKeys.length > 90) this.recentKeys.shift();
     }
 
     _buildPuzzle(g, optionCount) {
@@ -235,7 +376,8 @@
       return {
         text, ans: String(ans), hint,
         choices: makeNumChoices(ans, optionCount, Math.max(5, g * 2)).map(String),
-        diagram: '', topic: 'puzzle', tag: 'puzzle', mode: 'puzzle', sub: `P${g}`
+        diagram: '', topic: 'puzzle', tag: 'puzzle', mode: 'puzzle', sub: `P${g}`,
+        inputType: isNumericAnswer(ans) ? 'number' : 'choice'
       };
     }
 
@@ -338,7 +480,7 @@
             hint = L(`計 ${pay} - ${cost}！`, `Compute ${pay} - ${cost}!`);
             choices = makeStrChoices(ans, [`$${pay - cost + 5}`, `$${Math.max(1, pay - cost - 5)}`, `$${pay - cost + 1}`, `$${pay - cost + 10}`], optionCount);
           }
-        } else {
+        } else if (chosen === 'compare2') {
           // compare2
           if (Math.random() < 0.55) {
             const a = randInt(10, 99), b = randInt(10, 99);
@@ -359,6 +501,110 @@
             text = L(`${num} 中「${pos.zh}」代表多少？`, `In ${num}, what is the value of the ${pos.en} digit?`);
             hint = L(`${num} = ${h * 100} + ${t * 10} + ${o}`, `${num} = ${h * 100} + ${t * 10} + ${o}`);
             choices = makeStrChoices(ans, [String(h), String(t * 10), String(h * 100), String(o), String(t), String(h * 10)], optionCount);
+          }
+        } else if (chosen === 'pattern2') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const step = pick([2, 3, 4, 5, 10]), start = randInt(2, 25);
+            const seq = [start, start + step, start + step * 2, start + step * 3];
+            ans = String(start + step * 4);
+            text = L(`找規律填數：${seq.join(', ')}, ?`, `Find the next number: ${seq.join(', ')}, ?`);
+            hint = L(`每次加 ${step}！`, `Each number adds ${step}!`);
+            choices = makeNumChoices(Number(ans), optionCount, Math.max(5, step * 2)).map(String);
+          } else if (v === 1) {
+            const step = pick([2, 3, 4, 5]), end = randInt(5, 20);
+            const seq = [end + step * 4, end + step * 3, end + step * 2, end + step];
+            ans = String(end);
+            text = L(`找規律填數：${seq.join(', ')}, ?`, `Find the next number: ${seq.join(', ')}, ?`);
+            hint = L(`每次減 ${step}！`, `Each number subtracts ${step}!`);
+            choices = makeNumChoices(end, optionCount, Math.max(5, step * 2)).map(String);
+          } else {
+            const step = pick([2, 3, 5, 10]), start = randInt(4, 24);
+            ans = String(start + step * 2);
+            text = L(`填出缺少的數：${start}, ${start + step}, ?, ${start + step * 3}`, `Find the missing number: ${start}, ${start + step}, ?, ${start + step * 3}`);
+            hint = L(`相鄰兩個數相差 ${step}！`, `Each jump is +${step}!`);
+            choices = makeNumChoices(Number(ans), optionCount, Math.max(5, step * 2)).map(String);
+          }
+        } else if (chosen === 'length2') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const m = randInt(1, 5), cm = pick([0, 10, 20, 30, 50, 80]);
+            const tot = m * 100 + cm;
+            ans = String(tot);
+            text = cm === 0
+              ? L(`${m} m 等於多少 cm？`, `${m} m = ? cm`)
+              : L(`${m} m ${cm} cm 等於多少 cm？`, `${m} m ${cm} cm = ? cm`);
+            hint = L('1 m = 100 cm！', '1 m = 100 cm!');
+            choices = makeNumChoices(tot, optionCount, 20).map(String);
+          } else if (v === 1) {
+            const a = randInt(12, 48), b = randInt(8, 35);
+            const item = pick([{zh:'絲帶',en:'ribbons'},{zh:'鉛筆',en:'pencils'},{zh:'木棍',en:'sticks'}]);
+            ans = String(a + b);
+            text = L(`兩條${item.zh}分別長 ${a} cm 和 ${b} cm，共長多少 cm？`, `Two ${item.en} are ${a} cm and ${b} cm. Total length (cm)?`);
+            hint = L(`把 ${a} + ${b} 加起來！`, `Add ${a} + ${b}!`);
+            choices = makeNumChoices(a + b, optionCount, 12).map(String);
+          } else {
+            const a = randInt(30, 85), b = randInt(10, a - 8);
+            ans = String(a - b);
+            text = L(`紅線長 ${a} cm，藍線長 ${b} cm，紅線比藍線長多少 cm？`, `Red string is ${a} cm, blue is ${b} cm. How much longer (cm)?`);
+            hint = L(`計 ${a} - ${b}！`, `Compute ${a} - ${b}!`);
+            choices = makeNumChoices(a - b, optionCount, 12).map(String);
+          }
+        } else if (chosen === 'weight2') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const kg = randInt(1, 5), gPart = pick([0, 200, 500]);
+            const tot = kg * 1000 + gPart;
+            ans = String(tot);
+            text = gPart === 0
+              ? L(`${kg} kg 等於多少 g？`, `${kg} kg = ? g`)
+              : L(`${kg} kg ${gPart} g 等於多少 g？`, `${kg} kg ${gPart} g = ? g`);
+            hint = L('1 kg = 1000 g！', '1 kg = 1000 g!');
+            choices = makeNumChoices(tot, optionCount, 200).map(String);
+          } else if (v === 1) {
+            const a = randInt(1, 6) * 100, b = randInt(1, 5) * 100;
+            ans = String(a + b);
+            text = L(`蘋果重 ${a} g，橙重 ${b} g，共重多少 g？`, `An apple is ${a} g and an orange is ${b} g. Total (g)?`);
+            hint = L(`計 ${a} + ${b}！`, `Add ${a} + ${b}!`);
+            choices = makeNumChoices(a + b, optionCount, 150).map(String);
+          } else {
+            const g1 = pick([200, 300, 400, 600, 700, 800]);
+            ans = String(1000 - g1);
+            text = L(`一袋米重 1 kg，吃掉 ${g1} g 後還剩多少 g？`, `A 1 kg bag of rice loses ${g1} g. How many grams left?`);
+            hint = L(`1 kg = 1000 g，計 1000 - ${g1}！`, `1 kg = 1000 g, so 1000 - ${g1}!`);
+            choices = makeNumChoices(1000 - g1, optionCount, 150).map(String);
+          }
+        } else if (chosen === 'shape2') {
+          const shapes = [
+            { zh:'三角形', en:'triangle', s:3 },
+            { zh:'正方形', en:'square', s:4 },
+            { zh:'長方形', en:'rectangle', s:4 },
+            { zh:'五邊形', en:'pentagon', s:5 },
+            { zh:'六邊形', en:'hexagon', s:6 }
+          ];
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const sh = pick(shapes);
+            ans = String(sh.s);
+            text = L(`一個${sh.zh}有多少條邊？`, `How many sides does a ${sh.en} have?`);
+            diagram = sh.en === 'rectangle' ? svgRect('', '') : svgPolygon(sh.s);
+            hint = L('數一數圖形的邊！', 'Count the sides carefully!');
+            choices = makeNumChoices(sh.s, optionCount, 3).map(String);
+          } else if (v === 1) {
+            const sh = pick(shapes);
+            ans = String(sh.s);
+            text = L(`一個${sh.zh}有多少個角（頂點）？`, `How many corners does a ${sh.en} have?`);
+            diagram = sh.en === 'rectangle' ? svgRect('', '') : svgPolygon(sh.s);
+            hint = L('圖形的角數等於邊數！', 'Number of corners equals sides!');
+            choices = makeNumChoices(sh.s, optionCount, 3).map(String);
+          } else {
+            const sh = pick([shapes[0], shapes[1], shapes[3]]);
+            const n = randInt(2, 5);
+            ans = String(sh.s * n);
+            text = L(`${n} 個${sh.zh}共有多少條邊？`, `Total sides of ${n} ${sh.en}s?`);
+            diagram = svgPolygon(sh.s);
+            hint = L(`計 ${n} × ${sh.s}！`, `Compute ${n} × ${sh.s}!`);
+            choices = makeNumChoices(sh.s * n, optionCount, 6).map(String);
           }
         }
       } else if (g === 3) {
@@ -464,7 +710,7 @@
           diagram = svgAngle(deg);
           hint = L('比 90° 小是銳角，剛好 90° 是直角，比 90° 大是鈍角！', '<90° acute, =90° right, >90° obtuse!');
           choices = makeStrChoices(ans, [L('銳角', 'Acute'), L('直角', 'Right'), L('鈍角', 'Obtuse'), L('平角', 'Straight')], optionCount);
-        } else {
+        } else if (chosen === 'unit3') {
           // unit3
           const u = randInt(0, 3);
           if (u === 0) {
@@ -491,6 +737,104 @@
             text = L(`${hr} 小時 ${extra} 分鐘共有多少分鐘？`, `How many minutes in ${hr} hr ${extra} min?`);
             hint = L('1 小時 = 60 分鐘！', '1 hour = 60 minutes!');
             choices = makeNumChoices(hr * 60 + extra, optionCount, 20).map(String);
+          }
+        } else if (chosen === 'pattern3') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const step = randInt(6, 15), start = randInt(5, 40);
+            const seq = [start, start + step, start + step * 2, start + step * 3];
+            ans = String(start + step * 4);
+            text = L(`等差數列：${seq.join(', ')}, ?`, `Arithmetic pattern: ${seq.join(', ')}, ?`);
+            hint = L(`每次增加 ${step}！`, `Each term adds ${step}!`);
+            choices = makeNumChoices(Number(ans), optionCount, Math.max(8, step)).map(String);
+          } else if (v === 1) {
+            const start = randInt(2, 9);
+            const seq = [start, start * 2, start * 4];
+            ans = String(start * 8);
+            text = L(`倍數規律：${seq.join(', ')}, ?`, `Doubling pattern: ${seq.join(', ')}, ?`);
+            hint = L('每個數都是前一個數的 2 倍！', 'Each number doubles the previous one!');
+            choices = makeNumChoices(start * 8, optionCount, Math.max(6, start * 2)).map(String);
+          } else {
+            const m = randInt(4, 9), k = randInt(2, 6);
+            ans = String(m * (k + 2));
+            text = L(`填出缺少的倍數：${m * k}, ${m * (k + 1)}, ?, ${m * (k + 3)}`, `Missing multiple: ${m * k}, ${m * (k + 1)}, ?, ${m * (k + 3)}`);
+            hint = L(`這是 ${m} 的倍數規律！`, `Multiples of ${m}!`);
+            choices = makeNumChoices(m * (k + 2), optionCount, m * 2).map(String);
+          }
+        } else if (chosen === 'money3') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const n = randInt(3, 8), price = randInt(6, 18);
+            const item = pick([{zh:'蛋糕',en:'cakes'},{zh:'原子筆',en:'pens'},{zh:'蘋果',en:'apples'}]);
+            ans = String(n * price);
+            text = L(`每件${item.zh} $${price}，買 ${n} 件共要幾元？`, `${n} ${item.en} at $${price} each. Total ($)?`);
+            hint = L(`計 ${n} × ${price}！`, `Compute ${n} × ${price}!`);
+            choices = makeNumChoices(n * price, optionCount, 12).map(String);
+          } else if (v === 1) {
+            const pay = pick([50, 100]), p1 = randInt(12, Math.floor(pay * 0.45)), p2 = randInt(8, Math.floor(pay * 0.35));
+            const change = pay - (p1 + p2);
+            ans = String(change);
+            text = L(`買了 $${p1} 和 $${p2} 的文具，付 $${pay}，應找回幾元？`, `Items cost $${p1} and $${p2}. Pay $${pay}. Change ($)?`);
+            hint = L(`先加總 ${p1}+${p2}=${p1 + p2}，再用 ${pay} 減！`, `Sum = ${p1 + p2}, then ${pay} - ${p1 + p2}!`);
+            choices = makeNumChoices(change, optionCount, 10).map(String);
+          } else {
+            const n = randInt(2, 5), price = randInt(7, 15), pay = 100, change = pay - n * price;
+            ans = String(change);
+            text = L(`每本簿 $${price}，買 ${n} 本並付 $100，應找回幾元？`, `${n} notebooks at $${price} each. Pay $100. Change ($)?`);
+            hint = L(`先計 ${n}×${price}=${n * price}，再用 100 減！`, `Cost = ${n * price}, then 100 - ${n * price}!`);
+            choices = makeNumChoices(change, optionCount, 12).map(String);
+          }
+        } else if (chosen === 'capacity3') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const l = randInt(1, 5), ml = pick([150, 250, 300, 450, 500, 750]);
+            const tot = l * 1000 + ml;
+            ans = String(tot);
+            text = L(`${l} L ${ml} mL 等於多少 mL？`, `${l} L ${ml} mL = ? mL`);
+            hint = L('1 L = 1000 mL！', '1 L = 1000 mL!');
+            choices = makeNumChoices(tot, optionCount, 250).map(String);
+          } else if (v === 1) {
+            const a = randInt(2, 7) * 100, b = randInt(2, 6) * 100;
+            ans = String(a + b);
+            text = L(`水壺有 ${a} mL，再倒入 ${b} mL，共有多少 mL？`, `Jug has ${a} mL, pour in ${b} mL. Total (mL)?`);
+            hint = L(`計 ${a} + ${b}！`, `Add ${a} + ${b}!`);
+            choices = makeNumChoices(a + b, optionCount, 200).map(String);
+          } else {
+            const l = pick([1, 2]), pour = pick([250, 300, 400, 500, 600, 750]);
+            const left = l * 1000 - pour;
+            ans = String(left);
+            text = L(`一樽 ${l} L 果汁倒出 ${pour} mL，還剩多少 mL？`, `Pour ${pour} mL from a ${l} L bottle. How many mL left?`);
+            hint = L(`${l} L = ${l * 1000} mL，減去 ${pour} mL！`, `${l * 1000} - ${pour}!`);
+            choices = makeNumChoices(left, optionCount, 200).map(String);
+          }
+        } else if (chosen === 'fraccmp3') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            let d1 = randInt(2, 9), d2 = randInt(2, 9);
+            while (d1 === d2) d2 = randInt(2, 9);
+            ans = (1 / d1) > (1 / d2) ? '>' : '<';
+            text = `1/${d1} [ ? ] 1/${d2}`;
+            diagram = svgFractionBar(1, d1);
+            hint = L('分子相同，分母越細，分數越大！', 'Same numerator: smaller denominator is BIGGER!');
+            choices = shuffle(['<', '>', '=', '≠']).slice(0, optionCount);
+            if (!choices.includes(ans)) choices[0] = ans;
+            choices = shuffle(choices);
+          } else if (v === 1) {
+            const den = randInt(2, 6), num = randInt(1, den - 1), k = randInt(2, 4);
+            ans = String(num * k);
+            text = L(`等值分數：${num}/${den} = ?/${den * k}`, `Equivalent fraction: ${num}/${den} = ?/${den * k}`);
+            diagram = svgFractionBar(num, den);
+            hint = L(`分母乘 ${k}，分子也要乘 ${k}！`, `Multiply top and bottom by ${k}!`);
+            choices = makeNumChoices(num * k, optionCount, 4).map(String);
+          } else {
+            const den = pick([4, 6, 8, 10]), num = randInt(1, den - 1);
+            ans = num * 2 > den ? '>' : (num * 2 < den ? '<' : '=');
+            text = `${num}/${den} [ ? ] 1/2`;
+            diagram = svgFractionPie(num, den);
+            hint = L(`1/2 等於 ${den / 2}/${den}！`, `1/2 equals ${den / 2}/${den}!`);
+            choices = shuffle(['<', '>', '=', '≠']).slice(0, optionCount);
+            if (!choices.includes(ans)) choices[0] = ans;
+            choices = shuffle(choices);
           }
         }
       } else if (g === 4) {
@@ -586,7 +930,7 @@
             hint = L(`計 ${maxVal} - ${minVal}！`, `Compute ${maxVal} - ${minVal}!`);
             choices = makeNumChoices(maxVal - minVal, optionCount, 6).map(String);
           }
-        } else {
+        } else if (chosen === 'mult4') {
           // mult4
           if (Math.random() < 0.5) {
             const primes = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29];
@@ -603,6 +947,111 @@
             hint = L(`找出可以被 ${base} 整除的數！`, `Find the number divisible by ${base}!`);
             const dists = [good + 1, good - 1, good + 2, good - 2, good + 3].filter(x => x > 0 && x % base !== 0);
             choices = makeStrChoices(ans, dists.map(String), optionCount);
+          }
+        } else if (chosen === 'angle4') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const a = randInt(20, 70), b = 90 - a;
+            ans = String(b);
+            text = L(`直角 90° 中，已知一角是 ${a}°，另一角是多少度？`, `Right angle (90°): one part is ${a}°. Find the other (°):`);
+            diagram = svgAngle(a);
+            hint = L(`用 90° - ${a}°！`, `Compute 90° - ${a}°!`);
+            choices = makeNumChoices(b, optionCount, 12).map(String);
+          } else if (v === 1) {
+            const a = randInt(35, 145), b = 180 - a;
+            ans = String(b);
+            text = L(`直線上的鄰角和是 180°，其中一角 ${a}°，另一角是多少度？`, `Angles on a line sum to 180°. One is ${a}°. Find the other (°):`);
+            diagram = svgAngle(a);
+            hint = L(`用 180° - ${a}°！`, `Compute 180° - ${a}°!`);
+            choices = makeNumChoices(b, optionCount, 15).map(String);
+          } else {
+            const a = randInt(30, 80), b = randInt(30, 80), c = 180 - a - b;
+            ans = String(c);
+            text = L(`三角形兩個內角分別是 ${a}° 和 ${b}°，第三角是多少度？`, `Triangle has ${a}° and ${b}°. Find the 3rd angle (°):`);
+            diagram = svgAngleTriangle(a, b);
+            hint = L(`180° - ${a}° - ${b}°！`, `180° - ${a}° - ${b}°!`);
+            choices = makeNumChoices(c, optionCount, 12).map(String);
+          }
+        } else if (chosen === 'time4') {
+          const fmt24 = (hh, mm) => `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const pmH = randInt(1, 11), m = pick([0, 15, 30, 45]);
+            ans = fmt24(pmH + 12, m);
+            text = L(`下午 ${pmH}:${String(m).padStart(2, '0')} 用 24 小時報時法是什麼？`, `Write ${pmH}:${String(m).padStart(2, '0')} PM in 24-hour time:`);
+            hint = L(`下午時間的小時數加 12（${pmH}+12=${pmH + 12}）！`, `Add 12 to PM hour (${pmH}+12=${pmH + 12})!`);
+            const dists = [fmt24(pmH, m), fmt24((pmH + 11) % 24, m), fmt24((pmH + 13) % 24, m), fmt24(pmH + 12, (m + 30) % 60)];
+            choices = makeStrChoices(ans, dists, optionCount);
+          } else if (v === 1) {
+            const h1 = randInt(8, 19), m1 = pick([0, 10, 15, 20, 30, 40]);
+            const dur = pick([25, 35, 45, 50, 65, 75]);
+            const tot = h1 * 60 + m1 + dur;
+            const h2 = Math.floor(tot / 60) % 24, m2 = tot % 60;
+            ans = String(dur);
+            text = L(`列車 ${fmt24(h1, m1)} 開出，${fmt24(h2, m2)} 到達，車程共多少分鐘？`, `Train departs ${fmt24(h1, m1)}, arrives ${fmt24(h2, m2)}. Duration (min)?`);
+            hint = L('計算兩個時間相差多少分鐘！', 'Count minutes from start to arrival!');
+            choices = makeNumChoices(dur, optionCount, 15).map(String);
+          } else {
+            const h1 = randInt(9, 18), m1 = pick([0, 15, 20, 30, 45]);
+            const dur = pick([20, 30, 45, 50, 60]);
+            const tot = h1 * 60 + m1 + dur;
+            const h2 = Math.floor(tot / 60) % 24, m2 = tot % 60;
+            ans = fmt24(h2, m2);
+            text = L(`${fmt24(h1, m1)} 出發，行程 ${dur} 分鐘，何時到達？`, `Depart ${fmt24(h1, m1)}, travel ${dur} min. Arrival (24h)?`);
+            hint = L(`由 ${fmt24(h1, m1)} 加上 ${dur} 分鐘！`, `Add ${dur} min to ${fmt24(h1, m1)}!`);
+            const dists = [fmt24(h2, (m2 + 15) % 60), fmt24((h2 + 1) % 24, m2), fmt24(h1, (m1 + dur) % 60), fmt24(h2, (m2 + 30) % 60)];
+            choices = makeStrChoices(ans, dists, optionCount);
+          }
+        } else if (chosen === 'pattern4') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const k = randInt(1, 5);
+            const seq = [k, k + 1, k + 2, k + 3].map(x => x * x);
+            ans = String((k + 4) * (k + 4));
+            text = L(`平方數規律：${seq.join(', ')}, ?`, `Square number pattern: ${seq.join(', ')}, ?`);
+            hint = L(`下一個數是 ${k + 4} × ${k + 4}！`, `Next term is ${k + 4} × ${k + 4}!`);
+            choices = makeNumChoices(Number(ans), optionCount, 12).map(String);
+          } else if (v === 1) {
+            const base = randInt(1, 5), d0 = randInt(2, 4);
+            const t1 = base;
+            const t2 = t1 + d0;
+            const t3 = t2 + d0 + 1;
+            const t4 = t3 + d0 + 2;
+            const t5 = t4 + d0 + 3;
+            ans = String(t5);
+            text = L(`找規律填數：${t1}, ${t2}, ${t3}, ${t4}, ?`, `Find the next term: ${t1}, ${t2}, ${t3}, ${t4}, ?`);
+            hint = L(`每次加的數分別是 +${d0}, +${d0 + 1}, +${d0 + 2}, +${d0 + 3}！`, `Differences grow by 1 each step (+${d0 + 3} next)!`);
+            choices = makeNumChoices(t5, optionCount, 8).map(String);
+          } else {
+            const n = randInt(4, 12);
+            ans = String(n * n);
+            text = L(`第 ${n} 個平方數（${n} × ${n}）是多少？`, `What is the ${n}th square number (${n} × ${n})?`);
+            hint = L(`計 ${n} × ${n}！`, `Compute ${n} × ${n}!`);
+            choices = makeNumChoices(n * n, optionCount, 14).map(String);
+          }
+        } else if (chosen === 'perim4') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const s = randInt(5, 18), p = s * 4;
+            ans = String(s);
+            text = L(`正方形周界是 ${p} cm，每條邊長多少 cm？`, `A square has perimeter ${p} cm. Side length (cm)?`);
+            diagram = svgRect('? cm', '? cm');
+            hint = L(`邊長 = ${p} ÷ 4！`, `Side = ${p} ÷ 4!`);
+            choices = makeNumChoices(s, optionCount, 5).map(String);
+          } else if (v === 1) {
+            const s = randInt(3, 12);
+            ans = String(6 * s);
+            text = L(`兩個邊長 ${s} cm 的正方形並排拼成長方形，周界是多少 cm？`, `Two ${s} cm squares joined side-by-side. Perimeter (cm)?`);
+            diagram = svgRect(`${s * 2}cm`, `${s}cm`);
+            hint = L(`長=${s * 2}，闊=${s}，周界=(${s * 2}+${s})×2！`, `(${s * 2} + ${s}) × 2 = ${6 * s}!`);
+            choices = makeNumChoices(6 * s, optionCount, 10).map(String);
+          } else {
+            const w = randInt(8, 16), h = randInt(6, 12), p = (w + h) * 2;
+            ans = String(p);
+            text = L(`L形圖形（由長 ${w} cm、闊 ${h} cm 的大長方形右上角剪去一小長方形），外周界是多少 cm？`, `L-shape cut from a ${w}×${h} cm rectangle corner. Perimeter (cm)?`);
+            diagram = svgRect(`${w}cm`, `${h}cm`);
+            hint = L(`平移凹邊後周界等於原長方形 (${w}+${h})×2！`, `Equals full rectangle: (${w}+${h})×2!`);
+            choices = makeNumChoices(p, optionCount, 8).map(String);
           }
         }
       } else if (g === 5) {
@@ -687,7 +1136,7 @@
             hint = L(`體積 = ${s} × ${s} × ${s}！`, `Volume = ${s} × ${s} × ${s}!`);
             choices = makeNumChoices(vol, optionCount, 20).map(String);
           }
-        } else {
+        } else if (chosen === 'alg5') {
           // alg5
           const v = randInt(0, 2);
           if (v === 0) {
@@ -705,6 +1154,104 @@
             ans = String(x); text = `x/${k} + ${c} = ${tot},  x = ?`;
             hint = L(`先計 ${tot}-${c}=${q}，再 ×${k}！`, `Compute ${tot}-${c}=${q}, then ×${k}!`);
             choices = makeNumChoices(x, optionCount, 12).map(String);
+          }
+        } else if (chosen === 'percent5') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const p = pick([5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 60, 65, 75, 80, 90]);
+            ans = (p / 100).toString();
+            text = L(`把 ${p}% 化為小數：`, `Convert ${p}% to a decimal:`);
+            hint = L(`把百分數除以 100（小數點向左移兩位）！`, `Divide by 100 (move decimal 2 places left)!`);
+            choices = makeStrChoices(ans, [((p + 5) / 100).toString(), (Math.max(0.01, p - 5) / 100).toString(), (p / 10).toString(), (p / 1000).toString()], optionCount);
+          } else if (v === 1) {
+            const p = pick([10, 20, 25, 30, 40, 50, 60, 75, 80, 90, 15, 35, 45]);
+            const d = (p / 100).toString();
+            ans = `${p}%`;
+            text = L(`把小數 ${d} 化為百分數：`, `Convert decimal ${d} to a percentage:`);
+            hint = L('把小數乘以 100%！', 'Multiply by 100%!');
+            choices = makeStrChoices(ans, [`${p + 10}%`, `${Math.max(5, p - 10)}%`, `${p * 10}%`, `${Math.round(p / 10)}%`], optionCount);
+          } else {
+            const pct = pick([10, 20, 25, 50, 75]);
+            const base = pct === 25 || pct === 75 ? randInt(1, 8) * 20 : randInt(2, 12) * 10;
+            const res = (base * pct) / 100;
+            ans = String(res);
+            text = L(`${base} 的 ${pct}% 是多少？`, `What is ${pct}% of ${base}?`);
+            hint = L(`計 ${base} × ${pct / 100}！`, `Compute ${base} × ${pct / 100}!`);
+            choices = makeNumChoices(res, optionCount, 12).map(String);
+          }
+        } else if (chosen === 'ratio5') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const a = randInt(1, 5), b = randInt(2, 7), g0 = gcd(a, b);
+            const r1 = a / g0, r2 = b / g0, k = randInt(2, 5);
+            ans = `${r1} : ${r2}`;
+            text = L(`化簡比：${r1 * k} : ${r2 * k}`, `Simplify ratio: ${r1 * k} : ${r2 * k}`);
+            hint = L(`兩邊同時除以 ${k}！`, `Divide both sides by ${k}!`);
+            choices = makeStrChoices(ans, [`${r2} : ${r1}`, `${r1 + 1} : ${r2}`, `${r1} : ${r2 + 1}`, `${r1 * 2} : ${r2 * 2}`], optionCount);
+          } else if (v === 1) {
+            const scale = randInt(2, 6), x = randInt(3, 12);
+            ans = String(x * scale);
+            text = L(`比例是 1 : ${scale}，如果第一項是 ${x}，第二項是多少？`, `Ratio is 1 : ${scale}. If the 1st term is ${x}, what is the 2nd?`);
+            hint = L(`計 ${x} × ${scale}！`, `Multiply ${x} × ${scale}!`);
+            choices = makeNumChoices(x * scale, optionCount, 10).map(String);
+          } else {
+            const a = randInt(2, 5), b = randInt(2, 6), k = randInt(2, 5);
+            ans = String(b * k);
+            text = L(`等比填空：${a} : ${b} = ${a * k} : ?`, `Equivalent ratio: ${a} : ${b} = ${a * k} : ?`);
+            hint = L(`左邊乘以 ${k}，右邊也要乘以 ${k}！`, `Multiply both terms by ${k}!`);
+            choices = makeNumChoices(b * k, optionCount, 8).map(String);
+          }
+        } else if (chosen === 'avg5') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const avg = randInt(8, 28), d1 = randInt(1, 6), d2 = randInt(1, 5);
+            const nums = [avg - d1, avg + d1 - d2, avg + d2];
+            ans = String(avg);
+            text = L(`${nums.join('、')} 的平均數是多少？`, `Average of ${nums.join(', ')}?`);
+            hint = L(`(${nums.join('+')}) ÷ 3！`, `(${nums.join('+')}) ÷ 3!`);
+            choices = makeNumChoices(avg, optionCount, 6).map(String);
+          } else if (v === 1) {
+            const avg = randInt(10, 26), d1 = randInt(1, 6), d2 = randInt(1, 5);
+            const nums = [avg - d1, avg + d1, avg - d2, avg + d2];
+            ans = String(avg);
+            text = L(`${nums.join('、')} 的平均數是多少？`, `Average of ${nums.join(', ')}?`);
+            hint = L(`四數總和 ${avg * 4} ÷ 4！`, `Sum ${avg * 4} ÷ 4!`);
+            choices = makeNumChoices(avg, optionCount, 6).map(String);
+          } else {
+            const n = randInt(3, 6), avg = randInt(8, 25);
+            ans = String(n * avg);
+            text = L(`${n} 個數的平均數是 ${avg}，這 ${n} 個數的總和是多少？`, `The average of ${n} numbers is ${avg}. What is their sum?`);
+            hint = L(`總和 = 平均數 × 個數 = ${avg} × ${n}！`, `Sum = ${avg} × ${n}!`);
+            choices = makeNumChoices(n * avg, optionCount, 14).map(String);
+          }
+        } else if (chosen === 'time5') {
+          const fmt = (hh, mm) => `${String(hh).padStart(2, '0')}:${String(mm).padStart(2, '0')}`;
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const hr = randInt(1, 4), min = pick([10, 15, 20, 25, 30, 40, 45, 50]);
+            ans = String(hr * 60 + min);
+            text = L(`${hr} 小時 ${min} 分鐘等於多少分鐘？`, `${hr} hr ${min} min = ? minutes`);
+            hint = L(`計 ${hr} × 60 + ${min}！`, `Compute ${hr} × 60 + ${min}!`);
+            choices = makeNumChoices(hr * 60 + min, optionCount, 20).map(String);
+          } else if (v === 1) {
+            const h1 = randInt(7, 17), m1 = pick([10, 15, 20, 30, 45]);
+            const addH = randInt(1, 3), addM = pick([15, 20, 30, 45]);
+            const tot = h1 * 60 + m1 + addH * 60 + addM;
+            const h2 = Math.floor(tot / 60) % 24, m2 = tot % 60;
+            ans = fmt(h2, m2);
+            text = L(`${fmt(h1, m1)} 之後 ${addH} 小時 ${addM} 分鐘是幾時？`, `${addH} hr ${addM} min after ${fmt(h1, m1)} is what time?`);
+            hint = L('先加小時，再加分鐘並注意滿 60 進 1！', 'Add hours, then minutes (60 min = 1 hr)!');
+            const dists = [fmt(h2, (m2 + 15) % 60), fmt((h2 + 1) % 24, m2), fmt((h2 + 23) % 24, m2), fmt(h2, (m2 + 30) % 60)];
+            choices = makeStrChoices(ans, dists, optionCount);
+          } else {
+            const h1 = randInt(8, 18), m1 = pick([35, 40, 45, 50]);
+            const dur = pick([30, 35, 40, 45, 50, 55, 65]);
+            const tot = h1 * 60 + m1 + dur;
+            const h2 = Math.floor(tot / 60) % 24, m2 = tot % 60;
+            ans = String(dur);
+            text = L(`由 ${fmt(h1, m1)} 到 ${fmt(h2, m2)} 經過了多少分鐘？`, `Elapsed minutes from ${fmt(h1, m1)} to ${fmt(h2, m2)}?`);
+            hint = L(`先數到 ${fmt(h1 + 1, 0)}（${60 - m1} 分），再加 ${m2} 分！`, `Count to next hour (${60 - m1}m) + ${m2}m!`);
+            choices = makeNumChoices(dur, optionCount, 12).map(String);
           }
         }
       } else {
@@ -784,7 +1331,8 @@
             return {
               text, ans: String(bigShare), hint,
               choices: makeNumChoices(bigShare, optionCount, part).map(String),
-              diagram: '', topic: chosen, tag: chosen, mode: 'combat', sub: `P${g}`
+              diagram: '', topic: chosen, tag: chosen, mode: 'combat', sub: `P${g}`,
+              inputType: isNumericAnswer(bigShare) ? 'number' : 'choice'
             };
           }
         } else if (chosen === 'angle6') {
@@ -799,11 +1347,11 @@
             const a = randInt(35, 80), b = randInt(35, 80), c = 180 - a - b;
             ans = String(c);
             text = L(`三角形內角 ${a}° 和 ${b}°，第三角是多少度？`, `Triangle has angles ${a}° and ${b}°. Find the 3rd angle (°):`);
-            diagram = svgTriangle('?', '?');
+            diagram = svgAngleTriangle(a, b);
             hint = L(`三角形內角和 = 180°：180 - ${a} - ${b}！`, `Angles sum to 180°: 180 - ${a} - ${b}!`);
             choices = makeNumChoices(c, optionCount, 12).map(String);
           }
-        } else {
+        } else if (chosen === 'alg6') {
           // alg6
           const v = randInt(0, 1);
           if (v === 0) {
@@ -818,23 +1366,148 @@
             hint = L(`(${tot} - ${fee}) ÷ ${k}！`, `(${tot} - ${fee}) ÷ ${k}!`);
             choices = makeNumChoices(x, optionCount, 6).map(String);
           }
+        } else if (chosen === 'circle6') {
+          const fmtDec = (x) => String(Number(x.toFixed(2)));
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const r = pick([2, 3, 4, 5, 6, 7, 8, 10]);
+            const val = 2 * 3.14 * r;
+            ans = fmtDec(val);
+            text = L(`圓的半徑是 ${r} cm，圓周是多少 cm？（取 π ≈ 3.14）`, `Circle radius ${r} cm. Find circumference (π ≈ 3.14):`);
+            diagram = svgCircle(`${r}cm`, false);
+            hint = L(`圓周 = 2 × π × r = 2 × 3.14 × ${r}！`, `C = 2 × 3.14 × ${r}!`);
+            choices = makeStrChoices(ans, [fmtDec(val + 3.14), fmtDec(3.14 * r), fmtDec(3.14 * r * r), fmtDec(Math.max(1, val - 3.14))], optionCount);
+          } else if (v === 1) {
+            const d = pick([4, 5, 6, 8, 10, 12, 14, 20]);
+            const val = 3.14 * d;
+            ans = fmtDec(val);
+            text = L(`圓的直徑是 ${d} cm，圓周是多少 cm？（取 π ≈ 3.14）`, `Circle diameter ${d} cm. Find circumference (π ≈ 3.14):`);
+            diagram = svgCircle(`${d}cm`, true);
+            hint = L(`圓周 = π × d = 3.14 × ${d}！`, `C = 3.14 × ${d}!`);
+            choices = makeStrChoices(ans, [fmtDec(val + 3.14), fmtDec(val * 2), fmtDec(Math.max(1, val - 3.14)), fmtDec(val + 6.28)], optionCount);
+          } else {
+            const r = pick([2, 3, 4, 5, 6, 10]);
+            const val = 3.14 * r * r;
+            ans = fmtDec(val);
+            text = L(`圓的半徑是 ${r} cm，面積是多少 cm²？（取 π ≈ 3.14）`, `Circle radius ${r} cm. Find area in cm² (π ≈ 3.14):`);
+            diagram = svgCircle(`${r}cm`, false);
+            hint = L(`面積 = π × r × r = 3.14 × ${r} × ${r}！`, `A = 3.14 × ${r} × ${r}!`);
+            choices = makeStrChoices(ans, [fmtDec(2 * 3.14 * r), fmtDec(val + 3.14), fmtDec(3.14 * r), fmtDec(val + 6.28)], optionCount);
+          }
+        } else if (chosen === 'pct_chg6') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const pair = pick([[40,50],[50,60],[80,100],[20,25],[50,75],[40,60],[60,75],[100,120]]);
+            const pct = Math.round(((pair[1] - pair[0]) / pair[0]) * 100);
+            ans = `${pct}%`;
+            text = L(`由 ${pair[0]} 增加到 ${pair[1]}，增加了百分之幾？`, `Increased from ${pair[0]} to ${pair[1]}. Percent increase?`);
+            hint = L(`(${pair[1]} - ${pair[0]}) ÷ ${pair[0]} × 100%！`, `(${pair[1]} - ${pair[0]}) ÷ ${pair[0]} × 100%!`);
+            choices = makeStrChoices(ans, [`${pct + 5}%`, `${Math.max(5, pct - 5)}%`, `${pct + 10}%`, `${Math.max(5, pct - 10)}%`], optionCount);
+          } else if (v === 1) {
+            const pair = pick([[50,40],[80,60],[100,80],[60,45],[40,30],[100,75],[50,35],[80,72]]);
+            const pct = Math.round(((pair[0] - pair[1]) / pair[0]) * 100);
+            ans = `${pct}%`;
+            text = L(`由 ${pair[0]} 減少到 ${pair[1]}，減少了百分之幾？`, `Decreased from ${pair[0]} to ${pair[1]}. Percent decrease?`);
+            hint = L(`(${pair[0]} - ${pair[1]}) ÷ ${pair[0]} × 100%！`, `(${pair[0]} - ${pair[1]}) ÷ ${pair[0]} × 100%!`);
+            choices = makeStrChoices(ans, [`${pct + 5}%`, `${Math.max(5, pct - 5)}%`, `${pct + 10}%`, `${Math.max(5, pct - 10)}%`], optionCount);
+          } else {
+            const disc = pick([20, 25, 50]);
+            const keep = 100 - disc;
+            const orig = disc === 25 ? randInt(2, 6) * 40 : randInt(2, 8) * 50;
+            const sale = (orig * keep) / 100;
+            ans = String(orig);
+            text = L(`一件貨品減價 ${disc}% 後售 $${sale}，原價是多少元？`, `After ${disc}% off, sale price is $${sale}. Original price ($)?`);
+            hint = L(`原價 × ${keep}% = ${sale}，用 ${sale} ÷ ${keep / 100}！`, `${sale} ÷ ${keep / 100} = ${orig}!`);
+            choices = makeNumChoices(orig, optionCount, 20).map(String);
+          }
+        } else if (chosen === 'prob6') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const red = randInt(1, 5), blue = randInt(2, 6), green = randInt(1, 4);
+            const tot = red + blue + green;
+            const askRed = Math.random() < 0.5;
+            const fav = askRed ? red : blue;
+            ans = fmtFrac(fav, tot);
+            text = L(`袋內有紅珠 ${red} 粒、藍珠 ${blue} 粒、綠珠 ${green} 粒，隨機抽 1 粒抽中${askRed ? '紅' : '藍'}珠的機率是？（最簡分數）`, `Bag has ${red} red, ${blue} blue, ${green} green marbles. P(${askRed ? 'red' : 'blue'})?`);
+            hint = L(`有利結果 ${fav} ÷ 總數 ${tot}，再約簡！`, `${fav} ÷ ${tot}, then simplify!`);
+            choices = makeStrChoices(ans, [fmtFrac(tot - fav, tot), fmtFrac(green, tot), fmtFrac(fav + 1, tot), fmtFrac(Math.max(1, fav - 1), tot)], optionCount);
+          } else if (v === 1) {
+            const ev = pick([
+              { zh:'雙數', en:'an even number', fav:3 },
+              { zh:'大於 4 的數', en:'a number > 4', fav:2 },
+              { zh:'3 的倍數', en:'a multiple of 3', fav:2 },
+              { zh:'小於 3 的數', en:'a number < 3', fav:2 },
+              { zh:'質數', en:'a prime number', fav:3 }
+            ]);
+            ans = fmtFrac(ev.fav, 6);
+            text = L(`擲一粒公平六面骰子，擲出${ev.zh}的機率是？（最簡分數）`, `Roll a fair 6-sided die. P(${ev.en})?`);
+            hint = L(`符合的有 ${ev.fav} 個結果，總共 6 個！`, `${ev.fav} favorable outcomes out of 6!`);
+            choices = makeStrChoices(ans, ['1/6', '1/3', '1/2', '2/3', '5/6'], optionCount);
+          } else {
+            const tot = pick([8, 10, 12]), fav = randInt(1, tot - 2);
+            ans = fmtFrac(fav, tot);
+            text = L(`轉盤平均分成 ${tot} 格，其中 ${fav} 格是金色，轉中金色的機率是？（最簡分數）`, `Spinner has ${tot} equal slices; ${fav} are gold. P(gold)?`);
+            hint = L(`${fav}/${tot} 約至最簡分數！`, `Simplify ${fav}/${tot}!`);
+            choices = makeStrChoices(ans, [fmtFrac(tot - fav, tot), fmtFrac(fav + 1, tot), fmtFrac(Math.max(1, fav - 1), tot), `1/${tot}`], optionCount);
+          }
+        } else if (chosen === 'net6') {
+          const v = randInt(0, 2);
+          if (v === 0) {
+            const s = randInt(2, 8), sa = 6 * s * s;
+            ans = String(sa);
+            text = L(`正方體邊長 ${s} cm，表面積是多少 cm²？`, `Cube side ${s} cm. Total surface area (cm²)?`);
+            diagram = svgCuboid(s, s, s);
+            hint = L(`6 個正方形面：6 × ${s} × ${s}！`, `6 faces: 6 × ${s} × ${s}!`);
+            choices = makeNumChoices(sa, optionCount, 18).map(String);
+          } else if (v === 1) {
+            const l = randInt(3, 8), w = randInt(2, 6), h = randInt(2, 5);
+            const sa = 2 * (l * w + l * h + w * h);
+            ans = String(sa);
+            text = L(`長方體長 ${l}、闊 ${w}、高 ${h} cm，表面積是多少 cm²？`, `Cuboid ${l}×${w}×${h} cm. Surface area (cm²)?`);
+            diagram = svgCuboid(l, w, h);
+            hint = L(`2 × (${l * w} + ${l * h} + ${w * h})！`, `2 × (${l * w} + ${l * h} + ${w * h})!`);
+            choices = makeNumChoices(sa, optionCount, 24).map(String);
+          } else {
+            const l = randInt(4, 8), w = randInt(2, 5), h = randInt(2, 5);
+            const sa = l * w + 2 * (l * h + w * h);
+            ans = String(sa);
+            text = L(`無蓋長方體盒（長 ${l}、闊 ${w}、高 ${h} cm），外表面積是多少 cm²？`, `Open-top box ${l}×${w}×${h} cm. Surface area (cm²)?`);
+            diagram = svgCuboid(l, w, h);
+            hint = L(`底面 ${l * w} + 四個側面 ${2 * (l * h + w * h)}！`, `Base (${l * w}) + 4 sides (${2 * (l * h + w * h)})!`);
+            choices = makeNumChoices(sa, optionCount, 20).map(String);
+          }
         }
       }
 
       // Final safety guarantee: unique string choices containing exact ans
       const finalChoices = makeStrChoices(ans, choices, optionCount);
-      return { text, ans: String(ans), hint, choices: finalChoices, diagram, topic: chosen, tag: chosen, mode: 'combat', sub };
+      return {
+        text, ans: String(ans), hint, choices: finalChoices, diagram,
+        topic: chosen, tag: chosen, mode: 'combat', sub,
+        inputType: isNumericAnswer(ans) ? 'number' : 'choice'
+      };
     }
 
-    generate(mode = 'combat', optionCount = 4) {
+    generate(mode = 'combat', optionCount = 4, forceTopic = null) {
       const g = this.grade;
+      this.questionCount = (this.questionCount || 0) + 1;
+      const useAdaptive = !forceTopic && mode !== 'puzzle' && this.topic === 'all' && (this.questionCount % 4 === 0);
+      const adaptiveTopic = useAdaptive ? pickAdaptiveTopic(g, typeof saveData !== 'undefined' ? saveData.stats : null) : null;
+      const baseTopic = (mode === 'puzzle' || forceTopic === 'puzzle')
+        ? 'puzzle'
+        : (forceTopic || adaptiveTopic || (this.topic === 'all' ? this._nextTopicFromDeck(g) : this.topic));
       let q = null;
-      for (let attempt = 0; attempt < 12; attempt++) {
-        if (mode === 'puzzle') {
+      for (let attempt = 0; attempt < 30; attempt++) {
+        if (mode === 'puzzle' || forceTopic === 'puzzle') {
           q = this._buildPuzzle(g, optionCount);
         } else {
-          const chosen = this.topic === 'all' ? this._nextTopicFromDeck(g) : this.topic;
+          const chosen = (attempt >= 20 && !forceTopic && this.topic === 'all')
+            ? this._nextTopicFromDeck(g)
+            : baseTopic;
           q = this._buildQuestion(g, chosen, optionCount);
+        }
+        if (q && !q.inputType) {
+          q.inputType = isNumericAnswer(q.ans) ? 'number' : 'choice';
         }
         const key = `${g}|${q.topic}|${q.text}`;
         if (!this.recentKeys.includes(key)) {
@@ -842,8 +1515,140 @@
           return q;
         }
       }
-      if (q) this._pushRecent(`${g}|${q.topic}|${q.text}`);
+      if (q) {
+        if (!q.inputType) q.inputType = isNumericAnswer(q.ans) ? 'number' : 'choice';
+        this._pushRecent(`${g}|${q.topic}|${q.text}`);
+      }
       return q;
     }
   }
   const mathGen = new MathGenerator();
+
+  /**
+   * Generates math expression ↔ value pairs for the Memory Match altar mini-game.
+   * Returns array of { pairId, left, right }.
+   */
+  function generateMathMatchPairs(grade = 3, count = 6) {
+    const g = Math.max(2, Math.min(6, Math.round(Number(grade) || 3)));
+    const pool = [];
+    const seen = new Set();
+    const pushPair = (left, right) => {
+      const k = `${left}__${right}`;
+      if (seen.has(k) || seen.has(String(left)) || seen.has(String(right))) return;
+      seen.add(k); seen.add(String(left)); seen.add(String(right));
+      pool.push({ pairId: `mp_${pool.length}`, left: String(left), right: String(right) });
+    };
+
+    if (g <= 2) {
+      pushPair('2×5', '10');
+      pushPair('3×4', '12');
+      pushPair('4×6', '24');
+      pushPair('15+7', '22');
+      pushPair('20-6', '14');
+      pushPair('1:30', L('90分', '90m'));
+      pushPair('2:00', L('120分', '120m'));
+      pushPair('10+9', '19');
+    } else if (g === 3) {
+      pushPair('3×4', '12');
+      pushPair('6×7', '42');
+      pushPair('24÷3', '8');
+      pushPair('1/2', '0.5');
+      pushPair('3:30', L('210分', '210m'));
+      pushPair('1m', '100cm');
+      pushPair('9×5', '45');
+      pushPair('100-35', '65');
+    } else if (g === 4) {
+      pushPair('1/2', '0.5');
+      pushPair('1/4', '0.25');
+      pushPair('3/4', '0.75');
+      pushPair('8×9', '72');
+      pushPair('1kg', '1000g');
+      pushPair('3:30', L('210分', '210m'));
+      pushPair('25%', '1/4');
+      pushPair('18÷2', '9');
+    } else {
+      pushPair('25%', '1/4');
+      pushPair('50%', '0.5');
+      pushPair('75%', '3/4');
+      pushPair('1/5', '0.2');
+      pushPair('2x=14', 'x=7');
+      pushPair('3:30', L('210分', '210m'));
+      pushPair('180°-60°', '120°');
+      pushPair('12×8', '96');
+    }
+
+    // Also include 1–2 fresh randomized multiplication pairs for replay variety
+    for (let i = 0; i < 2; i++) {
+      const a = randInt(2, g <= 2 ? 6 : 9);
+      const b = randInt(2, g <= 2 ? 6 : 9);
+      pushPair(`${a}×${b}`, `${a * b}`);
+    }
+
+    return shuffle(pool).slice(0, Math.max(2, count)).map((p, idx) => ({
+      pairId: `mp_${idx}`,
+      left: p.left,
+      right: p.right
+    }));
+  }
+
+  /**
+   * Generates a math target rule for the Star Catcher altar mini-game.
+   * Returns { labelZh, labelEn, targetFn: (n)=>bool, sampleGood: [...], sampleBad: [...] }.
+   */
+  function generateCatcherRule(grade = 3) {
+    const g = Math.max(2, Math.min(6, Math.round(Number(grade) || 3)));
+    const rules = [];
+
+    if (g <= 2) {
+      rules.push({
+        labelZh: '只接「2 的倍數（雙數）」！',
+        labelEn: 'Catch EVEN numbers (×2)!',
+        targetFn: (n) => Number.isFinite(n) && n % 2 === 0,
+        sampleGood: [2, 4, 6, 8, 10, 12, 14],
+        sampleBad: [1, 3, 5, 7, 9, 11, 13]
+      });
+      const x = randInt(2, 6);
+      const make = 10 - x;
+      rules.push({
+        labelZh: `只接和 ${x} 加起來等於 10 的數！`,
+        labelEn: `Catch numbers that make 10 with ${x}!`,
+        targetFn: (n) => n === make,
+        sampleGood: [make, make, make, make],
+        sampleBad: [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(v => v !== make)
+      });
+    } else if (g <= 4) {
+      const m = pick([3, 4, 5]);
+      rules.push({
+        labelZh: `只接「${m} 的倍數」！`,
+        labelEn: `Catch multiples of ${m}!`,
+        targetFn: (n) => Number.isFinite(n) && n > 0 && n % m === 0,
+        sampleGood: [1, 2, 3, 4, 5, 6].map(k => k * m),
+        sampleBad: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 14, 17].filter(v => v % m !== 0).slice(0, 7)
+      });
+      rules.push({
+        labelZh: '只接「雙數」！',
+        labelEn: 'Catch EVEN numbers!',
+        targetFn: (n) => Number.isFinite(n) && n % 2 === 0,
+        sampleGood: [4, 6, 8, 10, 12, 16, 18],
+        sampleBad: [3, 5, 7, 9, 11, 13, 15]
+      });
+    } else {
+      rules.push({
+        labelZh: '只接「質數」！',
+        labelEn: 'Catch PRIME numbers!',
+        targetFn: (n) => isPrime(n),
+        sampleGood: [2, 3, 5, 7, 11, 13, 17, 19],
+        sampleBad: [4, 6, 8, 9, 10, 12, 14, 15]
+      });
+      const m = pick([3, 6, 7]);
+      rules.push({
+        labelZh: `只接「${m} 的倍數」！`,
+        labelEn: `Catch multiples of ${m}!`,
+        targetFn: (n) => Number.isFinite(n) && n > 0 && n % m === 0,
+        sampleGood: [1, 2, 3, 4, 5, 6].map(k => k * m),
+        sampleBad: [2, 4, 5, 8, 9, 10, 11, 13, 16, 17, 19, 20].filter(v => v % m !== 0).slice(0, 7)
+      });
+    }
+
+    return pick(rules);
+  }

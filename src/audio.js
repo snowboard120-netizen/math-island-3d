@@ -11,9 +11,109 @@
     select: [[0,523,.16]]
   };
 
+  // Procedural biome BGM palettes (gentle pentatonic marimba / music-box notes in Hz)
+  const BGM_BIOMES = {
+    sky:       { tempo: 430, wave: 'triangle', gain: 0.052, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50], bass: [261.63, 329.63, 392.00], pattern: [0,2,4,3, 2,4,5,3, 0,1,2,4, 3,2,1,0] },
+    meadow:    { tempo: 430, wave: 'triangle', gain: 0.052, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50], bass: [261.63, 329.63, 392.00], pattern: [0,2,4,3, 2,4,5,3, 0,1,2,4, 3,2,1,0] },
+    pyramid:   { tempo: 470, wave: 'sine',     gain: 0.055, notes: [293.66, 329.63, 440.00, 493.88, 587.33, 659.25], bass: [146.83, 220.00, 196.00], pattern: [0,3,2,4, 5,4,2,1, 0,2,3,5, 4,2,1,0] },
+    lava:      { tempo: 410, wave: 'triangle', gain: 0.048, notes: [293.66, 349.23, 392.00, 440.00, 523.25, 587.33], bass: [146.83, 174.61, 196.00], pattern: [0,2,1,3, 4,3,2,0, 0,1,3,5, 4,2,1,0] },
+    ocean:     { tempo: 520, wave: 'sine',     gain: 0.056, notes: [392.00, 440.00, 493.88, 587.33, 659.25, 783.99], bass: [196.00, 246.94, 293.66], pattern: [0,2,3,5, 4,3,2,1, 0,3,4,2, 5,3,1,0] },
+    harbor:    { tempo: 490, wave: 'sine',     gain: 0.054, notes: [392.00, 440.00, 493.88, 587.33, 659.25, 783.99], bass: [196.00, 261.63, 293.66], pattern: [0,1,3,4, 5,4,2,3, 0,2,4,5, 3,2,1,0] },
+    balance:   { tempo: 480, wave: 'sine',     gain: 0.050, notes: [440.00, 493.88, 587.33, 659.25, 783.99, 880.00], bass: [220.00, 293.66, 329.63], pattern: [0,2,4,5, 3,4,2,0, 1,3,5,4, 2,1,0,3] },
+    clockwork: { tempo: 390, wave: 'triangle', gain: 0.048, notes: [523.25, 622.25, 698.46, 783.99, 932.33, 1046.50], bass: [261.63, 311.13, 349.23], pattern: [0,3,2,4, 5,2,3,1, 0,4,2,5, 3,1,2,0] },
+    frost:     { tempo: 510, wave: 'sine',     gain: 0.052, notes: [587.33, 659.25, 739.99, 880.00, 987.77, 1174.66], bass: [293.66, 369.99, 440.00], pattern: [0,2,4,5, 4,2,3,1, 0,3,5,4, 2,3,1,0] },
+    skyline:   { tempo: 440, wave: 'sine',     gain: 0.052, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50], bass: [261.63, 329.63, 392.00], pattern: [0,3,4,5, 4,2,3,1, 0,2,5,4, 3,1,2,0] },
+    citadel:   { tempo: 460, wave: 'sine',     gain: 0.050, notes: [440.00, 523.25, 587.33, 659.25, 783.99, 880.00], bass: [220.00, 261.63, 329.63], pattern: [0,4,3,5, 2,4,1,3, 0,5,4,2, 3,1,2,0] },
+    carnival:  { tempo: 320, wave: 'triangle', gain: 0.058, notes: [523.25, 587.33, 659.25, 783.99, 880.00, 1046.50], bass: [261.63, 329.63, 392.00], pattern: [0,2,4,2, 5,4,3,2, 1,3,4,5, 4,2,1,0] }
+  };
+
   class SoundFX {
-    constructor() { this.enabled = true; this.ctx = null; this.bellVoices = new Set(); }
-    init() { if (!this.ctx) { const AC = window.AudioContext || window.webkitAudioContext; if (AC) this.ctx = new AC(); } if (this.ctx && this.ctx.state === 'suspended') this.ctx.resume(); }
+    constructor() {
+      this.enabled = true;
+      this.bgmEnabled = true;
+      this.bgmBiome = 'sky';
+      this.bgmFever = false;
+      this._bgmStep = 0;
+      this._bgmTimer = null;
+      this._bgmUnlocked = false;
+      this.ctx = null;
+      this.bellVoices = new Set();
+    }
+    init() {
+      if (!this.ctx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) this.ctx = new AC();
+      }
+      if (this.ctx && this.ctx.state === 'suspended') {
+        this.ctx.resume().catch(() => {});
+      }
+      if (!this._bgmUnlocked) {
+        this._bgmUnlocked = true;
+        this._scheduleBgm();
+      }
+    }
+    setBgmEnabled(on) {
+      this.bgmEnabled = !!on;
+      if (this.bgmEnabled) {
+        this.init();
+        this._scheduleBgm();
+      } else if (this._bgmTimer) {
+        clearTimeout(this._bgmTimer);
+        this._bgmTimer = null;
+      }
+    }
+    setBiome(worldId) {
+      const next = (worldId && BGM_BIOMES[worldId]) ? worldId : 'sky';
+      if (this.bgmBiome !== next) {
+        this.bgmBiome = next;
+        this._bgmStep = 0;
+      }
+    }
+    setFever(on) {
+      this.bgmFever = !!on;
+    }
+    _playBgmNote(freq, dur, wave, vol) {
+      if (!this.ctx || this.ctx.state !== 'running') return;
+      const t = this.ctx.currentTime + 0.01;
+      const osc = this.ctx.createOscillator();
+      const g = this.ctx.createGain();
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.linearRampToValueAtTime(vol, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(g);
+      g.connect(this.ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.03);
+    }
+    _scheduleBgm() {
+      if (this._bgmTimer) { clearTimeout(this._bgmTimer); this._bgmTimer = null; }
+      if (!this.bgmEnabled || !this.enabled || !this._bgmUnlocked) return;
+      const pal = BGM_BIOMES[this.bgmBiome] || BGM_BIOMES.sky;
+      const step = this._bgmStep % pal.pattern.length;
+      const nIdx = pal.pattern[step];
+      const baseFreq = pal.notes[nIdx % pal.notes.length];
+      const octaveMul = this.bgmFever ? (step % 2 === 0 ? 1.5 : 2.0) : 1.0;
+      const vol = Math.min(0.07, pal.gain * (this.bgmFever ? 1.12 : 1.0));
+      const stepMs = Math.max(220, pal.tempo * (this.bgmFever ? 0.80 : 1.0));
+      // Gentle music-box marimba melody + subtle soft bass pulse every 4 beats
+      if (this.ctx && this.ctx.state === 'running') {
+        const rest = (step % 8 === 7 && !this.bgmFever);
+        if (!rest) {
+          this._playBgmNote(baseFreq * octaveMul, (stepMs / 1000) * 1.45, pal.wave, vol);
+          if (this.bgmFever) {
+            this._playBgmNote(baseFreq * 1.25, (stepMs / 1000) * 0.9, 'sine', vol * 0.45);
+          }
+        }
+        if (step % 4 === 0) {
+          const bFreq = pal.bass[(Math.floor(step / 4)) % pal.bass.length];
+          this._playBgmNote(bFreq, (stepMs / 1000) * 2.8, 'sine', vol * 0.62);
+        }
+      }
+      this._bgmStep++;
+      this._bgmTimer = setTimeout(() => this._scheduleBgm(), stepMs);
+    }
     bell(event, pan = 0) {
       if (!this.enabled || !Object.prototype.hasOwnProperty.call(BELL_SCORES, event)) return;
       this.init(); if (!this.ctx) return;
@@ -102,6 +202,30 @@
       setTimeout(() => this.bell('risk', 0.25), 140);
       this.tone(110, 0.55, 'sawtooth', 0.09, 98, 0);
       this.tone(165, 0.5, 'triangle', 0.07, 147, 0.12);
+    }
+    pop() {
+      this.tone(420, 0.075, 'sine', 0.14, 760, 0);
+      this.tone(680, 0.055, 'triangle', 0.08, 980, 0.03);
+    }
+    ringNote(idx = 0) {
+      const notes = [523.25, 659.25, 783.99, 1046.5];
+      const f = notes[Math.max(0, Math.min(notes.length - 1, idx | 0))];
+      this.tone(f, 0.26, 'triangle', 0.13, f * 1.02, 0);
+      this.tone(f * 1.5, 0.18, 'sine', 0.07, null, 0.04);
+      this.tone(f * 2, 0.24, 'sine', 0.05, null, 0.08);
+    }
+    gateBeam() {
+      this.tone(260, 0.38, 'sawtooth', 0.09, 1040, 0);
+      this.tone(390, 0.34, 'triangle', 0.1, 1320, 0.03);
+      this.tone(523, 0.32, 'sine', 0.11, 1568, 0.06);
+      this.bell('dock', 0);
+    }
+    firework() {
+      this.tone(320, 0.18, 'sine', 0.07, 880, 0);
+      [523, 659, 784, 1046, 1318, 1568].forEach((f, i) => {
+        this.tone(f, 0.22, i % 2 === 0 ? 'triangle' : 'sine', 0.09, f * 1.04, 0.14 + i * 0.055);
+      });
+      setTimeout(() => this.bell('dock', (Math.random() - 0.5) * 0.5), 220);
     }
   }
   const sfx = new SoundFX();

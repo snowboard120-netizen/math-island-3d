@@ -17,6 +17,7 @@ const SRC = path.join(ROOT, 'src');
 
 const JS_ORDER = [
   'save-i18n.js',
+  'firebase-sync.js',
   'audio.js',
   'dialogue.js',
   'math.js',

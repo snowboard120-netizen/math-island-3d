@@ -2,28 +2,51 @@
   // 11. INPUTS
   // =========================================================================
   const keys = {}; const joy = { active:false, pointerId:null, vx:0, vz:0 };
-  const joyBase=document.getElementById('joystick-base'), joyKnob=document.getElementById('joystick-knob');
+  const joyZone=document.getElementById('joy-zone'), joyBase=document.getElementById('joystick-base'), joyKnob=document.getElementById('joystick-knob');
+  let joyPointerId=null, joyOriginX=0, joyOriginY=0, joyBaseW=200;
   function updateJoy(e){
-    const r=joyBase.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
-    let dx=e.clientX-cx,dy=e.clientY-cy;
-    const mR=r.width/2-18,d=Math.hypot(dx,dy);
+    let dx=e.clientX-joyOriginX, dy=e.clientY-joyOriginY;
+    const mR=joyBaseW*0.31, d=Math.hypot(dx,dy);
     if(d>mR){dx=(dx/d)*mR;dy=(dy/d)*mR;}
     joyKnob.style.transform=`translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px))`;
-    joy.vx=dx/mR;joy.vz=dy/mR;state.player.targetPos=null;
+    const clampedD=Math.min(d,mR), norm=mR>0?clampedD/mR:0;
+    if(norm<0.14){joy.vx=0;joy.vz=0;}
+    else{
+      const scaled=Math.pow((norm-0.14)/0.86,1.3);
+      joy.vx=(dx/clampedD)*scaled;
+      joy.vz=(dy/clampedD)*scaled;
+    }
+    state.player.targetPos=null;
   }
   function resetJoy(e){
-    if(!joy.active||(e&&e.pointerId!==joy.pointerId))return;
-    joy.active=false;joy.pointerId=null;joy.vx=0;joy.vz=0;
+    if(joyPointerId===null||(e&&e.pointerId!==joyPointerId))return;
+    joy.active=false;joy.pointerId=null;joyPointerId=null;joy.vx=0;joy.vz=0;
     joyKnob.style.transform='translate(-50%,-50%)';
+    joyBase.classList.remove('dragging');
+    joyBase.style.left='';joyBase.style.top='';joyBase.style.bottom='';
   }
-  joyBase.addEventListener('pointerdown',e=>{
-    e.preventDefault();e.stopPropagation();
-    if(joy.active)return;
-    joy.active=true;joy.pointerId=e.pointerId;
-    if(joyBase.setPointerCapture)try{joyBase.setPointerCapture(e.pointerId);}catch(_){}
-    updateJoy(e);
-  });
-  window.addEventListener('pointermove',e=>{if(joy.active&&e.pointerId===joy.pointerId)updateJoy(e);});
+  if(joyZone&&joyBase){
+    joyZone.addEventListener('pointerdown',e=>{
+      if(e.pointerType==='mouse'||!state.started||state.activeEncounter||uiDlgBox.classList.contains('show'))return;
+      e.preventDefault();e.stopPropagation();
+      if(joyPointerId!==null)return;
+      joyPointerId=e.pointerId;joy.active=true;joy.pointerId=e.pointerId;
+      joyOriginX=e.clientX;joyOriginY=e.clientY;
+      const zr=joyZone.getBoundingClientRect(), br=joyBase.getBoundingClientRect();
+      joyBaseW=br.width||200;
+      const baseH=br.height||200;
+      const left=Math.max(0,Math.min(zr.width-joyBaseW, joyOriginX-zr.left-joyBaseW/2));
+      const top=Math.max(0,Math.min(zr.height-baseH, joyOriginY-zr.top-baseH/2));
+      joyBase.style.left=`${left}px`;
+      joyBase.style.top=`${top}px`;
+      joyBase.style.bottom='auto';
+      joyBase.classList.add('dragging');
+      joyKnob.style.transform='translate(-50%,-50%)';
+      if(joyZone.setPointerCapture)try{joyZone.setPointerCapture(e.pointerId);}catch(_){}
+      updateJoy(e);
+    });
+  }
+  window.addEventListener('pointermove',e=>{if(joyPointerId!==null&&e.pointerId===joyPointerId)updateJoy(e);});
   window.addEventListener('pointerup',resetJoy);
   window.addEventListener('pointercancel',resetJoy);
   document.getElementById('btn-jump').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();state.player.jumpBufTimer=0.16;});
@@ -41,27 +64,118 @@
   function unproject(inv,x,y,z){const w=inv[3]*x+inv[7]*y+inv[11]*z+inv[15];return[(inv[0]*x+inv[4]*y+inv[8]*z+inv[12])/w,(inv[1]*x+inv[5]*y+inv[9]*z+inv[13])/w,(inv[2]*x+inv[6]*y+inv[10]*z+inv[14])/w];}
   function invertMat4(m){const inv=new Float32Array(16);inv[0]=m[5]*m[10]*m[15]-m[5]*m[11]*m[14]-m[9]*m[6]*m[15]+m[9]*m[7]*m[14]+m[13]*m[6]*m[11]-m[13]*m[7]*m[10];inv[4]=-m[4]*m[10]*m[15]+m[4]*m[11]*m[14]+m[8]*m[6]*m[15]-m[8]*m[7]*m[14]-m[12]*m[6]*m[11]+m[12]*m[7]*m[10];inv[8]=m[4]*m[9]*m[15]-m[4]*m[11]*m[13]-m[8]*m[5]*m[15]+m[8]*m[7]*m[13]+m[12]*m[5]*m[11]-m[12]*m[7]*m[9];inv[12]=-m[4]*m[9]*m[14]+m[4]*m[10]*m[13]+m[8]*m[5]*m[14]-m[8]*m[6]*m[13]-m[12]*m[5]*m[10]+m[12]*m[6]*m[9];inv[1]=-m[1]*m[10]*m[15]+m[1]*m[11]*m[14]+m[9]*m[2]*m[15]-m[9]*m[3]*m[14]-m[13]*m[2]*m[11]+m[13]*m[3]*m[10];inv[5]=m[0]*m[10]*m[15]-m[0]*m[11]*m[14]-m[8]*m[2]*m[15]+m[8]*m[3]*m[14]+m[12]*m[2]*m[11]-m[12]*m[3]*m[10];inv[9]=-m[0]*m[9]*m[15]+m[0]*m[11]*m[13]+m[8]*m[1]*m[15]-m[8]*m[3]*m[13]-m[12]*m[1]*m[11]+m[12]*m[3]*m[9];inv[13]=m[0]*m[9]*m[14]-m[0]*m[10]*m[13]-m[8]*m[1]*m[14]+m[8]*m[2]*m[13]+m[12]*m[1]*m[10]-m[12]*m[2]*m[9];inv[2]=m[1]*m[6]*m[15]-m[1]*m[7]*m[14]-m[5]*m[2]*m[15]+m[5]*m[3]*m[14]+m[13]*m[2]*m[7]-m[13]*m[3]*m[6];inv[6]=-m[0]*m[6]*m[15]+m[0]*m[7]*m[14]+m[4]*m[2]*m[15]-m[4]*m[3]*m[14]-m[12]*m[2]*m[7]+m[12]*m[3]*m[6];inv[10]=m[0]*m[5]*m[15]-m[0]*m[7]*m[13]-m[4]*m[1]*m[15]+m[4]*m[3]*m[13]+m[12]*m[1]*m[7]-m[12]*m[3]*m[5];inv[14]=-m[0]*m[5]*m[14]+m[0]*m[6]*m[13]+m[4]*m[1]*m[14]-m[4]*m[2]*m[13]-m[12]*m[1]*m[6]+m[12]*m[2]*m[5];inv[3]=-m[1]*m[6]*m[11]+m[1]*m[7]*m[10]+m[5]*m[2]*m[11]-m[5]*m[3]*m[10]-m[9]*m[2]*m[7]+m[9]*m[3]*m[6];inv[7]=m[0]*m[6]*m[11]-m[0]*m[7]*m[10]-m[4]*m[2]*m[11]+m[4]*m[3]*m[10]+m[8]*m[2]*m[7]-m[8]*m[3]*m[6];inv[11]=-m[0]*m[5]*m[11]+m[0]*m[7]*m[9]+m[4]*m[1]*m[11]-m[4]*m[3]*m[9]-m[8]*m[1]*m[7]+m[8]*m[3]*m[5];inv[15]=m[0]*m[5]*m[10]-m[0]*m[6]*m[9]-m[4]*m[1]*m[10]+m[4]*m[2]*m[9]+m[8]*m[1]*m[6]-m[8]*m[2]*m[5];let det=m[0]*inv[0]+m[1]*inv[4]+m[2]*inv[8]+m[3]*inv[12];if(Math.abs(det)<1e-6)return null;det=1/det;for(let i=0;i<16;i++)inv[i]*=det;return inv;}
 
+  window.addEventListener('touchstart', () => { state.lastInputTouch = true; }, { passive: true });
+  window.addEventListener('pointerdown', e => { if (e.pointerType === 'touch' || e.pointerType === 'pen') state.lastInputTouch = true; else if (e.pointerType === 'mouse') state.lastInputTouch = false; }, { passive: true });
+
   window.addEventListener('keydown', e => {
+    const tag = e.target && e.target.tagName;
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+    state.lastInputTouch = false;
     keys[e.code]=true;
     if(['KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.code)) state.player.targetPos=null;
     if(e.code==='Space'){state.player.jumpBufTimer=0.16;if(state.started)e.preventDefault();}
     if(uiDlgBox.classList.contains('show')&&(e.code==='Space'||e.code==='Enter')){advanceDialogue();return;}
-    if(state.activeEncounter){const idx=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);if(idx>=0&&state.activeEncounter.eq.choices[idx]!==undefined)submitEncounterAnswer(state.activeEncounter.eq.choices[idx]);if(e.code==='Escape')closeCombatUI();}
+    if(state.activeEncounter){
+      const enc = state.activeEncounter;
+      if(e.code==='Escape'){closeCombatUI();return;}
+      if(enc.useNumpad && typeof handleNumpadKey==='function'){
+        if(e.key>='0'&&e.key<='9'){e.preventDefault();handleNumpadKey(e.key);return;}
+        if(e.key==='.'){e.preventDefault();handleNumpadKey('.');return;}
+        if(e.code==='Backspace'){e.preventDefault();handleNumpadKey('back');return;}
+        if(e.code==='Enter'){e.preventDefault();handleNumpadKey('submit');return;}
+        return;
+      }
+      if(performance.now() < (enc.lockUntil || 0)) return;
+      const idx=['Digit1','Digit2','Digit3','Digit4'].indexOf(e.code);
+      if(idx>=0&&enc.eq.choices[idx]!==undefined)submitEncounterAnswer(enc.eq.choices[idx]);
+    }
     else if(e.code==='KeyF'||e.code==='Enter') triggerNearestInteract();
   });
   window.addEventListener('keyup', e => { keys[e.code]=false; });
 
-  document.getElementById('btn-lang').onclick = () => { saveData.lang=isEN()?'zh':'en'; persistSave(); applyLanguageUI(); if(!modalOverlay.classList.contains('hidden')&&!state.started) showStartModal(); showFairyHint(L('已切換至繁體中文！','Switched to English!'),2.4); };
-  document.getElementById('map-select').addEventListener('change', e => initWorld(e.target.value, true));
+  const hudMenuDrawer=document.getElementById('hud-menu-drawer'), btnMenuToggle=document.getElementById('btn-menu-toggle');
+  function setMenuDrawerOpen(open){
+    if(!hudMenuDrawer||!btnMenuToggle)return;
+    hudMenuDrawer.classList.toggle('hidden',!open);
+    btnMenuToggle.setAttribute('aria-expanded',open?'true':'false');
+    btnMenuToggle.textContent=isEN()?'☰ Menu':'☰ 選單';
+  }
+  if(btnMenuToggle){
+    btnMenuToggle.onclick=(e)=>{e.stopPropagation();sfx.select();setMenuDrawerOpen(hudMenuDrawer.classList.contains('hidden'));};
+  }
+  document.addEventListener('pointerdown',e=>{
+    if(!hudMenuDrawer||hudMenuDrawer.classList.contains('hidden'))return;
+    if(hudMenuDrawer.contains(e.target)||(btnMenuToggle&&btnMenuToggle.contains(e.target)))return;
+    setMenuDrawerOpen(false);
+  });
+
+  document.getElementById('btn-lang').onclick = () => {
+    saveData.lang=isEN()?'zh':'en';
+    if(typeof accountStore!=='undefined'&&accountStore&&accountStore.prefs){accountStore.prefs.lang=saveData.lang;if(typeof persistPrefs==='function')persistPrefs();}
+    persistSave(); applyLanguageUI();
+    if(btnMenuToggle) btnMenuToggle.textContent=isEN()?'☰ Menu':'☰ 選單';
+    if(!modalOverlay.classList.contains('hidden')&&!state.started) showStartModal();
+    showFairyHint(L('已切換至繁體中文！','Switched to English!'),2.4);
+  };
+  document.getElementById('map-select').addEventListener('change', e => { setMenuDrawerOpen(false); initWorld(e.target.value, false); });
   document.getElementById('grade-select').addEventListener('change', e => { mathGen.grade=parseInt(e.target.value,10); saveData.grade=mathGen.grade; persistSave(); applyLanguageUI(); });
   document.getElementById('topic-select').addEventListener('change', e => { mathGen.topic=e.target.value; state.monsters.forEach(m=>{if(m.alive)m.eq=mathGen.generate('combat',4);}); state.boss.eq=mathGen.generate('combat',4); });
-  document.getElementById('btn-sound').onclick = () => { sfx.enabled=!sfx.enabled; applyLanguageUI(); };
-  document.getElementById('btn-shop').onclick = showShopModal;
-  document.getElementById('btn-book').onclick = () => showSpellbookModal('badges');
-  document.getElementById('btn-reset').onclick = () => { closeModal(); initWorld(state.worldId, false); };
+  document.getElementById('btn-sound').onclick = () => {
+    sfx.enabled=!sfx.enabled;
+    if(typeof accountStore!=='undefined'&&accountStore&&accountStore.prefs){
+      accountStore.prefs.soundMuted=!sfx.enabled;
+      if(typeof persistPrefs==='function') persistPrefs();
+    }
+    applyLanguageUI();
+  };
+  document.getElementById('btn-shop').onclick = () => { setMenuDrawerOpen(false); showShopModal(); };
+  document.getElementById('btn-book').onclick = () => { setMenuDrawerOpen(false); showSpellbookModal('badges'); };
+  document.getElementById('btn-reset').onclick = () => { setMenuDrawerOpen(false); closeModal(); initWorld(state.worldId, false); };
+  const btnBgmEl = document.getElementById('btn-bgm-toggle');
+  if (btnBgmEl) {
+    btnBgmEl.onclick = () => {
+      const next = !(typeof saveData !== 'undefined' && saveData.bgmEnabled !== false);
+      if (typeof saveData !== 'undefined') saveData.bgmEnabled = next;
+      if (typeof sfx !== 'undefined' && typeof sfx.setBgmEnabled === 'function') sfx.setBgmEnabled(next);
+      else if (typeof sfx !== 'undefined') sfx.bgmEnabled = next;
+      btnBgmEl.textContent = next ? '🎵 BGM' : L('🔇 靜音', '🔇 Muted');
+      btnBgmEl.classList.toggle('active', next);
+      if (typeof persistSave === 'function') persistSave();
+      showFairyHint(next ? L('🎵 背景音樂已開啟！', '🎵 Background Music ON!') : L('🔇 背景音樂已關閉', '🔇 Background Music OFF'), 2.2);
+    };
+  }
+  const btnZenEl = document.getElementById('btn-zen-toggle');
+  if (btnZenEl) {
+    btnZenEl.onclick = () => {
+      const next = !(typeof saveData !== 'undefined' && saveData.zenMode);
+      if (typeof saveData !== 'undefined') saveData.zenMode = next;
+      btnZenEl.textContent = next ? L('🐢 悠閒：開', '🐢 Zen: ON') : L('🐢 悠閒', '🐢 Zen');
+      btnZenEl.classList.toggle('active', next);
+      if (typeof persistSave === 'function') persistSave();
+      if (typeof updateHUD === 'function') updateHUD();
+      showFairyHint(next ? L('🐢 悠閒無計時模式已開啟！慢慢諗唔使急～', '🐢 Zen Mode ON! Take your time with no timer!') : L('⏱️ 已恢復計時挑戰模式！', '⏱️ Timed challenge mode restored!'), 2.8);
+    };
+  }
+  const btnDailyPill = document.getElementById('btn-daily-pill');
+  if (btnDailyPill) {
+    btnDailyPill.onclick = () => { setMenuDrawerOpen(false); sfx.select(); showSpellbookModal('daily'); };
+  }
+  const btnJoyEl = document.getElementById('btn-joy-toggle');
+  if (btnJoyEl) {
+    btnJoyEl.onclick = () => {
+      const on = document.body.classList.toggle('show-touch-controls');
+      btnJoyEl.classList.toggle('active', on);
+      showFairyHint(on ? L('🕹️ 已顯示觸控搖桿', '🕹️ Touch joystick shown') : L('🕹️ 已隱藏觸控搖桿', '🕹️ Touch joystick hidden'), 2.0);
+    };
+  }
+  const btnHomeEl = document.getElementById('btn-home');
+  if (btnHomeEl) btnHomeEl.addEventListener('click', () => setMenuDrawerOpen(false));
 
   let nearestAction = null;
-  uiActionPrompt.onclick = () => triggerNearestInteract();
+  if (uiActionPrompt) {
+    uiActionPrompt.onclick = () => triggerNearestInteract();
+    uiActionPrompt.addEventListener('touchstart', e => { e.preventDefault(); state.lastInputTouch = true; triggerNearestInteract(); }, { passive: false });
+  }
   function triggerNearestInteract() {
     if (!nearestAction||state.activeEncounter||!state.started||uiDlgBox.classList.contains('show')) return;
     if (nearestAction.type==='npc') {
@@ -89,7 +203,21 @@
       if (typeof sfx.portal === 'function') sfx.portal();
       startEncounter('boss', null);
     }
-    else if (nearestAction.type==='chest') { const c=nearestAction.target; c.opened=true; saveData.gems++; saveData.coins+=20; if(state.hearts<state.maxHearts)state.hearts++; persistSave(); if(typeof sfx.crystal==='function')sfx.crystal(); else sfx.unlock(); spawnParticles(c.x,c.y+0.8,c.z,[1,0.88,0.2],22,5.5); spawnWorldPop(c.x,c.y+1.6,c.z,L('💎 獲得寶石！ +20 🪙','💎 Gem Found! +20 🪙'),'#fef08a'); updateHUD(); }
+    else if (nearestAction.type==='chest') {
+      const c = nearestAction.target;
+      c.opened = true;
+      if (!saveData.claimedChests || typeof saveData.claimedChests !== 'object') saveData.claimedChests = {};
+      const cKey = `${state.worldId}_${c.id}`;
+      const isFirst = !saveData.claimedChests[cKey];
+      if (isFirst) { saveData.claimedChests[cKey] = true; saveData.gems++; saveData.coins += 20; }
+      else { saveData.coins += 6; }
+      if (state.hearts < state.maxHearts) state.hearts++;
+      persistSave();
+      if (typeof sfx.crystal === 'function') sfx.crystal(); else sfx.unlock();
+      spawnParticles(c.x, c.y + 0.8, c.z, isFirst ? [1, 0.88, 0.2] : [0.7, 0.85, 1], isFirst ? 22 : 12, 5.5);
+      spawnWorldPop(c.x, c.y + 1.6, c.z, isFirst ? L('💎 獲得寶石！ +20 🪙', '💎 Gem Found! +20 🪙') : L('🪙 已開過寶箱 +6 🪙', '🪙 Replayed Chest +6 🪙'), '#fef08a');
+      updateHUD();
+    }
     else if (nearestAction.type==='altar') { if(nearestAction.target.id==='mem') startMemoryMiniGame(nearestAction.target); else startCatcherMiniGame(nearestAction.target); }
     else if (nearestAction.type==='weightOrb') {
       const orb = nearestAction.target, b = state.balance;
@@ -122,6 +250,74 @@
         spawnParticles(b.resetPad.x, 0.6, b.resetPad.z, [0.5,0.9,1], 14, 3.8);
         spawnWorldPop(b.resetPad.x, 1.8, b.resetPad.z, L('↻ 已清空秤盤', '↻ Pan Cleared'), '#7dd3fc');
         updateQuest();
+      }
+    }
+    else if (nearestAction.type==='carnival_block') {
+      const slot = nearestAction.target, c = state.carnival;
+      if (c && !c.stamps.blocks) {
+        slot.count = (slot.count + 1) % (slot.max + 1);
+        if (typeof sfx.pop === 'function') sfx.pop();
+        else sfx.select();
+        spawnParticles(slot.x, 0.4 + slot.count * 0.45, slot.z, slot.color, 10, 3.6);
+        const total = c.blockSlots.reduce((acc, s) => acc + s.count, 0);
+        spawnWorldPop(slot.x, 1.6 + slot.count * 0.35, slot.z, `${total}/${c.blockTarget}`, '#fde047');
+        if (total === c.blockTarget) {
+          awardCarnivalStamp('blocks');
+        } else if (typeof updateQuest === 'function') {
+          updateQuest();
+        }
+      }
+    }
+    else if (nearestAction.type==='carnival_pick') {
+      const item = nearestAction.target, c = state.carnival;
+      if (c && !c.stamps.market) {
+        if (c.cart.length < 6) {
+          c.cart.push(item);
+          c.cartSum = c.cart.reduce((acc, it) => acc + it.price, 0);
+          if (typeof sfx.pop === 'function') sfx.pop();
+          else sfx.coin();
+          spawnParticles(item.x, 1.0, item.z, item.color, 12, 3.8);
+          spawnWorldPop(item.x, 2.0, item.z, `${item.icon} +$${item.price}`, '#fde047');
+          if (typeof updateQuest === 'function') updateQuest();
+        } else {
+          sfx.wrong();
+          showFairyHint(L('購物籃滿了（最多 6 件）！去結帳台或按清空台重選！', 'Cart is full (max 6)! Check out or use the Clear pad!'), 3.2);
+        }
+      }
+    }
+    else if (nearestAction.type==='carnival_clear') {
+      const c = state.carnival;
+      if (c && !c.stamps.market && c.cart.length > 0) {
+        c.cart = [];
+        c.cartSum = 0;
+        sfx.select();
+        spawnParticles(c.clearPos.x, 0.5, c.clearPos.z, [0.5, 0.9, 1.0], 14, 3.8);
+        spawnWorldPop(c.clearPos.x, 1.6, c.clearPos.z, L('↻ 已清空購物籃', '↻ Cart Cleared'), '#7dd3fc');
+        if (typeof updateQuest === 'function') updateQuest();
+      }
+    }
+    else if (nearestAction.type==='bonus') {
+      const ev = nearestAction.target;
+      const kind = ev && (ev.kind || ev.type);
+      if (kind === 'golden_chest') {
+        ev.done = true;
+        if (Array.isArray(state.bonusEvents)) {
+          const idx = state.bonusEvents.indexOf(ev);
+          if (idx >= 0) state.bonusEvents.splice(idx, 1);
+        }
+        saveData.coins += 18;
+        persistSave();
+        sfx.victory();
+        if (typeof addCameraKick === 'function') addCameraKick(0.35);
+        spawnParticles(ev.x, (ev.y||0)+1.0, ev.z, [1,0.88,0.2], 24, 6.2);
+        spawnParticles(ev.x, (ev.y||0)+1.3, ev.z, [0.4,0.95,1], 14, 5.2);
+        spawnWorldPop(ev.x, (ev.y||0)+2.0, ev.z, L('✨ 星光寶箱！+18 🪙','✨ Star Chest! +18 🪙'), '#fef08a');
+        updateHUD();
+      } else if (kind === 'fairy_quiz') {
+        if (typeof startBonusQuiz === 'function') startBonusQuiz(ev);
+      } else if (kind === 'dice_shrine') {
+        if (ev.done || ev.rolling) return;
+        if (typeof openDiceShrineModal === 'function') openDiceShrineModal(ev);
       }
     }
   }
