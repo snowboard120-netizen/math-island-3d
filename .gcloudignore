@@ -1,0 +1,10 @@
+.git/
+verify-out/
+unity-project/
+.env*
+.venv/
+venv/
+__pycache__/
+*.pyc
+node_modules/
+*.log

@@ -1,0 +1,103 @@
+rules_version = '2';
+
+// Assumed Data Model:
+// Collection users (ID: Firebase Auth UID) -> fields:
+//   uid: string (required, immutable, == userId, size <= 128)
+//   displayName: string (optional, size <= 80)
+//   updatedAt: timestamp (required)
+//
+// Subcollection users/{userId}/profiles (ID: profileId pattern ^[a-zA-Z0-9_-]{1,64}$) -> fields:
+//   ownerId: string (required, immutable, == userId, size <= 128)
+//   id: string (required, immutable, == profileId, size <= 64)
+//   nickname: string (required, size 1..24)
+//   avatarId: string (required, size 1..32)
+//   grade: number (required, 2..6)
+//   pin: string (optional, size <= 8)
+//   dataJson: string (required, serialized game save state, size <= 60000)
+//   updatedAt: timestamp (required)
+//
+// Access Matrix:
+// users/{userId} -> get/list/create/update/delete: owner only (request.auth.uid == userId)
+// users/{userId}/profiles/{profileId} -> get/list/create/update/delete: owner only (request.auth.uid == userId)
+// All other paths -> denied by default.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    function hasRequiredFields(fields) {
+      return request.resource.data.keys().hasAll(fields);
+    }
+
+    function hasOnlyAllowedFields(fields) {
+      return request.resource.data.keys().hasOnly(fields);
+    }
+
+    function areImmutableFieldsUnchanged(fields) {
+      return !request.resource.data.diff(resource.data).affectedKeys().hasAny(fields);
+    }
+
+    function isValidUser(data, userId) {
+      return hasRequiredFields(['uid', 'updatedAt'])
+        && hasOnlyAllowedFields(['uid', 'displayName', 'updatedAt'])
+        && data.uid is string
+        && data.uid == userId
+        && data.uid.size() > 0
+        && data.uid.size() <= 128
+        && (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 80))
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProfile(data, userId, profileId) {
+      return hasRequiredFields(['ownerId', 'id', 'nickname', 'avatarId', 'grade', 'dataJson', 'updatedAt'])
+        && hasOnlyAllowedFields(['ownerId', 'id', 'nickname', 'avatarId', 'grade', 'pin', 'dataJson', 'updatedAt'])
+        && data.ownerId is string
+        && data.ownerId == userId
+        && data.ownerId.size() <= 128
+        && data.id is string
+        && data.id == profileId
+        && data.id.matches('^[a-zA-Z0-9_-]{1,64}$')
+        && data.nickname is string
+        && data.nickname.size() >= 1
+        && data.nickname.size() <= 24
+        && data.avatarId is string
+        && data.avatarId.size() >= 1
+        && data.avatarId.size() <= 32
+        && data.grade is number
+        && data.grade >= 2
+        && data.grade <= 6
+        && (!('pin' in data) || (data.pin is string && data.pin.size() <= 8))
+        && data.dataJson is string
+        && data.dataJson.size() >= 2
+        && data.dataJson.size() <= 60000
+        && data.updatedAt is timestamp;
+    }
+
+    match /users/{userId} {
+      allow get, delete: if isOwner(userId);
+      allow list: if false;
+      allow create: if isOwner(userId) && isValidUser(request.resource.data, userId);
+      allow update: if isOwner(userId)
+        && isValidUser(request.resource.data, userId)
+        && areImmutableFieldsUnchanged(['uid']);
+
+      match /profiles/{profileId} {
+        allow get, list, delete: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidProfile(request.resource.data, userId, profileId);
+        allow update: if isOwner(userId)
+          && isValidProfile(request.resource.data, userId, profileId)
+          && areImmutableFieldsUnchanged(['ownerId', 'id']);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

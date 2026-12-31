@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
 <title>魔法數學島：符文解密 | Math Island 3D</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🪄</text></svg>" />
 <style>
@@ -12,34 +12,44 @@
 <body>
 <div id="game-wrap">
   <canvas id="gl"></canvas>
+  <canvas id="gl-three" style="position:absolute;inset:0;width:100%;height:100%;display:none;pointer-events:none;"></canvas>
   <div id="bullet-vignette"></div>
   <div id="world-labels"></div>
 
   <!-- Top HUD -->
   <div id="hud-top">
-    <div class="hud-card">
+    <div class="hud-card hud-left-stats">
       <button id="hud-player" class="player-pill" title="修改暱稱"></button>
       <div class="hearts" id="hud-hearts">❤️❤️❤️</div>
       <div class="stat-pill">🪙 <span id="hud-coins">0</span></div>
       <div class="stat-pill">💎 <span id="hud-gems">0</span></div>
       <div class="combo-pill" id="hud-combo">🔥 0/3</div>
     </div>
-    <div class="hud-card">
-      <button id="btn-lang" class="icon-btn lang-btn">🌐 EN</button>
-      <select id="map-select" class="map-select"></select>
-      <select id="grade-select" class="hud-select"></select>
-      <select id="topic-select" class="hud-select"></select>
-      <button id="btn-sound" class="icon-btn">🔊</button>
-      <button id="btn-shop" class="icon-btn">🛍️</button>
-      <button id="btn-book" class="icon-btn">📖</button>
-      <button id="btn-dash" class="icon-btn"><span id="dash-hold-fill"></span><span id="dash-btn-label">🔒</span></button>
-      <button id="btn-reset" class="icon-btn">↻</button>
-      <button id="btn-home" class="icon-btn" title="主選單">🏠</button>
+    <div class="hud-card hud-right-compact">
+      <button id="btn-daily-pill" class="daily-pill" title="每日任務 / Daily">📋 0/3</button>
+      <button id="btn-sound" class="icon-btn" title="音效 / SFX">🔊</button>
+      <button id="btn-menu-toggle" class="icon-btn menu-toggle-btn" aria-expanded="false">☰ 選單</button>
     </div>
+  </div>
+  <div id="hud-menu-drawer" class="hud-drawer hidden">
+    <button id="btn-lang" class="icon-btn lang-btn">🌐 EN</button>
+    <select id="map-select" class="map-select"></select>
+    <select id="grade-select" class="hud-select"></select>
+    <select id="topic-select" class="hud-select"></select>
+    <button id="btn-shop" class="icon-btn">🛍️</button>
+    <button id="btn-book" class="icon-btn">📖</button>
+    <button id="btn-bgm-toggle" class="icon-btn" title="背景音樂 / BGM">🎵 BGM</button>
+    <button id="btn-zen-toggle" class="icon-btn" title="悠閒模式 / Zen Mode">🐢 悠閒</button>
+    <button id="btn-joy-toggle" class="icon-btn" title="觸控搖桿 / Touch Pad">🕹️ 搖桿</button>
+    <button id="btn-dash" class="icon-btn"><span id="dash-hold-fill"></span><span id="dash-btn-label">🔒</span></button>
+    <button id="btn-reset" class="icon-btn">↻</button>
+    <button id="btn-home" class="icon-btn" title="主選單">🏠</button>
   </div>
 
   <div id="quest-box"><strong id="quest-title"></strong><span id="quest-desc"></span></div>
   <div id="sprint-hud"></div>
+  <div id="fever-banner" class="fever-banner" aria-live="polite"></div>
+  <div id="boss-phase-banner" class="boss-phase-banner" aria-live="polite"></div>
   <div id="fairy-hint"></div>
 
   <div id="dialogue-box">
@@ -64,12 +74,16 @@
       <div class="timer-track"><div class="timer-fill" id="timer-fill"></div></div>
       <div class="timer-sec" id="timer-sec">28s</div>
     </div>
+    <div id="combat-inline-hint"></div>
     <div class="answer-grid" id="answer-grid"></div>
+    <div id="numpad-wrap"></div>
   </div>
 
   <div id="controls-help" style="display:none;"></div>
   <div id="touch-pad">
-    <div id="joystick-base"><div id="joystick-knob"></div></div>
+    <div id="joy-zone">
+      <div id="joystick-base"><div id="joystick-knob"></div></div>
+    </div>
     <button class="jump-btn" id="btn-jump">跳躍</button>
   </div>
 
@@ -83,5 +97,6 @@
 /* __JS__ */
 })();
 </script>
+<script type="module" src="./vendor/three-renderer.js"></script>
 </body>
 </html>

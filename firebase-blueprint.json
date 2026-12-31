@@ -1,0 +1,29 @@
+{
+  "databaseId": "math-island-db",
+  "projectId": "kempt-depot-6m2sj",
+  "entities": {
+    "User": {
+      "path": "users/{userId}",
+      "description": "Authenticated parent/teacher/player root document owning their kid profiles.",
+      "fields": {
+        "uid": { "type": "string", "required": true, "immutable": true, "maxLength": 128 },
+        "displayName": { "type": "string", "required": false, "maxLength": 80 },
+        "updatedAt": { "type": "timestamp", "required": true }
+      }
+    },
+    "KidProfile": {
+      "path": "users/{userId}/profiles/{profileId}",
+      "description": "Individual child save profile under an authenticated Google account.",
+      "fields": {
+        "ownerId": { "type": "string", "required": true, "immutable": true, "maxLength": 128 },
+        "id": { "type": "string", "required": true, "immutable": true, "maxLength": 64 },
+        "nickname": { "type": "string", "required": true, "maxLength": 24 },
+        "avatarId": { "type": "string", "required": true, "maxLength": 32 },
+        "grade": { "type": "number", "required": true, "min": 2, "max": 6 },
+        "pin": { "type": "string", "required": false, "maxLength": 8 },
+        "dataJson": { "type": "string", "required": true, "maxLength": 60000 },
+        "updatedAt": { "type": "timestamp", "required": true }
+      }
+    }
+  }
+}

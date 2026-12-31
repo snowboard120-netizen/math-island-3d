@@ -11,3 +11,8 @@ All three modules are distributed under the **MIT License** by the Game-Anything
 ## Verification Tooling
 
 `tools/verify_game.py` follows the automated playtesting and desktop/mobile screenshot verification workflow (`ga verify` / `ga shots`) pioneered by `HKUDS/Game-Anything`.
+
+## Rendering Engine
+
+- **[Three.js](https://threejs.org/) (`r170`)** (`vendor/three.module.min.js`) — MIT License, Copyright 2010–2024 Three.js Authors. Vendored locally for stylized 3D rendering, PCF soft shadow maps, sky/water/lava GLSL shaders, and ACES Filmic tone mapping with zero runtime CDN dependency.
+
